@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storyboarding & Pre-Visualization: The Director's Blueprint — AI Film School</title>
+  <meta name="description" content="Crash course on storyboarding for filmmakers. Shot types, camera angles, movement, AI storyboarding with Midjourney and DALL-E, and professional pre-visualization techniques.">
+  <meta property="og:title" content="Storyboarding & Pre-Visualization: The Director's Blueprint">
+  <meta property="og:description" content="Master storyboarding for filmmaking — shot types, camera angles, movement, shot flow, aspect ratios, and AI-powered pre-visualization.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[70vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=50&q=75" alt="Storyboarding" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">›</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">›</span>
+        <span>Storyboarding Crash Course</span>
+      </div>
+      <div class="section-label">Crunch Course &middot; 20 min read</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Storyboarding &amp; Pre-Visualization:</span><br>
+        The Director's Blueprint
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        Every great shot starts as a scribble on paper. This crash course teaches you the language of visual planning &mdash; shot types, camera angles, movement, and how to use AI to generate storyboards even if you can't draw.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Shot Types
+        </span>
+        <span class="badge-emerald">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Camera Angles
+        </span>
+        <span class="badge-emerald">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Camera Movement
+        </span>
+        <span class="badge-emerald">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> AI Storyboarding
+        </span>
+        <span class="badge-emerald">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Aspect Ratios
+        </span>
+      </div>
+      <div class="flex flex-wrap gap-6 mt-6 items-center">
+        <span class="badge-free">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Free
+        </span>
+        <span class="text-sm text-text-muted">By Trillion Empire Film School</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- SECTION 1: What & Why -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          What Is Storyboarding &amp; Why It Matters
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">A <strong class="text-text-primary">storyboard</strong> is a sequence of drawings that visualizes every shot before production begins. It's the director's blueprint &mdash; the bridge between script and screen.</p>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Why You Can't Skip It</h3>
+        <ul class="space-y-3 list-none p-0 m-0">
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Saves money</strong> &mdash; Fix composition problems on paper, not on set ($10K+/day)</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Aligns your crew</strong> &mdash; DP, gaffer, art director all see the same vision</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Reveals pacing</strong> &mdash; See the rhythm of cuts before a single frame is shot</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Covers continuity</strong> &mdash; Catch eyeline mismatches, jump cuts, and 180&deg; violations</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Pitches to investors</strong> &mdash; A storyboard sells your vision better than a script alone</span>
+          </li>
+        </ul>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">Pro Rule:</strong> Steven Spielberg storyboards every single shot. So should you. Even Ridley Scott paints his own thumbnails. The best directors in the world still draw.</p>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 2: Shot Types -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </span>
+          Shot Types &mdash; The Visual Vocabulary
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">Every shot size communicates something different about <strong class="text-text-primary">space, intimacy, and power</strong>. Master these 7 and you can tell any story.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+          <div class="card-emerald p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(0,184,148,0.12)] text-emerald-light border border-[rgba(0,184,148,0.2)]">EWS</span>
+              <h4 class="font-bold text-sm m-0">Extreme Wide Shot</h4>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed m-0">Subject is tiny in massive landscape. <strong class="text-text-primary">Isolation, scale, grandeur.</strong></p>
+            <span class="text-[10px] text-text-secondary mt-1 block">Best for: Establishing shots, epics</span>
+          </div>
+          <div class="card-emerald p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(0,184,148,0.12)] text-emerald-light border border-[rgba(0,184,148,0.2)]">WS</span>
+              <h4 class="font-bold text-sm m-0">Wide Shot</h4>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed m-0">Full subject + environment. <strong class="text-text-primary">Context, location, freedom.</strong></p>
+            <span class="text-[10px] text-text-secondary mt-1 block">Best for: Scene openings, action</span>
+          </div>
+          <div class="card-emerald p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(0,184,148,0.12)] text-emerald-light border border-[rgba(0,184,148,0.2)]">FS</span>
+              <h4 class="font-bold text-sm m-0">Full Shot</h4>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed m-0">Head to toe, fills frame. <strong class="text-text-primary">Body language, movement.</strong></p>
+            <span class="text-[10px] text-text-secondary mt-1 block">Best for: Walking, physical comedy</span>
+          </div>
+          <div class="card-emerald p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(0,184,148,0.12)] text-emerald-light border border-[rgba(0,184,148,0.2)]">MS</span>
+              <h4 class="font-bold text-sm m-0">Medium Shot</h4>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed m-0">Waist up. <strong class="text-text-primary">Conversational, neutral.</strong></p>
+            <span class="text-[10px] text-text-secondary mt-1 block">Best for: Dialogue, interviews</span>
+          </div>
+          <div class="card-emerald p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(0,184,148,0.12)] text-emerald-light border border-[rgba(0,184,148,0.2)]">MCU</span>
+              <h4 class="font-bold text-sm m-0">Medium Close-Up</h4>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed m-0">Chest up. <strong class="text-text-primary">Intimacy, focus.</strong></p>
+            <span class="text-[10px] text-text-secondary mt-1 block">Best for: Emotional dialogue</span>
+          </div>
+          <div class="card-emerald p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(0,184,148,0.12)] text-emerald-light border border-[rgba(0,184,148,0.2)]">CU</span>
+              <h4 class="font-bold text-sm m-0">Close-Up</h4>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed m-0">Face fills frame. <strong class="text-text-primary">Intensity, emotion, detail.</strong></p>
+            <span class="text-[10px] text-text-secondary mt-1 block">Best for: Reactions, reveals</span>
+          </div>
+          <div class="card-emerald p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(0,184,148,0.12)] text-emerald-light border border-[rgba(0,184,148,0.2)]">ECU</span>
+              <h4 class="font-bold text-sm m-0">Extreme Close-Up</h4>
+            </div>
+            <p class="text-xs text-text-muted leading-relaxed m-0">Eyes, mouth, object detail. <strong class="text-text-primary">Drama, tension, claustrophobia.</strong></p>
+            <span class="text-[10px] text-text-secondary mt-1 block">Best for: Dramatic moments, clues</span>
+          </div>
+        </div>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">Shot Flow Rule:</strong> Classic Hollywood pacing = Wide &rarr; Medium &rarr; Close &rarr; Medium &rarr; Wide. Open with context, move in for emotion, pull back to release.</p>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 3: Camera Angles -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="2"/><path d="M8 18c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/></svg>
+          </span>
+          Camera Angles &mdash; Power &amp; Perspective
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">Where you place the camera is a <strong class="text-text-primary">political statement</strong>. Every angle communicates dominance, vulnerability, or disorientation.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-4">
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Eye Level</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera at subject's eye height. Neutral, documentary-like. No judgment. The default angle for dialogue.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Low Angle</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera looking up. Makes subject powerful, dominant, threatening. Think: villains, monuments, heroes.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">High Angle</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera looking down. Makes subject vulnerable, weak, trapped. Think: victims, children, defeat.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Dutch Angle</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera tilted. Disorientation, unease, psychological tension. Think: <em>Batman</em>, <em>Inception</em>, horror.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Bird's Eye</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Directly overhead. Omniscient, god-like view. Pattern recognition, choreography, fate.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Worm's Eye</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Extreme low angle from ground level. Exaggerated scale, intimidation, child's perspective.</p>
+          </div>
+        </div>
+
+
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 4: Camera Movement -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          Camera Movement &mdash; Kinetic Storytelling
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">Movement <strong class="text-text-primary">reveals information over time</strong>. Every camera move has a psychological effect on the audience.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-4">
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Pan</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera rotates horizontally on a fixed axis. Reveals space. Follows action. Slow pan = discovery, fast pan = disorientation.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Tilt</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera rotates vertically. Reveals height. Tilt up = awe/reveal. Tilt down = power/reveal.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Dolly</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera moves forward/backward on tracks. Dolly in = focus/intimacy. Dolly out = isolation/release.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Truck</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera moves left/right (lateral). Follows movement. Creates parallax depth. Also called "tracking."</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Crane</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera moves vertically on a boom. Sweeping reveals. Epic scale. Think: opening of <em>The Shining</em>.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Steadicam</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Mounted to operator's body. Smooth, floating movement. Immersive, dreamlike. Think: <em>Goodfellas</em> Copacabana shot.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Handheld</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera held by operator. Shaky, raw, documentary feel. Urgency, realism, chaos. Think: <em>Bourne</em> series.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Zoom</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Lens changes focal length. No spatial movement. Pulls viewer's attention. Dolly zoom = vertigo effect (<em>Jaws</em>).</p>
+          </div>
+        </div>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">Movement Rule:</strong> Every camera move must have a narrative reason. If the camera moves, the audience asks "why?" Answer that question with your story.</p>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 5: Drawing Storyboards -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          How to Draw Storyboards (Even If You Can't)
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">You don't need to be an artist. Storyboards are <strong class="text-text-primary">visual notes</strong>, not gallery art.</p>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">The Stick-Figure Method</h3>
+        <ul class="space-y-3 list-none p-0 m-0">
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Use stick figures</strong> &mdash; Circle head, lines for body, triangles for limbs. That's enough.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Add camera position</strong> &mdash; Draw a small triangle or arrow showing where the camera is.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Indicate movement</strong> &mdash; Arrows for subject movement, wavy lines for camera moves.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Label everything</strong> &mdash; Shot number, lens, camera move, action, dialogue.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Keep it fast</strong> &mdash; 30 seconds per panel. Speed over beauty. You're planning, not illustrating.</span>
+          </li>
+        </ul>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Essential Storyboard Template Elements</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-4">
+          <div class="card-emerald p-3 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">1</span>
+            <div>
+              <h4 class="font-bold text-xs m-0 mb-0.5">Panel Frame</h4>
+              <p class="text-[11px] text-text-muted leading-relaxed m-0">Draw your aspect ratio box (1.85:1, 2.39:1, 16:9)</p>
+            </div>
+          </div>
+          <div class="card-emerald p-3 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">2</span>
+            <div>
+              <h4 class="font-bold text-xs m-0 mb-0.5">Shot Number</h4>
+              <p class="text-[11px] text-text-muted leading-relaxed m-0">#001, #002 &mdash; matches script's scene numbering</p>
+            </div>
+          </div>
+          <div class="card-emerald p-3 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">3</span>
+            <div>
+              <h4 class="font-bold text-xs m-0 mb-0.5">Shot Type</h4>
+              <p class="text-[11px] text-text-muted leading-relaxed m-0">WS, MS, CU &mdash; from your shot type vocabulary</p>
+            </div>
+          </div>
+          <div class="card-emerald p-3 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">4</span>
+            <div>
+              <h4 class="font-bold text-xs m-0 mb-0.5">Camera Angle</h4>
+              <p class="text-[11px] text-text-muted leading-relaxed m-0">Low, high, eye level &mdash; communicates power dynamic</p>
+            </div>
+          </div>
+          <div class="card-emerald p-3 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">5</span>
+            <div>
+              <h4 class="font-bold text-xs m-0 mb-0.5">Camera Move</h4>
+              <p class="text-[11px] text-text-muted leading-relaxed m-0">Pan, dolly, tilt &mdash; or "static"</p>
+            </div>
+          </div>
+          <div class="card-emerald p-3 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">6</span>
+            <div>
+              <h4 class="font-bold text-xs m-0 mb-0.5">Action Notes</h4>
+              <p class="text-[11px] text-text-muted leading-relaxed m-0">What happens in this panel</p>
+            </div>
+          </div>
+          <div class="card-emerald p-3 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">7</span>
+            <div>
+              <h4 class="font-bold text-xs m-0 mb-0.5">Dialogue</h4>
+              <p class="text-[11px] text-text-muted leading-relaxed m-0">Key lines spoken during this shot</p>
+            </div>
+          </div>
+          <div class="card-emerald p-3 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">8</span>
+            <div>
+              <h4 class="font-bold text-xs m-0 mb-0.5">Timing</h4>
+              <p class="text-[11px] text-text-muted leading-relaxed m-0">Estimated duration (e.g., 3.5s)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">Tools:</strong> Pen + paper is fastest. For digital: <strong class="text-text-primary">Storyboarder</strong> (free), <strong class="text-text-primary">Boords</strong>, <strong class="text-text-primary">Procreate</strong>, or any drawing app. The tool doesn't matter &mdash; the thinking does.</p>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 6: Shot Flow & Sequencing -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          Shot Flow &amp; Sequencing
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">Boards <strong class="text-text-primary">don't live in isolation</strong>. They flow together to create a scene. The sequence is where storyboarding becomes directing.</p>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">The 180&deg; Rule</h3>
+        <ul class="space-y-3 list-none p-0 m-0">
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Draw an <strong class="text-text-primary">imaginary line</strong> between two characters. Keep the camera on one side of this line.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Crossing the line = <strong class="text-text-primary">reverse eyelines</strong> &rarr; audience confusion. Only cross intentionally.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>How to <strong class="text-text-primary">cross safely</strong>: move the camera in an arc during a shot, or insert a neutral POV shot.</span>
+          </li>
+        </ul>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Shot Sequencing Patterns</h3>
+        <div class="ref-bar">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#00b894,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Classic Progression</div>
+              <p class="bar-desc">EWS &rarr; WS &rarr; MS &rarr; CU &rarr; MS &rarr; WS. <strong>Effect:</strong> Comfortable, invisible storytelling</p>
+              <div class="bar-tags"><span>Foundational</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#00b894,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Shock Cut</div>
+              <p class="bar-desc">WS &rarr; ECU (jump from wide to extreme close). <strong>Effect:</strong> Startling, visceral, immersive</p>
+              <div class="bar-tags"><span>Dynamic</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#00b894,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Accumulation</div>
+              <p class="bar-desc">CU &rarr; CU &rarr; CU &rarr; WS (series of details, then reveal). <strong>Effect:</strong> Mystery, discovery, payoff</p>
+              <div class="bar-tags"><span>Suspense</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#00b894,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Reversal</div>
+              <p class="bar-desc">CU &rarr; MS &rarr; WS (starting intimate, pulling back). <strong>Effect:</strong> Opening a scene from mystery to context</p>
+              <div class="bar-tags"><span>Reveal</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#00b894,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Rhythm Breaker</div>
+              <p class="bar-desc">Static &rarr; Static &rarr; Static &rarr; Dutch/Handheld. <strong>Effect:</strong> Disrupts comfort, signals change</p>
+              <div class="bar-tags"><span>Disruption</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 7: Aspect Ratios & Framing -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </span>
+          Aspect Ratios &amp; Framing
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">The aspect ratio is the <strong class="text-text-primary">shape of your canvas</strong>. It dictates composition, emotion, and cinematic language.</p>
+
+        <div class="ref-bar">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#00b894,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">1.33:1 — 4:3 (Academy)</div>
+              <p class="bar-desc">Classic TV, <em>The Lighthouse</em>. <strong>Feel:</strong> Vintage, claustrophobic, intimate</p>
+              <div class="bar-tags"><span>Vintage</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#0984e3,#74b9ff)"></div>
+            <div class="bar-content">
+              <div class="bar-title">1.85:1 — Flat / US Widescreen</div>
+              <p class="bar-desc">Most Hollywood comedies, dramas. <strong>Feel:</strong> Standard, comfortable, versatile</p>
+              <div class="bar-tags"><span>Standard</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#6c5ce7,#a29bfe)"></div>
+            <div class="bar-content">
+              <div class="bar-title">2.39:1 — Anamorphic / 'Scope</div>
+              <p class="bar-desc">Blockbusters, epics, <em>Dune</em>. <strong>Feel:</strong> Cinematic, epic, panoramic</p>
+              <div class="bar-tags"><span>Epic</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#e17055,#fab1a0)"></div>
+            <div class="bar-content">
+              <div class="bar-title">16:9 — HD Digital</div>
+              <p class="bar-desc">TV, YouTube, streaming. <strong>Feel:</strong> Familiar, broadcast, modern</p>
+              <div class="bar-tags"><span>Modern</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#00cec9,#81ecec)"></div>
+            <div class="bar-content">
+              <div class="bar-title">1:1 — Square</div>
+              <p class="bar-desc">Instagram, social media. <strong>Feel:</strong> Constrained, graphic design</p>
+              <div class="bar-tags"><span>Social</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#e84393,#fd79a8)"></div>
+            <div class="bar-content">
+              <div class="bar-title">2.76:1 — Ultra Panavision</div>
+              <p class="bar-desc"><em>The Hateful Eight</em>, <em>Ben-Hur</em>. <strong>Feel:</strong> Extreme widescreen, immersive</p>
+              <div class="bar-tags"><span>Immersive</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Framing Fundamentals</h3>
+        <ul class="space-y-3 list-none p-0 m-0">
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Headroom</strong> &mdash; Space above eyes. Too much = floating. Too little = cramped. Rule: eyes at upper third.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Noseroom / Lead room</strong> &mdash; Space in front of subject's face. More space = open, less = tension.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Rule of Thirds</strong> &mdash; Place key elements on grid intersections. Off-center is more dynamic.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Looking room</strong> &mdash; If subject looks right, leave space on the right. Violating this creates discomfort.</span>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 8: AI Storyboarding -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><circle cx="8" cy="10" r="1"/><circle cx="16" cy="10" r="1"/><path d="M8 14c0 1.5 2 2.5 4 2.5s4-1 4-2.5"/></svg>
+          </span>
+          How to Use AI for Storyboarding
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">You don't need to draw anymore. AI generation tools can create <strong class="text-text-primary">production-quality storyboards</strong> from text prompts. Here's how to prompt them for cinematic storyboards.</p>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Midjourney Prompt Structure</h3>
+        <div class="content-card mb-4 font-mono text-sm leading-relaxed text-emerald-light overflow-x-auto">
+          <span class="block text-[0.7rem] uppercase tracking-wider text-text-muted mb-2 font-sans">Midjourney Storyboard Prompt</span>
+          [Shot Type] of [subject] in [environment], [camera angle], [lighting], [composition], [color palette], storyboard style, numbered panels, minimalist shading, white background --ar 16:9 --style raw --v 6
+        </div>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">DALL-E 3 Prompt Structure</h3>
+        <div class="content-card mb-4 font-mono text-sm leading-relaxed text-emerald-light overflow-x-auto">
+          <span class="block text-[0.7rem] uppercase tracking-wider text-text-muted mb-2 font-sans">DALL-E 3 Storyboard Prompt</span>
+          Storyboard panel showing a [shot type] of [subject]. [Camera angle]. [Action description]. Sketch style, rough pencil outlines, blue pencil shading, numbered panel, storyboard layout.
+        </div>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Example Prompts</h3>
+        <div class="space-y-4">
+          <div class="prompt-card">
+            <div class="prompt-label">Extreme Wide</div>
+            <div class="prompt-code">extreme wide shot of a lone figure standing at the edge of a vast canyon at sunset, low angle, dramatic clouds, warm orange and purple sky, cinematic, storyboard style, rough sketch --ar 16:9</div>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-label">Close-Up</div>
+            <div class="prompt-code">close-up of a detective's eyes, dim room, harsh shadows, intense expression, noir lighting, tight framing, storyboard pencil sketch, high contrast --ar 16:9</div>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-label">Dutch Angle</div>
+            <div class="prompt-code">dutch angle shot of a character entering an abandoned hospital corridor, broken lights, debris, handheld camera feel, tense atmosphere, storyboard panel, rough ink --ar 16:9</div>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-label">High Angle</div>
+            <div class="prompt-code">high angle shot of a character sitting alone at a diner counter, lonely, fluorescent lighting, overhead perspective, detailed storyboard sketch, blue pencil --ar 16:9</div>
+          </div>
+        </div>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">Pro Tip:</strong> Generate boards with <strong class="text-text-primary">consistent characters</strong> by using a reference image + seed number. For full pre-viz, generate each panel separately with the same character description. Then sequence them in any editing tool.</p>
+        </div>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">AI Storyboarding Workflow</h3>
+        <ul class="space-y-3 list-none p-0 m-0">
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Step 1:</strong> Write your script scene-by-scene. Identify every shot you need.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Step 2:</strong> Craft shot-specific prompts using the templates above.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Step 3:</strong> Generate 2-4 variations per shot. Select the best composition.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Step 4:</strong> Sequence panels in order. Add shot numbers, arrows, and notes.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Step 5:</strong> Import into an animatic (Premiere, DaVinci, or Canva) with temp audio.</span>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 9: Videos -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="10 8 16 12 10 16 10 8"/></svg>
+          </span>
+          Watch &amp; Learn
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">These two videos cover the <strong class="text-text-primary">absolute fundamentals</strong> of storyboarding and shot composition. Watch them back-to-back.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+          <div>
+            <h3 class="text-base font-bold mb-2">Storyboarding Basics Every Filmmaker Should Know</h3>
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/7c3yxMyPJ6I" title="Storyboarding Basics" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-base font-bold mb-2">Camera Shots &amp; Shot Sizes Explained</h3>
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/YQf7fQv7J2Q" title="Camera Shots Explained" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 10: Action Items -->
+      <section class="mb-16">
+        <div class="bg-gradient-to-br from-[rgba(0,184,148,0.08)] to-[rgba(108,92,231,0.08)] border border-[rgba(0,184,148,0.2)] rounded-[14px] p-6 mb-8">
+          <h4 class="flex items-center gap-2 text-base font-bold mb-2 text-emerald-light">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55efc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Key Takeaways
+          </h4>
+          <p class="text-sm text-text-secondary leading-relaxed m-0">Storyboarding is <strong class="text-text-primary">thinking on paper</strong>. Shot types control intimacy. Angles control power. Movement controls energy. AI can generate production-quality boards in minutes. The 180&deg; rule keeps your audience oriented. Every board should answer: <em>where is the camera and why?</em></p>
+        </div>
+
+        <h3 class="text-xl font-bold mt-8 mb-4 text-emerald-light">Your Action Steps</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="card-emerald p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald text-white flex items-center justify-center text-[0.8rem] font-bold flex-shrink-0">1</span>
+            <p class="text-sm text-text-secondary leading-relaxed m-0"><strong class="text-text-primary">Draw 5 storyboard panels</strong> from a scene in your favorite movie. Use stick figures. Focus on shot type and camera angle notation.</p>
+          </div>
+          <div class="card-emerald p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald text-white flex items-center justify-center text-[0.8rem] font-bold flex-shrink-0">2</span>
+            <p class="text-sm text-text-secondary leading-relaxed m-0"><strong class="text-text-primary">Create an AI storyboard</strong> for a 3-page script scene using Midjourney or DALL-E. Generate 12-20 panels.</p>
+          </div>
+          <div class="card-emerald p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald text-white flex items-center justify-center text-[0.8rem] font-bold flex-shrink-0">3</span>
+            <p class="text-sm text-text-secondary leading-relaxed m-0"><strong class="text-text-primary">Build an animatic</strong> from your boards. Import to Premiere or DaVinci, set duration per panel, add temp music.</p>
+          </div>
+          <div class="card-emerald p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald text-white flex items-center justify-center text-[0.8rem] font-bold flex-shrink-0">4</span>
+            <p class="text-sm text-text-secondary leading-relaxed m-0"><strong class="text-text-primary">Study one movie sequence</strong> shot-by-shot. Pause each shot. Identify size, angle, movement. Draw what you see.</p>
+          </div>
+        </div>
+
+        <div class="text-center my-10">
+          <a href="camera-craft-crash-course.html" class="btn-emerald text-base px-9 py-4">Next: Camera Craft Crash Course &rarr;</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t border-border-light bg-bg-secondary">
+    <div class="max-w-[1280px] mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div class="footer-brand">
+          <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors mb-4">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+              <rect x="2" y="6" width="20" height="15" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M2 8h20" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 6L6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 6L11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 6L16 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M17 6L21 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5 12h14" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 15.5h10" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 19h12" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <span class="font-bold text-lg">AI Film School</span>
+          </a>
+          <p class="text-sm text-text-secondary leading-relaxed">Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Learn</div>
+          <ul class="list-none space-y-2">
+            <li><a href="../courses.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Courses</a></li>
+            <li><a href="../lessons/storyboarding-crash-course.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Company</div>
+          <ul class="list-none space-y-2">
+            <li><a href="../about.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">About</a></li>
+            <li><a href="../articles.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Articles</a></li>
+            <li><a href="../contact.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Connect</div>
+          <ul class="list-none space-y-2">
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Twitter / X</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">GitHub</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border-light text-sm text-text-muted">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span class="mt-2 md:mt-0">A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lighting, Composition & Visual Storytelling — AI Film School</title>
+  <meta name="description" content="Crash course on lighting and composition for filmmakers. Three-point lighting, high-key vs low-key, color temperature, composition rules, color theory, and AI video prompting for cinematic looks.">
+  <meta property="og:title" content="Lighting, Composition & Visual Storytelling">
+  <meta property="og:description" content="Master film lighting — three-point, Rembrandt, chiaroscuro, color temperature, composition rules of thirds, golden ratio, color theory palettes, and AI prompt techniques.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --crunch-accent: #00b894;
+      --crunch-glow: rgba(0,184,148,0.12);
+      --crunch-bg-card: rgba(18,18,32,0.94);
+      --crunch-border: rgba(42,42,70,0.4);
+    }
+    .crunch-hero{position:relative;overflow:hidden;padding:160px 0 80px}
+    .crunch-hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+    .crunch-hero-bg img{width:100%;height:100%;object-fit:cover;opacity:0.18}
+    .crunch-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,13,21,0.75),rgba(13,13,21,0.95))}
+    .crunch-hero .container{position:relative;z-index:1}
+    .crunch-content{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+    .crunch-section{margin-bottom:56px}
+    .crunch-section:last-child{margin-bottom:0}
+    .crunch-section h2{font-size:1.8rem;font-weight:800;margin-bottom:20px;letter-spacing:-0.02em;display:flex;align-items:center;gap:12px}
+    .crunch-section h2 .icon{width:32px;height:32px;background:var(--crunch-accent);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;color:#fff}
+    .crunch-section h3{font-size:1.25rem;font-weight:700;margin:28px 0 12px;color:var(--accent-secondary)}
+    .crunch-section p{color:var(--text-secondary);line-height:1.7;margin-bottom:12px;font-size:0.95rem}
+    .crunch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:16px 0}
+    .crunch-card{background:var(--crunch-bg-card);border:1px solid var(--crunch-border);border-radius:14px;padding:20px;transition:all .3s ease;position:relative;overflow:hidden}
+    .crunch-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--crunch-accent),transparent);opacity:0;transition:opacity .3s ease}
+    .crunch-card:hover{border-color:rgba(0,184,148,0.3);transform:translateY(-3px);box-shadow:0 0 24px var(--crunch-glow)}
+    .crunch-card:hover::before{opacity:1}
+    .crunch-card h4{font-size:1rem;font-weight:700;margin-bottom:8px}
+    .crunch-card p{font-size:0.85rem;color:var(--text-muted);line-height:1.6;margin:0}
+    .crunch-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.85rem;border-radius:12px;overflow:hidden;border:1px solid var(--crunch-border)}
+    .crunch-table th{background:rgba(0,184,148,0.12);color:var(--accent-secondary);padding:12px 16px;text-align:left;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em}
+    .crunch-table td{padding:10px 16px;border-bottom:1px solid var(--crunch-border);color:var(--text-secondary)}
+    .crunch-table tr:last-child td{border-bottom:none}
+    .crunch-table tr:hover td{background:rgba(0,184,148,0.04)}
+    .crunch-table .highlight{color:var(--accent-primary);font-weight:600}
+    .crunch-tip{background:rgba(0,184,148,0.06);border-left:3px solid var(--crunch-accent);border-radius:0 12px 12px 0;padding:16px 20px;margin:16px 0}
+    .crunch-tip strong{color:var(--accent-secondary)}
+    .crunch-list{list-style:none;padding:0;margin:12px 0}
+    .crunch-list li{display:flex;align-items:flex-start;gap:10px;padding:6px 0;font-size:0.9rem;color:var(--text-secondary);line-height:1.6}
+    .crunch-list li svg{margin-top:3px;flex-shrink:0;width:16px;height:16px}
+    .crunch-list li strong{color:var(--text-primary)}
+    .video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;margin:20px 0;border:1px solid var(--crunch-border);background:#000}
+    .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+    .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+    @media(max-width:768px){.video-grid{grid-template-columns:1fr}}
+    .badge-emerald{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(0,184,148,0.12);border:1px solid rgba(0,184,148,0.25);border-radius:100px;font-size:0.75rem;font-weight:600;color:var(--accent-secondary);margin-bottom:20px}
+    .badge-emerald .dot{width:6px;height:6px;background:var(--crunch-accent);border-radius:50%}
+    .hr-emerald{height:1px;border:none;background:linear-gradient(90deg,transparent,var(--crunch-accent),transparent);margin:32px 0}
+    .key-takeaway{background:linear-gradient(135deg,rgba(0,184,148,0.08),rgba(108,92,231,0.08));border:1px solid rgba(0,184,148,0.2);border-radius:14px;padding:24px;margin:20px 0}
+    .key-takeaway h4{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--accent-secondary)}
+    .key-takeaway p{font-size:0.9rem;color:var(--text-secondary);margin:0;line-height:1.7}
+    .action-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+    @media(max-width:640px){.action-steps{grid-template-columns:1fr}}
+    .action-step{background:var(--crunch-bg-card);border:1px solid var(--crunch-border);border-radius:12px;padding:16px;display:flex;align-items:flex-start;gap:12px}
+    .action-step-num{width:28px;height:28px;border-radius:50%;background:var(--crunch-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;flex-shrink:0}
+    .action-step p{font-size:0.85rem;color:var(--text-secondary);margin:0;line-height:1.5}
+    .action-step strong{color:var(--text-primary)}
+    .badge-free{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:var(--accent-primary);border-radius:100px;font-size:0.7rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.05em}
+    .specs-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .specs-bar span{background:rgba(0,184,148,0.08);border:1px solid rgba(0,184,148,0.15);border-radius:100px;padding:4px 12px;font-size:0.75rem;color:var(--accent-secondary)}
+    .palette-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
+    .palette-card{border-radius:12px;padding:20px;position:relative;overflow:hidden}
+    .palette-card h4{font-size:0.95rem;font-weight:700;margin-bottom:6px}
+    .palette-card p{font-size:0.8rem;margin:0;opacity:0.85;line-height:1.5}
+    .color-swatches{display:flex;gap:6px;margin-top:10px}
+    .color-swatches span{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,0.15)}
+    .ai-prompt-box{background:var(--bg-tertiary);border:1px solid var(--crunch-border);border-radius:12px;padding:16px;font-family:monospace;font-size:0.85rem;line-height:1.6;color:var(--accent-secondary);margin:12px 0;overflow-x:auto}
+    .ai-prompt-box .label{display:block;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;font-family:var(--font-sans)}
+  </style>
+</head>
+<body>
+
+  <!-- ===== GLASS NAV ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+        </div>
+        <span>AI Film School</span>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="../courses.html" class="nav-link active">Courses</a></li>
+        <li><a href="../articles.html" class="nav-link">Articles</a></li>
+        <li><a href="../about.html" class="nav-link">About</a></li>
+        <li><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="../courses.html" class="btn btn-primary btn-sm">Browse Courses</a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="crunch-hero">
+    <div class="crunch-hero-bg"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=300&q=50&q=75" alt="Lighting and Composition" loading="eager" fetchpriority="high"></div>
+    <div class="container">
+      <div class="crunch-hero-content">
+        <div class="flex items-center gap-2 text-sm text-text-muted mb-4">
+          <a href="../index.html" class="text-emerald-light hover:text-emerald transition-colors">Home</a> <span>›</span>
+          <a href="../courses.html" class="text-emerald-light hover:text-emerald transition-colors">Courses</a> <span>›</span>
+          <span>Lighting &amp; Composition Crash Course</span>
+        </div>
+        <div class="badge-emerald"><span class="dot"></span> Crunch Course · 17 min read</div>
+        <h1 class="text-4xl md:text-6xl font-black tracking-[-0.03em] leading-[1.1] mb-4">
+          Lighting, Composition &amp;<br>
+          <span class="text-gradient-emerald">Visual Storytelling</span>
+        </h1>
+        <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mb-5">
+          Light is your cheapest special effect. Composition is your most powerful storytelling tool. This crash course covers lighting setups, color theory, framing rules, and how to prompt AI generators for cinematic looks.
+        </p>
+        <div class="specs-bar">
+          <span class="flex items-center gap-2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5C8.26 12.26 8.73 13.02 8.91 14"/></svg> Three-Point Lighting</span>
+          <span class="flex items-center gap-2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 10c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/><path d="M16 10c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/><path d="M7.5 15c1.5 2 4.5 2 6 0"/></svg> Lighting Styles</span>
+          <span class="flex items-center gap-2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg> Color Temperature</span>
+          <span class="flex items-center gap-2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 22 2 22 12 2"/><line x1="12" y1="2" x2="12" y2="22"/></svg> Composition Rules</span>
+          <span>🎨 Color Theory</span>
+          <span>🤖 AI Lighting Prompts</span>
+        </div>
+        <div class="flex gap-4 mt-6 flex-wrap items-center">
+          <span class="badge-free"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Free</span>
+          <span class="text-sm text-text-muted">By Trillion Empire Film School</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="crunch-content">
+
+    <!-- SECTION 1: Three-Point Lighting -->
+    <div class="crunch-section">
+      <h2><span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5C8.26 12.26 8.73 13.02 8.91 14"/></svg></span> Three-Point Lighting — The Foundation</h2>
+      <p>The <strong>three-point lighting system</strong> is the basis of all cinematic lighting. Every light you see on screen is a variation of these three roles.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-4">
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">🔆</span>
+            <h4 class="font-bold text-sm m-0 text-emerald-light">Key Light</h4>
+          </div>
+          <div class="space-y-1.5 text-xs text-text-secondary">
+            <div><span class="font-semibold text-text-primary">Position:</span> 45° to subject, 45° above eye line</div>
+            <div><span class="font-semibold text-text-primary">Purpose:</span> Primary illumination. Defines shape, texture, mood.</div>
+            <div><span class="font-semibold text-text-primary">Intensity:</span> Brightest (100%)</div>
+            <div><span class="font-semibold text-text-primary">Hardness:</span> Hard or soft — your choice</div>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">◐</span>
+            <h4 class="font-bold text-sm m-0 text-emerald-light">Fill Light</h4>
+          </div>
+          <div class="space-y-1.5 text-xs text-text-secondary">
+            <div><span class="font-semibold text-text-primary">Position:</span> Opposite key, 30–45° from camera</div>
+            <div><span class="font-semibold text-text-primary">Purpose:</span> Fills shadows created by key. Controls contrast ratio.</div>
+            <div><span class="font-semibold text-text-primary">Intensity:</span> 25–50% of key</div>
+            <div><span class="font-semibold text-text-primary">Hardness:</span> Always soft</div>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">✨</span>
+            <h4 class="font-bold text-sm m-0 text-emerald-light">Backlight / Hair Light</h4>
+          </div>
+          <div class="space-y-1.5 text-xs text-text-secondary">
+            <div><span class="font-semibold text-text-primary">Position:</span> Behind subject, above and to one side</div>
+            <div><span class="font-semibold text-text-primary">Purpose:</span> Separates subject from background. Adds depth.</div>
+            <div><span class="font-semibold text-text-primary">Intensity:</span> 50–75% of key</div>
+            <div><span class="font-semibold text-text-primary">Hardness:</span> Usually hard</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Contrast Ratio (Key-to-Fill)</h3>
+      <div class="flex flex-col gap-2 my-4">
+        <div class="flex items-center gap-3 bg-[rgba(0,184,148,0.06)] border border-[rgba(0,184,148,0.15)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded-full bg-[#00b894] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">1:1</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Equal</span>
+              <span class="text-[#00b894] text-xs font-bold">Flat, shadowless</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Commercial, beauty, high-key</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-[rgba(0,184,148,0.06)] border border-[rgba(0,184,148,0.15)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded-full bg-[#55efc4] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">2:1</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Key 1 stop brighter</span>
+              <span class="text-[#55efc4] text-xs font-bold">Soft, natural</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Sitcom, daytime drama</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-[rgba(255,165,2,0.06)] border border-[rgba(255,165,2,0.2)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded-full bg-[#ffa502] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">4:1</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Key 2 stops brighter</span>
+              <span class="text-[#ffa502] text-xs font-bold">Noticeable shadows</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Film noir, thriller</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-[rgba(255,71,87,0.06)] border border-[rgba(255,71,87,0.2)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded-full bg-[#ff4757] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">8:1</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Key 3 stops brighter</span>
+              <span class="text-[#ff4757] text-xs font-bold">Deep shadows</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Horror, noir, dark drama</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-[rgba(255,99,72,0.06)] border border-[rgba(255,99,72,0.2)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded-full bg-[#ff6348] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">16:1</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Key 4+ stops brighter</span>
+              <span class="text-[#ff6348] text-xs font-bold">Extreme contrast</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Expressionist, stylized</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="crunch-tip">
+        <strong>⚡ Quick Setup:</strong> Start with just the key light. Add fill until you can just barely see detail in the shadows. Add backlight to separate. That's 90% of Hollywood lighting.
+      </div>
+    </div>
+
+    <hr class="hr-emerald">
+
+    <!-- SECTION 2: Lighting Styles -->
+    <div class="crunch-section">
+      <h2><span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 10c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/><path d="M16 10c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/><path d="M7.5 15c1.5 2 4.5 2 6 0"/></svg></span> Lighting Styles — The Emotional Palette</h2>
+      <p>Your lighting <strong>is the mood</strong>. These are the classic lighting styles every cinematographer knows.</p>
+
+      <div class="crunch-grid">
+        <div class="crunch-card">
+          <h4>☀️ High-Key</h4>
+          <p>Bright, even, minimal shadows. High fill light (1:1–2:1 ratio). Comedies, commercials, musicals. Happy, open, artificial.</p>
+        </div>
+        <div class="crunch-card">
+          <h4>🌑 Low-Key</h4>
+          <p>Dark, shadow-heavy, high contrast (8:1+). Minimal fill. Film noir, horror, thrillers. Tense, mysterious, serious.</p>
+        </div>
+        <div class="crunch-card">
+          <h4>🎨 Rembrandt</h4>
+          <p>Triangle of light on the cheek opposite the key. Key at 45°, slightly high. Classic portrait lighting. Intimate, painterly.</p>
+        </div>
+        <div class="crunch-card">
+          <h4>⚫ Chiaroscuro</h4>
+          <p>Extreme contrast between light and dark. Large shadow areas. Single strong light source. Dramatic, sculptural. (Caravaggio, <em>The Godfather</em>)</p>
+        </div>
+        <div class="crunch-card">
+          <h4>🦋 Butterfly</h4>
+          <p>Key light directly in front and above. Creates a butterfly-like shadow under the nose. Glamour, old Hollywood. Minimizes wrinkles.</p>
+        </div>
+        <div class="crunch-card">
+          <h4>🌅 Naturalistic</h4>
+          <p>Motivated by practical sources (windows, lamps). Mimics real-world lighting. Often uses available light + bounce. Contemporary, vérité.</p>
+        </div>
+      </div>
+
+
+    </div>
+
+    <hr class="hr-emerald">
+
+    <!-- SECTION 3: Color Temperature -->
+    <div class="crunch-section">
+      <h2><span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></span> Color Temperature &amp; Gels</h2>
+      <p><strong>Kelvin (K)</strong> measures color temperature. Lower = warmer (orange). Higher = cooler (blue). Your white balance tells the camera what "white" is.</p>
+
+      <div class="flex flex-col gap-2 my-4">
+        <div class="flex items-center gap-3 bg-[rgba(9,132,227,0.06)] border border-[rgba(9,132,227,0.15)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded bg-[#0984e3] flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">1.5K</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Candle flame</span>
+              <span class="text-[#0984e3] text-xs font-bold">🔴 Deep orange</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Intimate, romantic, primal</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-[rgba(9,132,227,0.06)] border border-[rgba(9,132,227,0.15)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded bg-[#0984e3] flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">3.2K</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Tungsten bulb</span>
+              <span class="text-[#0984e3] text-xs font-bold">🟠 Warm amber</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Cozy, nostalgic, interior</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-[rgba(30,144,255,0.06)] border border-[rgba(30,144,255,0.15)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded bg-[#1e90ff] flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">4.5K</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Golden hour sun</span>
+              <span class="text-[#1e90ff] text-xs font-bold">🟡 Golden</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Magical, warm, beautiful</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-[rgba(30,144,255,0.06)] border border-[rgba(30,144,255,0.15)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded bg-[#1e90ff] flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">6.5K</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Daylight (noon)</span>
+              <span class="text-[#1e90ff] text-xs font-bold">⚪ Neutral white</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Objective, documentary, clean</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-[rgba(116,185,255,0.06)] border border-[rgba(116,185,255,0.15)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded bg-[#74b9ff] flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">7.5K</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Overcast sky</span>
+              <span class="text-[#74b9ff] text-xs font-bold">🔵 Cool blue</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Sad, cold, clinical</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 bg-[rgba(116,185,255,0.06)] border border-[rgba(116,185,255,0.15)] rounded-lg p-3">
+          <span class="w-7 h-7 rounded bg-[#74b9ff] flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">10K</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">Shade / twilight</span>
+              <span class="text-[#74b9ff] text-xs font-bold">🟣 Deep blue</span>
+            </div>
+            <p class="text-xs text-text-muted m-0 mt-0.5">Melancholy, mystery, night</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Gels &amp; Practicals</h3>
+      <ul class="crunch-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>CTO (Color Temperature Orange)</strong> — Warms up daylight fixtures to match tungsten.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>CTB (Color Temperature Blue)</strong> — Cools down tungsten to match daylight.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>ND (Neutral Density)</strong> — Reduces light intensity without changing color.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Color Gels</strong> — Roscolux, Lee filters. Add color to backgrounds or accents. Red = danger, passion. Blue = cold, isolation. Green = sickness, envy.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Practicals</strong> — Visible light sources in frame (lamps, candles, neon). Motivate your lighting from practicals for realism.</span>
+        </li>
+      </ul>
+
+      <div class="crunch-tip">
+        <strong>🎨 Mixed Lighting Rule:</strong> When mixing color temps, the <strong>key light determines your white balance</strong>. Practicals in frame can be warmer — the brain accepts that. Cool fill + warm key = classic cinematic look.
+      </div>
+    </div>
+
+    <hr class="hr-emerald">
+
+    <!-- SECTION 4: Composition Rules -->
+    <div class="crunch-section">
+      <h2><span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 22 22 2 22 12 2"/><line x1="12" y1="2" x2="12" y2="22"/></svg></span> Composition Rules — Guide the Eye</h2>
+      <p>Composition is <strong>visual persuasion</strong>. You're telling the audience where to look and how to feel about what they see.</p>
+
+      <div class="crunch-grid">
+        <div class="crunch-card">
+          <h4>✚ Rule of Thirds</h4>
+          <p>Divide frame into 3×3 grid. Place key elements on intersections. Off-center = dynamic, natural. Center = static, formal.</p>
+        </div>
+        <div class="crunch-card">
+          <h4>🌀 Golden Ratio (Φ)</h4>
+          <p>≈1.618:1 spiral. Found in nature, art, and architecture. Place subject at spiral's tightest point. Feels "naturally right."</p>
+        </div>
+        <div class="crunch-card">
+          <h4>➡ Leading Lines</h4>
+          <p>Lines that guide the eye to your subject. Roads, hallways, arms, shadows, light beams. Powerful directional storytelling.</p>
+        </div>
+        <div class="crunch-card">
+          <h4>🪞 Symmetry</h4>
+          <p>Identical or near-identical halves. Power, formality, obsession, stillness. Used by Kubrick, Wes Anderson, <em>Dune</em>.</p>
+        </div>
+        <div class="crunch-card">
+          <h4>🖼 Frame Within a Frame</h4>
+          <p>Use doorways, windows, arches, branches to frame the subject. Adds depth, context, and voyeuristic feel.</p>
+        </div>
+        <div class="crunch-card">
+          <h4>◻ Negative Space</h4>
+          <p>Empty area around subject. Isolation, loneliness, vulnerability. The more empty space, the smaller/weaker the subject feels.</p>
+        </div>
+      </div>
+
+      <h3>Headroom &amp; Noseroom Reference</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-4">
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <h4 class="font-bold text-sm m-0 mb-1 text-emerald-light">Headroom</h4>
+          <p class="text-xs text-text-secondary m-0 mb-2">Vertical placement of eyes in frame.</p>
+          <div class="flex items-start gap-2 text-xs">
+            <span class="text-emerald font-bold flex-shrink-0">✓ Correct:</span>
+            <span class="text-text-secondary">Eyes at upper third line</span>
+          </div>
+          <div class="flex items-start gap-2 text-xs mt-1">
+            <span class="text-[#ff4757] font-bold flex-shrink-0">✗ Mistake:</span>
+            <span class="text-text-secondary">Eyes at center (too much headroom) or cropped at chin (too little)</span>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <h4 class="font-bold text-sm m-0 mb-1 text-emerald-light">Noseroom</h4>
+          <p class="text-xs text-text-secondary m-0 mb-2">Space in front of the subject's face.</p>
+          <div class="flex items-start gap-2 text-xs">
+            <span class="text-emerald font-bold flex-shrink-0">✓ Correct:</span>
+            <span class="text-text-secondary">Space in front = 1.5× space behind</span>
+          </div>
+          <div class="flex items-start gap-2 text-xs mt-1">
+            <span class="text-[#ff4757] font-bold flex-shrink-0">✗ Mistake:</span>
+            <span class="text-text-secondary">Equal space front/back (feels trapped) or less front (feels wrong)</span>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <h4 class="font-bold text-sm m-0 mb-1 text-emerald-light">Looking Room</h4>
+          <p class="text-xs text-text-secondary m-0 mb-2">Space in direction of gaze.</p>
+          <div class="flex items-start gap-2 text-xs">
+            <span class="text-emerald font-bold flex-shrink-0">✓ Correct:</span>
+            <span class="text-text-secondary">Subject looks toward the wider side</span>
+          </div>
+          <div class="flex items-start gap-2 text-xs mt-1">
+            <span class="text-[#ff4757] font-bold flex-shrink-0">✗ Mistake:</span>
+            <span class="text-text-secondary">Subject looks at the edge (feels cramped, tense)</span>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <h4 class="font-bold text-sm m-0 mb-1 text-emerald-light">Walk Room</h4>
+          <p class="text-xs text-text-secondary m-0 mb-2">Space in front of moving subject.</p>
+          <div class="flex items-start gap-2 text-xs">
+            <span class="text-emerald font-bold flex-shrink-0">✓ Correct:</span>
+            <span class="text-text-secondary">Space in front of moving subject</span>
+          </div>
+          <div class="flex items-start gap-2 text-xs mt-1">
+            <span class="text-[#ff4757] font-bold flex-shrink-0">✗ Mistake:</span>
+            <span class="text-text-secondary">Subject walks into edge of frame</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>Depth Layering</h3>
+      <ul class="crunch-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Foreground</strong> — Something close to camera. Adds depth, scale, and context. Out of focus = more depth.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Midground</strong> — Your subject. The main focus of the shot.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Background</strong> — Environmental context. Shouldn't distract from subject.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Always shoot with 3 layers</strong> — If a shot lacks depth, it looks flat and amateur. Add a foreground element.</span>
+        </li>
+      </ul>
+    </div>
+
+    <hr class="hr-emerald">
+
+    <!-- SECTION 5: Color Theory -->
+    <div class="crunch-section">
+      <h2><span class="icon">🎨</span> Color Theory for Film</h2>
+      <p>Color is <strong>emotional shorthand</strong>. The brain processes color before it processes form. Great cinematographers use color psychology intentionally.</p>
+
+      <h3>Color Wheel &amp; Harmonies</h3>
+      <div class="palette-grid">
+        <div class="palette-card crunch-card">
+          <h4>🔵🟠 Complementary</h4>
+          <p>Opposite on the wheel. Highest contrast. Teal &amp; orange = the Hollywood blockbuster palette. Dynamic, cinematic.</p>
+          <div class="color-swatches">
+            <span class="inline-block w-4 h-4 rounded-full bg-[#00b4d8]"></span>
+            <span class="inline-block w-4 h-4 rounded-full bg-[#ff6b35]"></span>
+          </div>
+        </div>
+        <div class="palette-card crunch-card">
+          <h4>🟢🟡 Analogous</h4>
+          <p>Adjacent on the wheel. Harmonies, no contrast. Calm, serene, natural. Think: forest greens, yellow, lime.</p>
+          <div class="color-swatches">
+            <span class="inline-block w-4 h-4 rounded-full bg-[#2d6a4f]"></span>
+            <span class="inline-block w-4 h-4 rounded-full bg-[#74c69d]"></span>
+            <span class="inline-block w-4 h-4 rounded-full bg-[#d8f3dc]"></span>
+          </div>
+        </div>
+        <div class="palette-card crunch-card">
+          <h4>🔴🟤 Monochromatic</h4>
+          <p>Single hue, varied brightness/ saturation. Powerful, focused, minimalist. Think: <em>The Matrix</em> green, <em>Schindler's List</em> red.</p>
+          <div class="color-swatches">
+            <span class="inline-block w-4 h-4 rounded-full bg-[#b71c1c]"></span>
+            <span class="inline-block w-4 h-4 rounded-full bg-[#e53935]"></span>
+            <span class="inline-block w-4 h-4 rounded-full bg-[#ef9a9a]"></span>
+          </div>
+        </div>
+        <div class="palette-card crunch-card">
+          <h4>🔴🟡🔵 Triadic</h4>
+          <p>Three evenly spaced colors. Vibrant, playful, balanced. Used in Wes Anderson films, animation, stylized work.</p>
+          <div class="color-swatches">
+            <span class="inline-block w-4 h-4 rounded-full bg-[#e63946]"></span>
+            <span class="inline-block w-4 h-4 rounded-full bg-[#f4a261]"></span>
+            <span class="inline-block w-4 h-4 rounded-full bg-[#457b9d]"></span>
+          </div>
+        </div>
+      </div>
+
+      <h3>Color Psychology Cheat Sheet</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-4">
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">1</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">🔴 Red — Passion, Danger, Anger</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0"><em>Her</em> (warmth), <em>The Shining</em> (blood/danger)</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">2</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">🔵 Blue — Cold, Isolation, Sadness</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0"><em>Under the Skin</em>, <em>Moonlight</em>, <em>Blade Runner 2049</em></p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">3</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">🟢 Green — Nature, Envy, Sickness</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0"><em>The Matrix</em>, <em>Vertigo</em>, <em>Arrival</em></p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">4</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">🟡 Yellow — Hope, Madness, Warmth</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0"><em>Midsommar</em>, <em>Kill Bill</em> (Pussywagon)</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">5</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">🟣 Purple — Royalty, Mystery, Magic</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0"><em>Suspiria</em>, neon-noir, cyberpunk</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">6</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">⚪ White — Purity, Emptiness, Death</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0"><em>The Lighthouse</em>, <em>2049</em> (memory palace)</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">7</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">⚫ Black — Power, Death, Mystery</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0"><em>Batman</em>, film noir, <em>Darth Vader</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="crunch-tip">
+        <strong>The Teal &amp; Orange Rule:</strong> Skin tones are orange. Complementary teal backgrounds make skin pop. This is why <em>every</em> blockbuster uses teal/orange. It's not trendy — it's biology.
+      </div>
+    </div>
+
+    <hr class="hr-emerald">
+
+    <!-- SECTION 6: Mood & Emotion -->
+    <div class="crunch-section">
+      <h2><span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 10c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/><path d="M16 10c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/><path d="M7.5 15c1.5 2 4.5 2 6 0"/></svg></span> Mood &amp; Emotion Through Light &amp; Color</h2>
+      <p>Film is <strong>feeling</strong>. Every lighting and color choice should answer: <em>what do I want the audience to feel?</em></p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-4">
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">😊</span>
+            <h4 class="font-bold text-sm m-0 text-emerald-light">Joy / Safety</h4>
+          </div>
+          <div class="space-y-1 text-xs text-text-secondary">
+            <div><span class="font-semibold text-text-primary">Lighting:</span> Soft, high-key, golden hour</div>
+            <div><span class="font-semibold text-text-primary">Color:</span> Warm (orange, yellow)</div>
+            <div><span class="font-semibold text-text-primary">Contrast:</span> Low (1:1–2:1)</div>
+            <div><span class="font-semibold text-text-primary">Texture:</span> Soft, smooth</div>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">😨</span>
+            <h4 class="font-bold text-sm m-0 text-emerald-light">Fear / Danger</h4>
+          </div>
+          <div class="space-y-1 text-xs text-text-secondary">
+            <div><span class="font-semibold text-text-primary">Lighting:</span> Hard, low-key, single source</div>
+            <div><span class="font-semibold text-text-primary">Color:</span> Cool (blue, green, desaturated)</div>
+            <div><span class="font-semibold text-text-primary">Contrast:</span> High (8:1+)</div>
+            <div><span class="font-semibold text-text-primary">Texture:</span> Harsh, textured</div>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">😢</span>
+            <h4 class="font-bold text-sm m-0 text-emerald-light">Sadness / Loss</h4>
+          </div>
+          <div class="space-y-1 text-xs text-text-secondary">
+            <div><span class="font-semibold text-text-primary">Lighting:</span> Flat, underexposed, diffused</div>
+            <div><span class="font-semibold text-text-primary">Color:</span> Cool, desaturated, blue</div>
+            <div><span class="font-semibold text-text-primary">Contrast:</span> Low (no strong highlights)</div>
+            <div><span class="font-semibold text-text-primary">Texture:</span> Soft, hazy</div>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">❤️</span>
+            <h4 class="font-bold text-sm m-0 text-emerald-light">Romance / Intimacy</h4>
+          </div>
+          <div class="space-y-1 text-xs text-text-secondary">
+            <div><span class="font-semibold text-text-primary">Lighting:</span> Soft, warm, practical-motivated</div>
+            <div><span class="font-semibold text-text-primary">Color:</span> Warm (amber, rose, red)</div>
+            <div><span class="font-semibold text-text-primary">Contrast:</span> Medium (2:1–4:1)</div>
+            <div><span class="font-semibold text-text-primary">Texture:</span> Soft, glowing</div>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">👑</span>
+            <h4 class="font-bold text-sm m-0 text-emerald-light">Power / Control</h4>
+          </div>
+          <div class="space-y-1 text-xs text-text-secondary">
+            <div><span class="font-semibold text-text-primary">Lighting:</span> Hard, low angle, sharp shadows</div>
+            <div><span class="font-semibold text-text-primary">Color:</span> Cool or neutral, saturated</div>
+            <div><span class="font-semibold text-text-primary">Contrast:</span> High contrast, clean</div>
+            <div><span class="font-semibold text-text-primary">Texture:</span> Sharp, defined</div>
+          </div>
+        </div>
+        <div class="bg-[rgba(18,18,32,0.94)] border border-[rgba(42,42,70,0.4)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">🌀</span>
+            <h4 class="font-bold text-sm m-0 text-emerald-light">Chaos / Disorientation</h4>
+          </div>
+          <div class="space-y-1 text-xs text-text-secondary">
+            <div><span class="font-semibold text-text-primary">Lighting:</span> Practical, mixed temps, practicals</div>
+            <div><span class="font-semibold text-text-primary">Color:</span> Mixed (neon, green, red)</div>
+            <div><span class="font-semibold text-text-primary">Contrast:</span> Extreme, uneven</div>
+            <div><span class="font-semibold text-text-primary">Texture:</span> Gritty, noisy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="hr-emerald">
+
+    <!-- SECTION 7: AI Prompting -->
+    <div class="crunch-section">
+      <h2><span class="icon">🤖</span> How to Prompt Lighting &amp; Composition in AI</h2>
+      <p>AI video generators speak <strong>visual language</strong>. Use precise cinematography vocabulary to get cinematic results.</p>
+
+      <h3>Lighting Keywords for Prompts</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-4">
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">1</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"three-point lighting"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Key + fill + backlight. Professional, clean, studio look.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">2</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"chiaroscuro lighting"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">High contrast, deep shadows, dramatic. Single strong light source.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">3</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"Rembrandt lighting"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Triangle of light on cheek. Classic portrait. Cinematic feel.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">4</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"golden hour"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Warm, low-angle sun. 3,500–4,500K. Magical, warm, beautiful.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">5</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"neon lighting"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Colorful, artificial, cyberpunk. Purple, pink, blue.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">6</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"practical lighting"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Motivated by visible sources (lamps, candles). Naturalistic.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">7</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"hard light"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Sharp shadows, defined edges. Dramatic, harsh.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">8</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"soft light"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Diffused, gentle shadows. Flattering, dreamy, commercial.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Composition Keywords for Prompts</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-4">
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">1</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"rule of thirds"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Subject off-center. Dynamic, cinematic framing.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">2</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"symmetrical composition"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Perfectly balanced halves. Formal, powerful, Wes Anderson.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">3</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"leading lines"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Visual lines guiding to subject. Deep, directional.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">4</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"frame within a frame"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Subject framed by door/window/architectural element.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">5</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"negative space"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Large empty areas. Isolation, minimalism, vulnerability.</p>
+          </div>
+        </div>
+        <div class="card-emerald p-3 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold flex-shrink-0 mt-0.5">6</span>
+          <div>
+            <h4 class="font-bold text-xs m-0 mb-0.5">"wide angle" / "telephoto"</h4>
+            <p class="text-[11px] text-text-muted leading-relaxed m-0">Controls perspective distortion and compression.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Full Cinematic Prompt Templates</h3>
+      <div class="ai-prompt-box">
+        <span class="label">AI Video Prompt — Film Noir</span>
+        A detective sits alone in a dim office, chiaroscuro lighting, Venetian blinds casting shadow stripes across the room, single desk lamp as key light, smoke curling in a shaft of light, film noir aesthetic, deep shadows, high contrast, cyan and amber palette, anamorphic, cinematic 24fps --ar 16:9
+      </div>
+      <div class="ai-prompt-box">
+        <span class="label">AI Video Prompt — Golden Hour Romance</span>
+        Two figures embracing at sunset, golden hour backlight, warm amber and rose tones, soft romantic lighting, shallow depth of field, silhouetted against a glowing sky, lens flare, dreamy, ethereal, 35mm, soft focus --ar 16:9
+      </div>
+      <div class="ai-prompt-box">
+        <span class="label">AI Video Prompt — Sci-Fi Neon</span>
+        A lone figure walking through a rain-soaked cyberpunk alley, neon purple and blue reflections on wet pavement, symmetrical composition, leading lines from neon signs, volumetric fog, high contrast, cool color palette, cinematic --ar 16:9
+      </div>
+
+      <div class="crunch-tip">
+        <strong>🤖 Pro Prompting Tip:</strong> Always put <strong>lighting first</strong> in your prompt ("chiaroscuro lighting, Rembrandt key, low contrast"), then composition ("rule of thirds, leading lines"), then subject. AI prioritizes early words.
+      </div>
+    </div>
+
+    <hr class="hr-emerald">
+
+    <!-- SECTION 8: Videos -->
+    <div class="crunch-section">
+      <h2><span class="icon">📺</span> Watch &amp; Learn</h2>
+      <p>Two essential videos to cement your lighting and composition knowledge.</p>
+      <div class="video-grid">
+        <div>
+          <h3 class="text-base mb-2">Three-Point Lighting Explained</h3>
+          <div class="video-wrap"><iframe src="https://www.youtube.com/embed/G2aaK8f7FPA" title="Three-Point Lighting" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        </div>
+        <div>
+          <h3 class="text-base mb-2">Composition Rules for Filmmakers</h3>
+          <div class="video-wrap"><iframe src="https://www.youtube.com/embed/6cf7HGO8B6k" title="Composition for Filmmakers" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="hr-emerald">
+
+    <!-- SECTION 9: Action Items -->
+    <div class="crunch-section">
+      <div class="key-takeaway">
+        <h4>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55efc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Key Takeaways
+        </h4>
+        <p>Three-point lighting is the foundation of every lighting setup. Contrast ratio = mood. Color temperature affects emotion before the audience knows why. Every shot needs 3 depth layers. Composition rules exist to be mastered, then broken. The teal/orange palette works because it's complementary to skin. For AI prompts: lighting first, composition second, subject third.</p>
+      </div>
+
+      <h3 class="mt-8">📋 Your Action Steps</h3>
+      <div class="action-steps">
+        <div class="action-step">
+          <span class="action-step-num">1</span>
+          <p><strong>Set up three-point lighting</strong> with a friend/subject. Shoot at each contrast ratio (1:1 → 16:1). Learn what each feels like.</p>
+        </div>
+        <div class="action-step">
+          <span class="action-step-num">2</span>
+          <p><strong>Recreate 5 lighting styles</strong> — high-key, low-key, Rembrandt, butterfly, chiaroscuro. Photograph each. Compare.</p>
+        </div>
+        <div class="action-step">
+          <span class="action-step-num">3</span>
+          <p><strong>Analyze film stills</strong> — Find 10 movie frames. Draw the composition grid. Note lighting style, color palette, and depth layers.</p>
+        </div>
+        <div class="action-step">
+          <span class="action-step-num">4</span>
+          <p><strong>Generate 5 AI videos</strong> with precise lighting prompts. Compare results against your real-world lighting practice.</p>
+        </div>
+      </div>
+
+      <div class="text-center my-10">
+        <a href="../courses.html" class="btn btn-primary" class="text-base px-9 py-4">Explore All Courses →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="flex items-center gap-2.5 text-xl font-extrabold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+            AI Film School
+          </div>
+          <p>Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Learn</div>
+          <ul class="footer-links">
+            <li><a href="../courses.html">Courses</a></li>
+            <li><a href="../lessons/storyboarding-crash-course.html">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AI Film School. All courses free and open.</span>
+        <span>A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Film School — Free AI Filmmaking Courses</title>
+  <meta name="description" content="Learn AI-powered filmmaking for free. Open courses in AI video generation, VFX, editing, and prompt engineering for film.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="AI Film School — Free AI Filmmaking Courses">
+  <meta property="og:description" content="Learn AI-powered filmmaking for free. Open courses in AI video generation, VFX, editing, and prompt engineering for film.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=60">
+  <meta property="og:url" content="https://aifilmschool.com">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Design System CSS (Tailwind v4) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 px-6 py-4" id="navbar">
+    <div class="max-w-[1280px] mx-auto flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight no-underline">
+        <!-- Clapperboard SVG -->
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/>
+          <line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/>
+          <polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/>
+          <polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/>
+          <polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/>
+        </svg>
+        <span class="text-text-primary">AI Film School</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0" id="navMenu">
+        <li>
+          <a href="index.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="courses.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18"/>
+              <path d="M9 21V9"/>
+            </svg>
+            Courses
+          </a>
+        </li>
+        <li>
+          <a href="articles.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16v16H4V4z"/>
+              <path d="M4 8h16"/>
+              <path d="M8 12h8"/>
+              <path d="M8 16h6"/>
+            </svg>
+            Articles
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="8" r="2"/>
+              <path d="M8 18c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/>
+            </svg>
+            About
+          </a>
+        </li>
+        <li>
+          <a href="contact.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+            Contact
+          </a>
+        </li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="courses.html" class="btn-emerald btn-sm hidden sm:inline-flex">Start Learning</a>
+        <button class="md:hidden flex flex-col gap-1.5 p-2 bg-none border-none cursor-pointer" id="navToggle" aria-label="Toggle menu">
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&q=50" alt="" class="absolute inset-0 w-full h-full object-cover" loading="eager" fetchpriority="high">
+    <div class="hero-overlay"></div>
+    <div class="relative z-10 max-w-[1280px] mx-auto px-6 text-center">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-glow border border-emerald/20 text-sm font-semibold text-emerald-light mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse-dot"></span>
+        100% Free — No Sign-Up Required
+      </div>
+      <!-- Title -->
+      <h1 class="text-5xl md:text-7xl font-black leading-[1.05] tracking-[-0.03em] mb-6">
+        Learn <span class="text-gradient-emerald">AI Filmmaking</span><br>Step by Step
+      </h1>
+      <!-- Subtitle -->
+      <p class="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed mb-10">
+        Open courses with real lessons, tutorials, and projects. Go from beginner to creating your first AI-powered film — completely free.
+      </p>
+      <!-- Buttons -->
+      <div class="flex items-center justify-center gap-4 flex-wrap">
+        <a href="lessons/runway-gen3.html" class="btn-emerald">
+          Start First Lesson
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/>
+            <path d="M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="courses.html" class="btn-outline">Browse All Courses</a>
+      </div>
+      <!-- Stats Row — honest, no fake numbers -->
+      <div class="flex items-center justify-center gap-8 md:gap-12 mt-16 pt-12 border-t border-border-light">
+        <div class="text-center">
+          <div class="text-2xl md:text-3xl font-extrabold bg-gradient-to-br from-emerald-light to-emerald bg-clip-text text-transparent">22</div>
+          <div class="text-xs md:text-sm text-text-muted mt-1">Free Courses</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl md:text-3xl font-extrabold bg-gradient-to-br from-emerald-light to-emerald bg-clip-text text-transparent">✓</div>
+          <div class="text-xs md:text-sm text-text-muted mt-1">No Sign-Up</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl md:text-3xl font-extrabold bg-gradient-to-br from-emerald-light to-emerald bg-clip-text text-transparent">✓</div>
+          <div class="text-xs md:text-sm text-text-muted mt-1">Always Free</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BEGINNER TIER ===== -->
+  <section class="py-16 md:py-20 px-6">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald/15 text-emerald-light text-xs font-bold uppercase tracking-wider border border-emerald/20">Tier 1</span>
+      </div>
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Beginner</h2>
+      <p class="text-text-secondary text-sm md:text-base mb-10 max-w-2xl">No experience needed. Learn the language of cinema — shots, angles, movement, composition, lighting — and how to use AI tools to create your first video.</p>
+      <div class="space-y-4">
+        <!-- Module 1 -->
+        <a href="lessons/storyboarding-mod1-shots.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-emerald/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">1</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-light">Beginner</span>
+              <span class="text-xs text-text-muted">· 8 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-emerald-light transition-colors truncate">Camera Shots &amp; Sizes</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Learn 7 essential shot sizes from extreme wide to extreme close-up — the visual vocabulary of filmmaking.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-emerald transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 2 -->
+        <a href="lessons/storyboarding-mod2-angles.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-emerald/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">2</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-light">Beginner</span>
+              <span class="text-xs text-text-muted">· 8 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-emerald-light transition-colors truncate">Camera Angles &amp; Power</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Explore how high, low, and eye-level angles shape audience perception and narrative power in every scene.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-emerald transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 3 -->
+        <a href="lessons/storyboarding-mod3-movement.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-emerald/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">3</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-light">Beginner</span>
+              <span class="text-xs text-text-muted">· 7 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-emerald-light transition-colors truncate">Camera Movement</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Master pan, tilt, dolly, tracking, and handheld — how motion drives storytelling and emotional impact.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-emerald transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 4 -->
+        <a href="lessons/lighting-mod2.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-emerald/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">4</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-light">Beginner</span>
+              <span class="text-xs text-text-muted">· 8 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-emerald-light transition-colors truncate">Composition Rules</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Rule of thirds, leading lines, depth, and framing techniques that transform ordinary shots into cinematic frames.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-emerald transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 5 -->
+        <a href="lessons/lighting-mod1.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-emerald/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">5</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-light">Beginner</span>
+              <span class="text-xs text-text-muted">· 7 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-emerald-light transition-colors truncate">Three-Point Lighting</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Key, fill, and backlight — the foundational lighting setup that gives every scene depth, mood, and dimension.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-emerald transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 6 -->
+        <a href="lessons/runway-gen3.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-emerald/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">6</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-light">Beginner</span>
+              <span class="text-xs text-text-muted">· 15 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-emerald-light transition-colors truncate">Intro to AI Video</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Generate your first AI video clip. Learn text-to-video basics, prompt structure, and platform navigation with Runway Gen-3.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-emerald transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+      <div class="mt-6 text-center">
+        <a href="courses.html?tier=beginner" class="text-sm text-emerald-light hover:text-emerald transition-colors">View all Beginner modules &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIER SEPARATOR ===== -->
+  <div class="max-w-[1280px] mx-auto px-6"><div class="h-px bg-gradient-to-r from-transparent via-border-light to-transparent"></div></div>
+
+  <!-- ===== INTERMEDIATE TIER ===== -->
+  <section class="py-16 md:py-20 px-6">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[rgba(253,203,110,0.15)] text-[#fdcb6e] text-xs font-bold uppercase tracking-wider border border-[rgba(253,203,110,0.2)]">Tier 2</span>
+      </div>
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Intermediate</h2>
+      <p class="text-text-secondary text-sm md:text-base mb-10 max-w-2xl">Build on your foundations. Learn storyboarding, color theory, camera craft, cinematic prompting, and sound design to create polished AI films.</p>
+      <div class="space-y-4">
+        <!-- Module 1 -->
+        <a href="lessons/storyboarding-mod4-ai.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-[#fdcb6e]/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#fdcb6e] text-[#1a1a2e] text-lg font-bold flex-shrink-0 self-start mt-0.5">1</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#fdcb6e]">Intermediate</span>
+              <span class="text-xs text-text-muted">· 10 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-[#fdcb6e] transition-colors truncate">Storyboarding &amp; Pre-Vis</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Combine traditional storyboarding with AI pre-visualization tools to plan your film frame by frame before a single shot is captured.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#fdcb6e]"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-[#fdcb6e] transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 2 -->
+        <a href="lessons/lighting-mod3.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-[#fdcb6e]/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#fdcb6e] text-[#1a1a2e] text-lg font-bold flex-shrink-0 self-start mt-0.5">2</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#fdcb6e]">Intermediate</span>
+              <span class="text-xs text-text-muted">· 8 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-[#fdcb6e] transition-colors truncate">Color Theory for Film</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Understand color palettes, complementary schemes, and psychological associations that define a film's visual identity.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#fdcb6e]"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-[#fdcb6e] transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 3 -->
+        <a href="lessons/camera-craft-index.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-[#fdcb6e]/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#fdcb6e] text-[#1a1a2e] text-lg font-bold flex-shrink-0 self-start mt-0.5">3</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#fdcb6e]">Intermediate</span>
+              <span class="text-xs text-text-muted">· 15 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-[#fdcb6e] transition-colors truncate">Camera Craft</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">DSLR to ARRI, prime vs zoom, exposure triangle, sensor sizes, and color science — everything about cameras that matters on set.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#fdcb6e]"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-[#fdcb6e] transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 4 -->
+        <a href="lessons/prompt-engineering.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-[#fdcb6e]/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#fdcb6e] text-[#1a1a2e] text-lg font-bold flex-shrink-0 self-start mt-0.5">4</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#fdcb6e]">Intermediate</span>
+              <span class="text-xs text-text-muted">· 15 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-[#fdcb6e] transition-colors truncate">Cinematic Prompting</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Write professional-grade prompts that control camera angle, lighting style, mood, composition, and aesthetic reference with precision.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#fdcb6e]"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-[#fdcb6e] transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 5 -->
+        <a href="courses.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-[#fdcb6e]/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#fdcb6e] text-[#1a1a2e] text-lg font-bold flex-shrink-0 self-start mt-0.5">5</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#fdcb6e]">Intermediate</span>
+              <span class="text-xs text-text-muted">· 12 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-[#fdcb6e] transition-colors truncate">Sound &amp; Music for Film</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Design immersive soundscapes with AI tools — dialogue, Foley, ambience, and custom scoring that elevates every project.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#fdcb6e]"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-[#fdcb6e] transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+      <div class="mt-6 text-center">
+        <a href="courses.html?tier=intermediate" class="text-sm text-[#fdcb6e] hover:text-[#f5c542] transition-colors">View all Intermediate modules &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIER SEPARATOR ===== -->
+  <div class="max-w-[1280px] mx-auto px-6"><div class="h-px bg-gradient-to-r from-transparent via-border-light to-transparent"></div></div>
+
+  <!-- ===== PRO TIER ===== -->
+  <section class="py-16 md:py-20 px-6">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[rgba(255,118,117,0.15)] text-[#ff7675] text-xs font-bold uppercase tracking-wider border border-[rgba(255,118,117,0.2)]">Tier 3</span>
+      </div>
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Pro</h2>
+      <p class="text-text-secondary text-sm md:text-base mb-10 max-w-2xl">Advanced techniques for professional AI filmmakers. VFX pipelines, production workflows, camera mastery, and the business of AI cinema.</p>
+      <div class="space-y-4">
+        <!-- Module 1 -->
+        <a href="lessons/ai-vfx-pipeline.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-[#ff7675]/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#ff7675] text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">1</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#ff7675]">Pro</span>
+              <span class="text-xs text-text-muted">· 15 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-[#ff7675] transition-colors truncate">AI VFX Pipeline</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Build a complete visual effects pipeline using AI — rotoscoping, environment generation, compositing, and neural rendering.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#ff7675]"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-[#ff7675] transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 2 -->
+        <a href="lessons/runway-gen3-lesson8.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-[#ff7675]/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#ff7675] text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">2</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#ff7675]">Pro</span>
+              <span class="text-xs text-text-muted">· 12 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-[#ff7675] transition-colors truncate">Production Workflow</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">End-to-end AI film production from script breakdown to final export. Manage assets, timelines, and iterative refinement like a pro.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#ff7675]"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-[#ff7675] transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 3 -->
+        <a href="lessons/camera-mod1-cameras.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-[#ff7675]/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#ff7675] text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">3</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#ff7675]">Pro</span>
+              <span class="text-xs text-text-muted">· 10 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-[#ff7675] transition-colors truncate">Camera Craft Deep Dive</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Advanced cinematography techniques — anamorphic framing, depth of field control, lens characteristics, and on-set decision making.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#ff7675]"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-[#ff7675] transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <!-- Module 4 -->
+        <a href="courses.html" class="flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-xl bg-bg-card border border-border-light hover:border-[#ff7675]/30 hover:bg-bg-card-hover transition-all group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#ff7675] text-white text-lg font-bold flex-shrink-0 self-start mt-0.5">4</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#ff7675]">Pro</span>
+              <span class="text-xs text-text-muted">· 10 min</span>
+            </div>
+            <h3 class="text-base font-bold text-text-primary group-hover:text-[#ff7675] transition-colors truncate">AI Film Business</h3>
+            <p class="text-sm text-text-muted line-clamp-1 hidden md:block">Monetize your AI filmmaking skills — distribution strategies, festival submissions, licensing models, and building a studio.</p>
+          </div>
+          <div class="hidden sm:flex items-center justify-center w-28 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-bg-tertiary">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#ff7675]"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted group-hover:text-[#ff7675] transition-colors flex-shrink-0"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+      <div class="mt-6 text-center">
+        <a href="courses.html?tier=pro" class="text-sm text-[#ff7675] hover:text-[#ff5f5f] transition-colors">View all Pro modules &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t border-border-light py-16 px-6">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <!-- Brand -->
+        <div>
+          <a href="index.html" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight no-underline mb-4">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/>
+              <line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/>
+              <polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/>
+              <polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/>
+              <polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/>
+            </svg>
+            <span class="text-text-primary">AI Film School</span>
+          </a>
+          <p class="text-sm text-text-secondary leading-relaxed">Free, open courses for AI-powered filmmaking. Learn from industry professionals with step-by-step lessons and real projects.</p>
+        </div>
+        <!-- Courses -->
+        <div>
+          <h4 class="text-sm font-semibold text-text-primary uppercase tracking-wider mb-4">Courses</h4>
+          <ul class="flex flex-col gap-2 list-none m-0 p-0">
+            <li><a href="lessons/runway-gen3.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Runway Gen-3 Guide</a></li>
+            <li><a href="lessons/ai-vfx-pipeline.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">AI VFX Pipeline</a></li>
+            <li><a href="lessons/prompt-engineering.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Prompt Engineering</a></li>
+            <li><a href="courses.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">All Courses</a></li>
+          </ul>
+        </div>
+        <!-- Resources -->
+        <div>
+          <h4 class="text-sm font-semibold text-text-primary uppercase tracking-wider mb-4">Resources</h4>
+          <ul class="flex flex-col gap-2 list-none m-0 p-0">
+            <li><a href="articles.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Articles & Guides</a></li>
+            <li><a href="pages/beginners-guide-ai-video.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Beginner's Guide</a></li>
+            <li><a href="pages/runway-vs-luma.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Runway vs Luma</a></li>
+            <li><a href="about.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">About Us</a></li>
+          </ul>
+        </div>
+        <!-- Community -->
+        <div>
+          <h4 class="text-sm font-semibold text-text-primary uppercase tracking-wider mb-4">Community</h4>
+          <ul class="flex flex-col gap-2 list-none m-0 p-0">
+            <li><a href="contact.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Contact</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Discord Server</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">YouTube Channel</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Twitter / X</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- Footer Bottom -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-border-light">
+        <span class="text-xs text-text-muted">© 2026 AI Film School. A Trillion Empire Initiative. All courses are free and open.</span>
+        <div class="flex items-center gap-3">
+          <!-- X / Twitter -->
+          <a href="#" aria-label="X (Twitter)" class="w-10 h-10 rounded-xl bg-[rgba(255,255,255,0.06)] inline-flex items-center justify-center text-text-secondary hover:bg-emerald hover:text-white hover:-translate-y-[3px] transition-all text-[0px]">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 4l6.5 8.5L4 20h2l5.5-6 4.5 6h5L14 10.5 20 4h-2l-5 5.5L9 4H4z"/>
+            </svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-[rgba(255,255,255,0.06)] inline-flex items-center justify-center text-text-secondary hover:bg-emerald hover:text-white hover:-translate-y-[3px] transition-all text-[0px]">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 9v6l5-3-5-3z" fill="currentColor"/>
+            </svg>
+          </a>
+          <!-- Discord -->
+          <a href="#" aria-label="Discord" class="w-10 h-10 rounded-xl bg-[rgba(255,255,255,0.06)] inline-flex items-center justify-center text-text-secondary hover:bg-emerald hover:text-white hover:-translate-y-[3px] transition-all text-[0px]">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.5 9c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5S11 11.3 11 10.5 10.3 9 9.5 9zm5 0c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5S16 11.3 16 10.5 15.3 9 14.5 9z" fill="currentColor"/>
+              <path d="M19.5 3h-15A1.5 1.5 0 003 4.5v12A1.5 1.5 0 004.5 18H7l1.5 3 3-3h8a1.5 1.5 0 001.5-1.5v-12A1.5 1.5 0 0019.5 3z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-[rgba(255,255,255,0.06)] inline-flex items-center justify-center text-text-secondary hover:bg-emerald hover:text-white hover:-translate-y-[3px] transition-all text-[0px]">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="17" cy="7" r="1" fill="currentColor"/>
+              <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

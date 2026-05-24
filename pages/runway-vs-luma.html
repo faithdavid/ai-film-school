@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runway Gen-3 vs Luma Dream Machine — AI Film School</title>
+  <meta name="description" content="Detailed comparison of Runway Gen-3 and Luma Dream Machine for AI filmmaking. Quality, features, pricing, and workflow comparison.">
+  <meta property="og:title" content="Runway Gen-3 vs Luma Dream Machine — AI Film School">
+  <meta property="og:description" content="Detailed comparison of Runway Gen-3 and Luma Dream Machine for AI filmmaking. Quality, features, pricing, and workflow comparison.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1492724724894-7464c27d0ceb?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-bg-primary text-text-primary font-sans leading-relaxed antialiased">
+
+  <!-- Navigation -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 h-[68px] flex items-center px-6" id="navbar">
+    <div class="max-w-[1280px] mx-auto w-full flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5 font-bold text-lg no-underline">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/>
+          <line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/>
+          <polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/>
+          <polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/>
+          <polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/>
+        </svg>
+        <span class="text-gradient-emerald font-bold">AI Film School</span>
+      </a>
+      <ul class="hidden md:flex list-none gap-8 items-center m-0 p-0">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          Courses
+        </a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm font-medium text-text-primary no-underline relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[2px] after:bg-emerald after:rounded-sm">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4V4z"/><path d="M4 8h16"/><path d="M8 12h8"/><path d="M8 16h6"/></svg>
+          Articles
+        </a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="2"/><path d="M8 18c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/></svg>
+          About
+        </a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M3 7l9 6 9-6"/></svg>
+          Contact
+        </a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="../courses.html" class="btn-emerald btn-sm no-underline hidden sm:inline-flex">Browse Courses</a>
+        <button class="md:hidden flex flex-col gap-1.5 p-2 bg-none border-none cursor-pointer" id="navToggle" aria-label="Toggle menu">
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden min-h-[420px] flex items-center pt-24 pb-16 md:py-28">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1492724724894-7464c27d0ceb?w=300&q=50&q=75" alt="AI Comparison" loading="eager" class="w-full h-full object-cover" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="max-w-[1280px] mx-auto px-6 w-full relative z-10">
+      <div class="max-w-[720px]">
+        <div class="breadcrumb">
+          <a href="../index.html" class="no-underline hover:text-emerald-light transition-colors">Home</a>
+          <span class="text-text-muted">/</span>
+          <a href="../articles.html" class="no-underline hover:text-emerald-light transition-colors">Articles</a>
+          <span class="text-text-muted">/</span>
+          <span class="text-text-muted">Runway vs Luma</span>
+        </div>
+        <div class="section-label">Tool Comparison</div>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-[1.05] mb-4 tracking-[-0.03em]">
+          <span class="text-gradient-emerald">Runway Gen-3</span> vs <span class="text-gradient-emerald">Luma Dream Machine</span>
+        </h1>
+        <p class="text-text-secondary text-lg leading-relaxed max-w-[600px]">A detailed comparison of the two leading AI video generation models. We test across quality, consistency, speed, and creative control.</p>
+        <div class="flex flex-wrap gap-6 mt-6">
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Apr 28, 2026
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            12 min read
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 flex-shrink-0"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Marcus Webb
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <div class="max-w-[1280px] mx-auto px-6 py-10 md:py-16">
+    <main class="max-w-[800px] mx-auto">
+
+      <!-- Film Craft Section -->
+      <div class="mb-12 pb-8 border-b border-border">
+        <div class="section-label">Film Craft Foundation</div>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-4">Choosing the Right Tool for Your Vision</h2>
+        <p class="text-text-secondary leading-relaxed mb-6">Before comparing specs and features, it's worth stepping back and asking a more fundamental question: <strong class="text-text-primary">what kind of filmmaker are you?</strong> The best tool isn't the one with the highest specs — it's the one that matches your creative process and storytelling needs.</p>
+
+        <div class="card-emerald p-6 mb-4">
+          <h4 class="text-emerald font-bold text-base mb-2">The Director's Mindset</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">Great filmmakers don't start by choosing a camera — they start with a vision. The same applies to AI video. <strong class="text-text-primary">Are you building narrative scenes with characters?</strong> You need consistency across shots. <strong class="text-text-primary">Are you creating atmospheric montages?</strong> You need camera control and visual quality. <strong class="text-text-primary">Are you experimenting with abstract visuals?</strong> You need flexibility and iteration speed. Each tool excels in a different domain, and understanding your own creative priorities is the first step to making the right choice.</p>
+        </div>
+
+        <div class="card-emerald p-6 mb-4">
+          <h4 class="text-emerald font-bold text-base mb-2">Cinematic Language Across Platforms</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">Every AI video platform speaks a slightly different dialect of cinematic language. Runway's architecture understands <strong class="text-text-primary">camera vocabulary</strong> (dolly, pan, tilt, crane, tracking) exceptionally well — it was designed with cinematographers in mind. Luma's architecture prioritizes <strong class="text-text-primary">character identity</strong> and <strong class="text-text-primary">temporal coherence</strong> — it understands that a face should look the same from one frame to the next. Knowing these architectural philosophies helps you choose the tool that speaks your creative language.</p>
+        </div>
+
+        <div class="card-emerald p-6 mb-4">
+          <h4 class="text-emerald font-bold text-base mb-2">Workflow Integration: Beyond the Tool</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">A tool is only as good as how it fits into your pipeline. Consider <strong class="text-text-primary">export formats</strong> (ProRes, H.264, image sequences), <strong class="text-text-primary">API access</strong> for batch generation, <strong class="text-text-primary">editing software integration</strong> (direct exports to Premiere, DaVinci, Final Cut), and <strong class="text-text-primary">collaboration features</strong> for team workflows. The best AI video tool is the one that disappears into your process — letting you focus on storytelling instead of fighting with software.</p>
+        </div>
+
+        <!-- YouTube Embed -->
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/6cf7HGO8B6k" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy" title="Composition for Filmmakers"></iframe>
+        </div>
+      </div>
+
+      <!-- Existing Content -->
+      <p class="text-text-secondary leading-relaxed mb-8">Runway Gen-3 and Luma Dream Machine are the two most popular AI video generation platforms for filmmakers. Both produce stunning results, but they have distinct strengths that make them better suited for different types of projects. In this comparison, we test both across 10 key categories to help you choose the right tool for your work.</p>
+
+      <figure class="my-8">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&q=50" alt="Comparison" loading="lazy" class="w-full rounded-xl">
+        <figcaption class="text-text-muted text-sm text-center mt-3">Both tools excel in different areas — choosing the right one depends on your project</figcaption>
+      </figure>
+
+      <h2 class="text-2xl font-extrabold tracking-tight mt-12 mb-4">Quick Verdict</h2>
+      <p class="text-text-secondary leading-relaxed mb-4"><strong class="text-text-primary">Choose Runway Gen-3 if:</strong> You need maximum creative control with camera movements, Motion Brush, and the widest range of creative tools. It's the better choice for narrative filmmaking where you need precise direction over every shot.</p>
+      <p class="text-text-secondary leading-relaxed mb-8"><strong class="text-text-primary">Choose Luma Dream Machine if:</strong> Character consistency is your top priority, or you want to create longer narrative sequences with reliable character appearance across multiple shots. Luma's keyframe system gives you more control over specific moments in time.</p>
+
+      <h2 class="text-2xl font-extrabold tracking-tight mt-12 mb-4">Comparison by Category</h2>
+
+      <div class="content-card mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-8 h-8 rounded-full bg-emerald-glow flex items-center justify-center text-emerald font-bold text-sm">1</span>
+          <h3 class="text-xl font-bold">Video Quality</h3>
+        </div>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Runway Gen-3:</strong> Produces consistently high-quality output with excellent lighting, texture detail, and color accuracy. Strengths include atmospheric scenes, landscapes, and cinematic lighting. Can sometimes struggle with complex character movements.</p>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Luma Dream Machine:</strong> Matches Runway on quality with a slight edge in character rendering. Faces and hands — traditionally difficult for AI — look more natural in Luma output. Background detail is comparable.</p>
+        <p class="text-emerald font-semibold text-sm"><strong>Winner:</strong> Tie — both produce stunning, usable footage</p>
+      </div>
+
+      <div class="content-card mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-8 h-8 rounded-full bg-emerald-glow flex items-center justify-center text-emerald font-bold text-sm">2</span>
+          <h3 class="text-xl font-bold">Character Consistency</h3>
+        </div>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Runway Gen-3:</strong> Moderate consistency. Characters can change appearance between prompts unless you use the same reference image and seed. Works well for single-shot scenes.</p>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Luma Dream Machine:</strong> Excellent consistency. Luma's model maintains character identity better across different angles and actions, making it the current leader for narrative work.</p>
+        <p class="text-emerald font-semibold text-sm"><strong>Winner:</strong> Luma Dream Machine</p>
+      </div>
+
+      <div class="content-card mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-8 h-8 rounded-full bg-emerald-glow flex items-center justify-center text-emerald font-bold text-sm">3</span>
+          <h3 class="text-xl font-bold">Camera Control</h3>
+        </div>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Runway Gen-3:</strong> Best-in-class camera control. Supports dolly, pan, tilt, zoom, tracking, and crane movements through detailed prompting. The most filmmaker-friendly camera system available.</p>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Luma Dream Machine:</strong> Basic camera control. Supports zoom and gentle movements but lacks the precise vocabulary for complex camera directions.</p>
+        <p class="text-emerald font-semibold text-sm"><strong>Winner:</strong> Runway Gen-3</p>
+      </div>
+
+      <div class="content-card mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-8 h-8 rounded-full bg-emerald-glow flex items-center justify-center text-emerald font-bold text-sm">4</span>
+          <h3 class="text-xl font-bold">Motion Brush / Targeted Animation</h3>
+        </div>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Runway Gen-3:</strong> Excellent Motion Brush feature lets you paint movement onto specific areas. Essential for controlling exactly where animation happens in your scene.</p>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Luma Dream Machine:</strong> No equivalent to Motion Brush. Motion is controlled through prompts and keyframes only.</p>
+        <p class="text-emerald font-semibold text-sm"><strong>Winner:</strong> Runway Gen-3</p>
+      </div>
+
+      <div class="content-card mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-8 h-8 rounded-full bg-emerald-glow flex items-center justify-center text-emerald font-bold text-sm">5</span>
+          <h3 class="text-xl font-bold">Generation Speed</h3>
+        </div>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Runway Gen-3:</strong> 2-3 minutes per 10-second clip</p>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Luma Dream Machine:</strong> 1-2 minutes per 5-second clip</p>
+        <p class="text-emerald font-semibold text-sm"><strong>Winner:</strong> Luma (faster, but shorter clips)</p>
+      </div>
+
+      <div class="content-card mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-8 h-8 rounded-full bg-emerald-glow flex items-center justify-center text-emerald font-bold text-sm">6</span>
+          <h3 class="text-xl font-bold">Aspect Ratios</h3>
+        </div>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Runway Gen-3:</strong> 16:9, 1:1, 9:16, 4:3, 21:9</p>
+        <p class="text-text-secondary text-sm leading-relaxed mb-2"><strong class="text-text-primary">Luma Dream Machine:</strong> 16:9, 1:1, 9:16</p>
+        <p class="text-emerald font-semibold text-sm"><strong>Winner:</strong> Runway Gen-3</p>
+      </div>
+
+      <figure class="my-8">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=50" alt="Film production" loading="lazy" class="w-full rounded-xl">
+        <figcaption class="text-text-muted text-sm text-center mt-3">Both tools have unique strengths that make them valuable in different production scenarios</figcaption>
+      </figure>
+
+      <h2 class="text-2xl font-extrabold tracking-tight mt-12 mb-4">When to Use Both</h2>
+      <p class="text-text-secondary leading-relaxed mb-4">Many professional AI filmmakers use both tools in a single workflow. For example:</p>
+      <ol class="list-none p-0 m-0 space-y-3 mb-8">
+        <li class="flex items-start gap-3 text-text-secondary leading-relaxed"><span class="w-6 h-6 rounded-full bg-emerald text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>Use <strong class="text-text-primary">Luma</strong> to generate consistent character shots for your narrative</li>
+        <li class="flex items-start gap-3 text-text-secondary leading-relaxed"><span class="w-6 h-6 rounded-full bg-emerald text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>Use <strong class="text-text-primary">Runway</strong> for establishing shots, camera movements, and atmospheric sequences</li>
+        <li class="flex items-start gap-3 text-text-secondary leading-relaxed"><span class="w-6 h-6 rounded-full bg-emerald text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>Combine them in your editing timeline for a varied, dynamic final product</li>
+      </ol>
+
+      <h2 class="text-2xl font-extrabold tracking-tight mt-12 mb-4">Our Recommendation</h2>
+      <p class="text-text-secondary leading-relaxed mb-8">If you can only choose one platform to start with, we recommend <strong class="text-text-primary">Runway Gen-3</strong> because of its wider creative control and more filmmaker-friendly toolset. Add Luma to your toolkit when you need reliable character consistency for narrative projects.</p>
+
+      <!-- CTA -->
+      <div class="cta-box my-12">
+        <h3 class="text-2xl font-extrabold tracking-tight mb-4">Master Runway Gen-3</h3>
+        <p class="text-text-secondary leading-relaxed max-w-[500px] mx-auto mb-6">Our complete 8-lesson course will take you from beginner to pro with Runway's powerful tools.</p>
+        <a href="../lessons/runway-gen3.html" class="btn-emerald text-lg no-underline inline-flex">Start Runway Course →</a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-border py-12 md:py-16">
+    <div class="max-w-[1280px] mx-auto px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12">
+        <div>
+          <a href="../index.html" class="flex items-center gap-2.5 font-bold text-lg no-underline mb-4">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/>
+              <line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/>
+              <polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/>
+              <polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/>
+              <polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/>
+            </svg>
+            <span class="text-gradient-emerald font-bold">AI Film School</span>
+          </a>
+          <p class="text-text-muted text-sm leading-relaxed max-w-[280px]">Empowering the next generation of AI filmmakers with free, high-quality education. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="text-text-muted text-xs font-bold uppercase tracking-wider mb-5">Courses</div>
+          <ul class="list-none p-0 m-0 space-y-3">
+            <li><a href="../courses.html" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">AI Video Generation</a></li>
+            <li><a href="../courses.html" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">AI Visual Effects</a></li>
+            <li><a href="../courses.html" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">AI Editing</a></li>
+            <li><a href="../courses.html" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Prompt Engineering</a></li>
+            <li><a href="../courses.html" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">AI Audio & Music</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-text-muted text-xs font-bold uppercase tracking-wider mb-5">Resources</div>
+          <ul class="list-none p-0 m-0 space-y-3">
+            <li><a href="../articles.html" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Articles & Guides</a></li>
+            <li><a href="#" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Student Showcase</a></li>
+            <li><a href="#" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Tool Directory</a></li>
+            <li><a href="#" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Community Forum</a></li>
+            <li><a href="#" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Help Center</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-text-muted text-xs font-bold uppercase tracking-wider mb-5">Company</div>
+          <ul class="list-none p-0 m-0 space-y-3">
+            <li><a href="../about.html" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">About Us</a></li>
+            <li><a href="../contact.html" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Contact</a></li>
+            <li><a href="#" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Careers</a></li>
+            <li><a href="#" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="text-text-secondary text-sm no-underline hover:text-emerald-light transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="h-px bg-border mb-8"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <span class="text-text-muted text-sm">&copy; 2026 AI Film School. All courses are free and open.</span>
+        <div class="flex items-center gap-4">
+          <a href="#" aria-label="Twitter" class="text-text-muted hover:text-emerald-light transition-colors">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="text-text-muted hover:text-emerald-light transition-colors">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="#" aria-label="Discord" class="text-text-muted hover:text-emerald-light transition-colors">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="text-text-muted hover:text-emerald-light transition-colors">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+      <span class="block text-center text-text-muted text-xs opacity-60 mt-8">A Trillion Empire Initiative</span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

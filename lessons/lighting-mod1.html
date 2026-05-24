@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three-Point Lighting — Lighting &amp; Composition Module — AI Film School</title>
+  <meta name="description" content="Master three-point lighting: key light, fill light, backlight. Positions, intensities, hardness, contrast ratios, and AI video prompting for cinematic lighting setups.">
+  <meta property="og:title" content="Three-Point Lighting — Lighting &amp; Composition Module">
+  <meta property="og:description" content="Master three-point lighting: key light, fill light, backlight. Positions, intensities, hardness, contrast ratios, and AI video prompting.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=300&q=50&q=75" alt="Three-Point Lighting" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">&#8250;</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">&#8250;</span>
+        <a href="lighting-index.html">Lighting &amp; Composition</a> <span class="text-text-muted">&#8250;</span>
+        <span>Three-Point Lighting</span>
+      </div>
+      <div class="section-label">Module 1 &middot; 5 min read</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Three-Point</span><br>
+        Lighting
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        The foundational lighting setup used in nearly every film, TV show, and photograph. Master the key, fill, and backlight to control mood, depth, and dimension.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Key Light</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Fill Light</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Backlight</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Contrast Ratios</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- SVG DIAGRAM: Three-Point Lighting Top-Down View -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-6 flex items-center gap-3">
+<div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/G2aaK8f7FPA" title="Filmmaking tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="M4.22 4.22l1.42 1.42"/><path d="M18.36 18.36l1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="M4.22 19.78l1.42-1.42"/><path d="M18.36 5.64l1.42-1.42"/></svg>
+          </span>
+          Top-Down Setup Diagram
+        </h2>
+        <div class="card-emerald p-6">
+          <svg viewBox="0 0 400 300" class="max-w-full h-auto mx-auto">
+            <!-- Subject circle -->
+            <circle cx="200" cy="150" r="25" fill="rgba(0,184,148,0.2)" stroke="#00b894" stroke-width="2"/>
+            <text x="200" y="155" text-anchor="middle" fill="#e8e8f0" font-size="12" font-family="Inter, sans-serif">Subject</text>
+            <!-- Key light (top-left) -->
+            <circle cx="90" cy="80" r="18" fill="rgba(255,215,0,0.3)" stroke="#ffd700" stroke-width="2"/>
+            <text x="90" y="65" text-anchor="middle" fill="#ffd700" font-size="9" font-family="Inter, sans-serif">Key</text>
+            <line x1="108" y1="95" x2="180" y2="135" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+            <!-- Fill light (top-right) -->
+            <circle cx="310" cy="100" r="15" fill="rgba(100,149,237,0.3)" stroke="#6495ed" stroke-width="2"/>
+            <text x="310" y="85" text-anchor="middle" fill="#6495ed" font-size="9" font-family="Inter, sans-serif">Fill</text>
+            <line x1="295" y1="110" x2="220" y2="140" stroke="#6495ed" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+            <!-- Backlight (bottom-center) -->
+            <circle cx="200" cy="250" r="15" fill="rgba(255,255,255,0.3)" stroke="#fff" stroke-width="2"/>
+            <text x="200" y="265" text-anchor="middle" fill="#fff" font-size="9" font-family="Inter, sans-serif">Back</text>
+            <line x1="200" y1="235" x2="200" y2="175" stroke="#fff" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+            <!-- Camera icon -->
+            <rect x="175" y="10" width="50" height="30" rx="4" fill="none" stroke="#00b894" stroke-width="1.5"/>
+            <text x="200" y="30" text-anchor="middle" fill="#00b894" font-size="9" font-family="Inter, sans-serif">CAMERA</text>
+            <!-- Labels -->
+            <text x="85" y="145" text-anchor="middle" fill="#a0a0c0" font-size="8" font-family="Inter, sans-serif">45 left</text>
+            <text x="315" y="145" text-anchor="middle" fill="#a0a0c0" font-size="8" font-family="Inter, sans-serif">30 right</text>
+            <text x="60" y="190" text-anchor="middle" fill="#a0a0c0" font-size="8" font-family="Inter, sans-serif">Behind subject</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- THREE LIGHTS EXPLAINED -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18v-6"/><path d="M12 6h.01"/><circle cx="12" cy="12" r="10"/></svg>
+          </span>
+          The Three Lights
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Key Light -->
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-[#ffd700] flex items-center justify-center text-[10px] font-bold text-black">K</span>
+              <h3 class="font-bold text-base">Key Light</h3>
+            </div>
+            <p class="text-text-secondary text-sm leading-relaxed mb-3">The <strong class="text-text-primary">primary light source</strong>. Placed <strong class="text-text-primary">45 degrees</strong> to the side of the camera and <strong class="text-text-primary">30-45 degrees</strong> above the subject's eye line. Defines the shape, texture, and mood of the shot.</p>
+            <ul class="space-y-1.5 text-xs text-text-secondary">
+              <li class="flex items-start gap-2"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Hard light:</strong> Small source, harsh shadows, dramatic</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Soft light:</strong> Large source, gentle falloff, flattering</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Intensity:</strong> Strongest of the three lights</span></li>
+            </ul>
+          </div>
+          <!-- Fill Light -->
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-[#6495ed] flex items-center justify-center text-[10px] font-bold text-white">F</span>
+              <h3 class="font-bold text-base">Fill Light</h3>
+            </div>
+            <p class="text-text-secondary text-sm leading-relaxed mb-3">The <strong class="text-text-primary">secondary light</strong> placed opposite the key, typically <strong class="text-text-primary">30 degrees</strong> from camera on the other side. Softens shadows created by the key light. Controls <strong class="text-text-primary">contrast ratio</strong>.</p>
+            <ul class="space-y-1.5 text-xs text-text-secondary">
+              <li class="flex items-start gap-2"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Softer</strong> than the key, often diffused or bounced</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Lower intensity:</strong> 25-50% of key power</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald mt-0.5">-</span> <span>Shadows = drama, fill = clarity</span></li>
+            </ul>
+          </div>
+          <!-- Backlight -->
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[10px] font-bold text-black">B</span>
+              <h3 class="font-bold text-base">Backlight</h3>
+            </div>
+            <p class="text-text-secondary text-sm leading-relaxed mb-3">Also called <strong class="text-text-primary">rim light</strong> or hair light. Placed <strong class="text-text-primary">behind the subject</strong>, opposite the camera. Creates a rim of light that separates the subject from the background, adding <strong class="text-text-primary">depth and dimension</strong>.</p>
+            <ul class="space-y-1.5 text-xs text-text-secondary">
+              <li class="flex items-start gap-2"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Source:</strong> Hard or soft, usually higher than subject</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Intensity:</strong> Comparable to key but angled away</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald mt-0.5">-</span> <span>Critical for <strong class="text-text-primary">3D separation</strong> in flat lighting</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTRAST RATIO TABLE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="12" cy="12" r="6"/></svg>
+          </span>
+          Contrast Ratio Guide
+        </h2>
+        <p class="text-text-secondary text-sm leading-relaxed mb-4">The ratio of key light to fill light determines the mood. A <strong class="text-text-primary">1:1 ratio</strong> is flat and even. <strong class="text-text-primary">8:1</strong> is dramatic chiaroscuro.</p>
+        <div class="ref-bar">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#55efc4,#00b894);height:32px"></div>
+            <div class="bar-content">
+              <div class="bar-title">1:1 — Flat / High-Key</div>
+              <p class="bar-desc">Key and fill at same intensity (+0 stops). <strong>Mood:</strong> Flat, neutral, even. Beauty, commercial, high-key photography.</p>
+              <div class="bar-tags"><span>Even lighting</span><span>Commercial</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#55efc4,#0984e3);height:44px"></div>
+            <div class="bar-content">
+              <div class="bar-title">2:1 — Soft / Natural</div>
+              <p class="bar-desc">Key +1 stop brighter than fill. <strong>Mood:</strong> Soft, natural, conversational. Standard interview, sitcom, daytime drama.</p>
+              <div class="bar-tags"><span>Natural look</span><span>Interview</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#0984e3,#ffa502);height:56px"></div>
+            <div class="bar-content">
+              <div class="bar-title">4:1 — Dramatic / Moody</div>
+              <p class="bar-desc">Key +2 stops brighter than fill. <strong>Mood:</strong> Dramatic, moody, film noir, thriller, tension.</p>
+              <div class="bar-tags"><span>Film noir</span><span>Dramatic</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ffa502,#ff4757);height:68px"></div>
+            <div class="bar-content">
+              <div class="bar-title">8:1 — Extreme / Chiaroscuro</div>
+              <p class="bar-desc">Key +3 stops brighter than fill. <strong>Mood:</strong> Extreme, chiaroscuro, horror, expressionist, high-impact shadow.</p>
+              <div class="bar-tags"><span>High contrast</span><span>Horror</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HARD VS SOFT LIGHT -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          Hard Light vs Soft Light
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="card-emerald p-5">
+            <h3 class="font-bold text-sm mb-2 flex items-center gap-2"><span class="w-4 h-0.5 bg-[#ffd700] inline-block"></span> Hard Light</h3>
+            <p class="text-text-secondary text-xs leading-relaxed">Small, concentrated source (bare bulb, sunlight, focused fresnel). Creates sharp shadow edges, high contrast, reveals texture. Used for drama, noir, and sculpting. The farther the light, the harder the shadows.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h3 class="font-bold text-sm mb-2 flex items-center gap-2"><span class="w-4 h-0.5 bg-[#55efc4] inline-block"></span> Soft Light</h3>
+            <p class="text-text-secondary text-xs leading-relaxed">Large, diffused source (softbox, bounce board, overcast sky). Wraps around the subject, gentle shadow falloff, flattering. The larger the source relative to the subject, the softer the light.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI PROMPT TIPS -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          AI Prompting Tips
+        </h2>
+        <div class="card-emerald p-5 space-y-3">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Example Prompt for Three-Point Lighting</span>
+            <div class="mt-1 bg-bg-tertiary border border-border-light rounded-lg p-3 lesson-code">
+              Cinematic close-up, woman in her 30s, three-point lighting setup, key light from camera-left at 45 degrees casting soft shadow, fill light at 30 degrees right at half intensity, warm backlight creating rim light on hair, shallow depth of field, 35mm lens
+            </div>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Key Terms for AI Video Prompts</span>
+            <p class="text-text-secondary text-xs leading-relaxed mt-1">Use terms like <strong class="text-text-primary">Rembrandt lighting</strong>, <strong class="text-text-primary">split lighting</strong>, <strong class="text-text-primary">butterfly lighting</strong>, <strong class="text-text-primary">chiaroscuro</strong>, <strong class="text-text-primary">high-key</strong>, <strong class="text-text-primary">low-key</strong>, <strong class="text-text-primary">practical light</strong>, <strong class="text-text-primary">motivated light</strong> to give AI generators specific lighting direction.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAV LINKS -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border-light">
+        <a href="lighting-index.html" class="btn-outline btn-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"><polyline points="15 18 9 12 15 6"/></svg> Module Overview</a>
+        <a href="lighting-mod2.html" class="btn-emerald btn-sm">Next: Composition Rules <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="flex items-center gap-2.5 text-xl font-extrabold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+            AI Film School
+          </div>
+          <p>Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Learn</div>
+          <ul class="footer-links">
+            <li><a href="../courses.html">Courses</a></li>
+            <li><a href="../lessons/storyboarding-crash-course.html">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span>A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storyboarding — Modular Course — AI Film School</title>
+  <meta name="description" content="Modular storyboarding course. Four self-contained modules covering shot types, camera angles, camera movement, and AI storyboarding with Midjourney and DALL-E.">
+  <meta property="og:title" content="Storyboarding — Modular Course">
+  <meta property="og:description" content="Four modular lessons on storyboarding for filmmakers. Shot types, camera angles, movement, and AI-powered pre-visualization.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[55vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=50&q=75" alt="Storyboarding" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">&#8250;</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">&#8250;</span>
+        <span>Storyboarding</span>
+      </div>
+      <div class="section-label">Modular Course &middot; 4 modules &middot; 30 min total</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Storyboarding</span><br>
+        Modular Course
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        Four compact modules covering the visual language of filmmaking. Each page is self-contained with SVG diagrams, reference tables, and practical techniques. Start anywhere — complete in under 30 minutes.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Shot Types</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Camera Angles</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Camera Movement</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> AI Storyboarding</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- COURSE INTRO -->
+      <section class="mb-10">
+        <p class="text-text-secondary text-sm leading-relaxed">This course breaks storyboarding into <strong class="text-text-primary">bite-sized modules</strong> — each on a separate page you can finish in 5-8 minutes. Every module includes an SVG diagram, reference tables, and techniques you can apply immediately with traditional drawing or AI tools like Midjourney and DALL-E.</p>
+      </section>
+
+      <!-- MODULE GRID -->
+      <section>
+        <h2 class="lesson-h2"><span class="num"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> Course Modules</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <!-- Module 1 -->
+          <a href="storyboarding-mod1-shots.html" class="card-emerald p-5 no-underline block group">
+            <div class="flex items-start justify-between mb-3">
+              <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Module 1 &middot; 8 min</span>
+              <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-emerald group-hover:bg-emerald/30 transition-colors text-xs font-bold">1</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2 text-text-primary group-hover:text-emerald-light transition-colors">Shot Types &amp; Sizes</h3>
+            <p class="text-text-secondary text-sm leading-relaxed mb-3">The visual vocabulary of filmmaking. Learn 7 essential shot sizes from extreme wide to extreme close-up, what they frame, and the emotional effect of each.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">SVG diagram</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Reference table</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Shot flow</span>
+            </div>
+          </a>
+
+          <!-- Module 2 -->
+          <a href="storyboarding-mod2-angles.html" class="card-emerald p-5 no-underline block group">
+            <div class="flex items-start justify-between mb-3">
+              <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Module 2 &middot; 8 min</span>
+              <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-emerald group-hover:bg-emerald/30 transition-colors text-xs font-bold">2</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2 text-text-primary group-hover:text-emerald-light transition-colors">Camera Angles</h3>
+            <p class="text-text-secondary text-sm leading-relaxed mb-3">Where you place the camera is a political statement. Understand 6 camera angles and how each controls power dynamics and emotional response.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">SVG angle diagram</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Power table</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Film examples</span>
+            </div>
+          </a>
+
+          <!-- Module 3 -->
+          <a href="storyboarding-mod3-movement.html" class="card-emerald p-5 no-underline block group">
+            <div class="flex items-start justify-between mb-3">
+              <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Module 3 &middot; 7 min</span>
+              <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-emerald group-hover:bg-emerald/30 transition-colors text-xs font-bold">3</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2 text-text-primary group-hover:text-emerald-light transition-colors">Camera Movement</h3>
+            <p class="text-text-secondary text-sm leading-relaxed mb-3">Movement reveals information over time. Master 8 camera moves — pan, tilt, dolly, truck, crane, steadicam, handheld, zoom — and their psychological effects.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">SVG movement arrows</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">8 move types</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Kinetic storytelling</span>
+            </div>
+          </a>
+
+          <!-- Module 4 -->
+          <a href="storyboarding-mod4-ai.html" class="card-emerald p-5 no-underline block group">
+            <div class="flex items-start justify-between mb-3">
+              <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Module 4 &middot; 7 min</span>
+              <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-emerald group-hover:bg-emerald/30 transition-colors text-xs font-bold">4</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2 text-text-primary group-hover:text-emerald-light transition-colors">AI Storyboarding</h3>
+            <p class="text-text-secondary text-sm leading-relaxed mb-3">Generate storyboards even if you can't draw. Stick-figure method, Midjourney and DALL-E prompt templates, shot flow patterns, 180° rule, and aspect ratios.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Prompt templates</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Stick-figure method</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Aspect ratios</span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- QUICK START -->
+      <section class="mt-10">
+        <div class="card-emerald p-6">
+          <h3 class="font-bold text-lg mb-3 flex items-center gap-2">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Quick Start
+          </h3>
+          <p class="text-text-secondary text-sm leading-relaxed">Start with <a href="storyboarding-mod1-shots.html" class="text-emerald-light hover:text-emerald transition-colors">Module 1: Shot Types &amp; Sizes</a> to build your visual vocabulary. Then move through angles, movement, and finally <a href="storyboarding-mod4-ai.html" class="text-emerald-light hover:text-emerald transition-colors">AI Storyboarding</a> to put it all together with AI tools. Each module references the previous one but works as a standalone reference.</p>
+        </div>
+      </section>
+
+      <!-- NAV LINK -->
+      <div class="mt-10 pt-4 border-t border-border-light">
+        <a href="../courses.html" class="btn-outline btn-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"><polyline points="15 18 9 12 15 6"/></svg> All Courses</a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="flex items-center gap-2.5 text-xl font-extrabold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+            AI Film School
+          </div>
+          <p>Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Learn</div>
+          <ul class="footer-links">
+            <li><a href="../courses.html">Courses</a></li>
+            <li><a href="../lessons/storyboarding-index.html">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span>A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

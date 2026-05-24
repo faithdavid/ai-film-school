@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Craft — Modular Course — AI Film School</title>
+  <meta name="description" content="Modular Camera Craft course. Three self-contained modules covering cameras, lenses, and exposure. SVG diagrams, comparison tables, and AI-ready tips.">
+  <meta property="og:title" content="Camera Craft — Modular Course">
+  <meta property="og:description" content="Three modular lessons on camera craft for filmmakers. Each module is compact with visual diagrams and AI prompting tips.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[55vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=300&q=50&q=75" alt="Camera Craft" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">&#8250;</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">&#8250;</span>
+        <span>Camera Craft</span>
+      </div>
+      <div class="section-label">Modular Course &middot; 3 Modules &middot; 17 min total</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Camera Craft</span><br>
+        Modular Course
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        Three compact modules. Each is a self-contained page with comparison tables, SVG diagrams, and AI-ready tips. Start anywhere &mdash; no scrolling through walls of text.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Modular</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> SVG Diagrams</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Comparison Tables</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 17 min</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- COURSE INTRO -->
+      <section class="mb-10">
+        <p class="text-text-secondary text-sm leading-relaxed">This course breaks down camera craft into <strong class="text-text-primary">bite-sized modules</strong> &mdash; each one a separate page you can finish in 5-6 minutes. No long scrolling, no information overload. Each module includes a comparison table or diagram, clear explanations, and AI-ready tips you can use immediately with tools like Runway, Pika, and Sora.</p>
+      </section>
+
+      <!-- MODULE GRID -->
+      <section>
+        <h2 class="lesson-h2"><span class="num"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> Course Modules</h2>
+
+        <div class="grid grid-cols-1 gap-4">
+
+          <!-- Module 1: Cameras -->
+          <a href="camera-mod1-cameras.html" class="card-emerald p-5 no-underline block group">
+            <div class="flex items-start justify-between mb-3">
+              <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Module 1 &middot; 5 min</span>
+              <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-emerald group-hover:bg-emerald/30 transition-colors">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+            <div class="flex items-start gap-4 mb-3">
+              <span class="w-10 h-10 rounded-full bg-emerald flex items-center justify-center text-base font-bold text-white flex-shrink-0 mt-0.5">1</span>
+              <div>
+                <h3 class="font-bold text-lg mb-1 text-text-primary group-hover:text-emerald-light transition-colors">Camera Types</h3>
+                <p class="text-text-secondary text-sm leading-relaxed">DSLR vs Mirrorless vs Cinema vs Phone. Sensor size comparison with SVG diagram. Pick the right tool for your workflow and budget.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">SVG sensor diagram</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Comparison table</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">AI suitability</span>
+            </div>
+          </a>
+
+          <!-- Module 2: Lenses -->
+          <a href="camera-mod2-lenses.html" class="card-emerald p-5 no-underline block group">
+            <div class="flex items-start justify-between mb-3">
+              <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Module 2 &middot; 6 min</span>
+              <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-emerald group-hover:bg-emerald/30 transition-colors">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+            <div class="flex items-start gap-4 mb-3">
+              <span class="w-10 h-10 rounded-full bg-emerald flex items-center justify-center text-base font-bold text-white flex-shrink-0 mt-0.5">2</span>
+              <div>
+                <h3 class="font-bold text-lg mb-1 text-text-primary group-hover:text-emerald-light transition-colors">Lenses</h3>
+                <p class="text-text-secondary text-sm leading-relaxed">Focal lengths from 14mm to 200mm+. Prime vs zoom comparison, FOV wedges SVG diagram, and specialty lenses including anamorphic and macro.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">SVG FOV diagram</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Focal length table</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">Prime vs Zoom</span>
+            </div>
+          </a>
+
+          <!-- Module 3: Exposure -->
+          <a href="camera-mod3-exposure.html" class="card-emerald p-5 no-underline block group">
+            <div class="flex items-start justify-between mb-3">
+              <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Module 3 &middot; 6 min</span>
+              <span class="w-7 h-7 rounded-full bg-emerald/20 flex items-center justify-center text-emerald group-hover:bg-emerald/30 transition-colors">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+            <div class="flex items-start gap-4 mb-3">
+              <span class="w-10 h-10 rounded-full bg-emerald flex items-center justify-center text-base font-bold text-white flex-shrink-0 mt-0.5">3</span>
+              <div>
+                <h3 class="font-bold text-lg mb-1 text-text-primary group-hover:text-emerald-light transition-colors">Exposure Triangle &amp; 180-Degree Rule</h3>
+                <p class="text-text-secondary text-sm leading-relaxed">Aperture, shutter speed, ISO. Depth of field by f-stop table, SVG exposure triangle diagram, and the golden rule of cinematic motion.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">SVG triangle diagram</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">DOF table</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-bg-tertiary border border-border-light text-text-muted">180-degree rule</span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- QUICK START -->
+      <section class="mt-10">
+        <div class="card-emerald p-6">
+          <h3 class="font-bold text-lg mb-3 flex items-center gap-2">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Quick Start
+          </h3>
+          <p class="text-text-secondary text-sm leading-relaxed">Start with <a href="camera-mod1-cameras.html" class="text-emerald-light hover:text-emerald transition-colors">Module 1: Camera Types</a> if you are new to camera gear. Already know the basics? Jump to <a href="camera-mod2-lenses.html" class="text-emerald-light hover:text-emerald transition-colors">Module 2: Lenses</a> or <a href="camera-mod3-exposure.html" class="text-emerald-light hover:text-emerald transition-colors">Module 3: Exposure</a>. Each module is standalone with AI-ready tips throughout.</p>
+        </div>
+      </section>
+
+      <!-- NAV LINK -->
+      <div class="mt-10 pt-4 border-t border-border-light">
+        <a href="../courses.html" class="btn-outline btn-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"><polyline points="15 18 9 12 15 6"/></svg> All Courses</a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="flex items-center gap-2.5 text-xl font-extrabold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+            AI Film School
+          </div>
+          <p>Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Learn</div>
+          <ul class="footer-links">
+            <li><a href="../courses.html">Courses</a></li>
+            <li><a href="../lessons/storyboarding-crash-course.html">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span>A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

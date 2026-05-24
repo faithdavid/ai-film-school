@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Craft: Lenses, Sensors & Cinematography — AI Film School</title>
+  <meta name="description" content="Crash course on camera craft for filmmakers. Camera types, lens categories, focal length, aperture, depth of field, sensor sizes, exposure triangle, color science, and AI video input optimization.">
+  <meta property="og:title" content="Camera Craft: Lenses, Sensors & Cinematography">
+  <meta property="og:description" content="Master camera craft — DSLRs, mirrorless, cinema cameras, lenses, sensors, aperture, exposure triangle, LOG, LUTs, and AI-ready footage.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[70vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=300&q=50&q=75" alt="Camera Craft" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">&#8250;</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">&#8250;</span>
+        <span>Camera Craft Crash Course</span>
+      </div>
+      <div class="section-label">Crunch Course &middot; 18 min read</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Camera Craft:</span><br>
+        Lenses, Sensors &amp; Cinematography
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        The camera is your paintbrush. This crash course covers every technical foundation &mdash; from sensor sizes and lens choices to exposure, color science, and what matters when shooting for AI video generation.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Camera Types</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Lenses</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Sensor Sizes</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Exposure Triangle</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Color Science</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> AI-Ready</span>
+      </div>
+      <div class="flex flex-wrap gap-6 mt-6 items-center">
+        <span class="badge-free">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Free
+        </span>
+        <span class="text-sm text-text-muted">By Trillion Empire Film School</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- SECTION 1: Camera Types -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+          </span>
+          Camera Types &mdash; Which One for Which Job
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">There is no "best" camera. There is only the <strong class="text-text-primary">right camera for your workflow and budget</strong>. Here's how the categories break down.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+              DSLR
+            </h4>
+            <p class="text-sm text-text-muted leading-relaxed mb-1"><strong class="text-text-primary">Examples:</strong> Canon 5D Mark IV, Nikon D850</p>
+            <p class="text-sm text-text-muted leading-relaxed mb-1"><strong class="text-text-primary">Best For:</strong> Photo + video hybrid, budget filmmaking</p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald/10 text-emerald-light font-medium">Pros: Cheap, huge lens library, proven tech</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#ff7675]/10 text-[#ff7675] font-medium">Cons: No 4K 120fps, smaller buffer, mirror slap</span>
+            </div>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><circle cx="8" cy="10" r="1"/><circle cx="16" cy="10" r="1"/><path d="M8 14c0 1.5 2 2.5 4 2.5s4-1 4-2.5"/></svg>
+              Mirrorless
+            </h4>
+            <p class="text-sm text-text-muted leading-relaxed mb-1"><strong class="text-text-primary">Examples:</strong> Sony A7S III, Canon R5C, Panasonic S5 IIX</p>
+            <p class="text-sm text-text-muted leading-relaxed mb-1"><strong class="text-text-primary">Best For:</strong> Run-and-gun, indie films, YouTube</p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald/10 text-emerald-light font-medium">Pros: Compact, great AF, IBIS, high frame rates</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#ff7675]/10 text-[#ff7675] font-medium">Cons: Overheating (some), battery life</span>
+            </div>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="none"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><path d="M2 6L6 2" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><path d="M7 6L11 2" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><path d="M12 6L16 2" stroke="#00b894" stroke-width="2" stroke-linecap="round"/><path d="M17 6L21 2" stroke="#00b894" stroke-width="2" stroke-linecap="round"/></svg>
+              Cinema
+            </h4>
+            <p class="text-sm text-text-muted leading-relaxed mb-1"><strong class="text-text-primary">Examples:</strong> ARRI ALEXA 35, RED V-RAPTOR, Sony VENICE 2</p>
+            <p class="text-sm text-text-muted leading-relaxed mb-1"><strong class="text-text-primary">Best For:</strong> Hollywood features, high-end commercials</p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald/10 text-emerald-light font-medium">Pros: Best color science, internal NDs, RAW, pro I/O</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#ff7675]/10 text-[#ff7675] font-medium">Cons: $$$$, bulky, steep learning curve</span>
+            </div>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><circle cx="8" cy="10" r="1"/><circle cx="16" cy="10" r="1"/><path d="M8 14c0 1.5 2 2.5 4 2.5s4-1 4-2.5"/></svg>
+              Phone
+            </h4>
+            <p class="text-sm text-text-muted leading-relaxed mb-1"><strong class="text-text-primary">Examples:</strong> iPhone 15 Pro, Samsung S24 Ultra</p>
+            <p class="text-sm text-text-muted leading-relaxed mb-1"><strong class="text-text-primary">Best For:</strong> Social media, BTS, run-and-gun doc</p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald/10 text-emerald-light font-medium">Pros: Always with you, incredible computational video</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#ff7675]/10 text-[#ff7675] font-medium">Cons: Small sensor, fixed lens, limited manual</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">Current Sweet Spot:</strong> Mirrorless full-frame (Sony A7S III / Panasonic S5 IIX) &mdash; 90% of cinema camera quality at 20% of the price. The indie filmmaker's choice.</p>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 2: Lenses -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </span>
+          Lens Types &mdash; The Soul of Your Image
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">The lens determines <strong class="text-text-primary">everything</strong> about your image: depth of field, field of view, character, and "look." The camera body is just a box that records what the lens sees.</p>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Prime vs. Zoom</h3>
+        <div class="lesson-compare my-4">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-emerald flex items-center justify-center text-white text-[10px] font-bold">P</span>
+              <h4 class="m-0 text-emerald-light">Prime (Fixed Focal Length)</h4>
+            </div>
+            <ul class="lesson-list" style="margin:0;font-size:0.85rem">
+              <li><strong>Image Quality:</strong> Sharpest, fastest (wider apertures)</li>
+              <li><strong>Aperture:</strong> Typically f/1.2&ndash;f/2.8</li>
+              <li><strong>Weight:</strong> Light, compact</li>
+              <li><strong>Speed on Set:</strong> Change lenses between shots</li>
+              <li><strong>Cinematographer's Choice:</strong> Preferred for features (look, speed)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-[#0984e3] flex items-center justify-center text-white text-[10px] font-bold">Z</span>
+              <h4 class="m-0 text-[#0984e3]">Zoom (Variable Focal Length)</h4>
+            </div>
+            <ul class="lesson-list" style="margin:0;font-size:0.85rem">
+              <li><strong>Image Quality:</strong> Good but compromises at extremes</li>
+              <li><strong>Aperture:</strong> Typically f/2.8&ndash;f/5.6</li>
+              <li><strong>Weight:</strong> Heavy, bulky</li>
+              <li><strong>Speed on Set:</strong> Zoom without swapping</li>
+              <li><strong>Cinematographer's Choice:</strong> Preferred for doc/run-and-gun</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Focal Length Categories</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-4">
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Wide (14&ndash;35mm)</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Expands space. Exaggerates depth. Great for landscapes, establishing shots, and intimate close-ups (distorts face at &lt;24mm). <strong class="text-text-primary">Best: 24mm</strong></p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Standard (35&ndash;70mm)</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Natural human perspective (~50mm). No distortion. The "truthful" lens. Best for dialogue, documentaries, and everyday shooting. <strong class="text-text-primary">Best: 50mm</strong></p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Telephoto (70&ndash;200mm)</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Compresses space. Flattens perspective. Isolates subjects. Great for portraits, sports, wildlife, and cinematic close-ups. <strong class="text-text-primary">Best: 85mm / 135mm</strong></p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Macro</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Extreme close-up capability. 1:1 magnification. For detail shots: eyes, textures, products, nature.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Anamorphic</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Squeezes widescreen image onto sensor. Creates oval bokeh, blue flares, unique 2.39:1 aspect ratio. The "cinematic look."</p>
+          </div>
+        </div>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">The $1000 Starter Kit:</strong> Sony A7 III + 50mm f/1.8 + 24-70mm f/2.8. Two lenses cover 90% of professional work. Add a used 85mm f/1.8 later.</p>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 3: Aperture & Depth of Field -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          Aperture, Depth of Field &amp; Bokeh
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]"><strong class="text-text-primary">Aperture</strong> = the iris inside your lens. Measured in f-stops (f/1.4, f/2.8, f/8, f/16). Lower number = wider opening = more light + shallower depth of field.</p>
+
+        <div class="ref-bar my-4">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ff4757,#ff6b81)"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/1.2 &ndash; f/1.8 &mdash; Maximum Light</div>
+              <p class="bar-desc">Very shallow DOF (eye sharp, ears blurry). Best for isolated portraits, dreamy close-ups.</p>
+              <div class="bar-tags"><span>Shallowest DOF</span><span>Dreamy look</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ffa502,#ffbe76)"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/2.8 &mdash; Bright</div>
+              <p class="bar-desc">Shallow DOF (face sharp, background soft). Best for cinematic interviews, narrative.</p>
+              <div class="bar-tags"><span>Cinematic sweet spot</span><span>Narrative</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#2ed573,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/4 &ndash; f/5.6 &mdash; Moderate Light</div>
+              <p class="bar-desc">Medium DOF (subject + some bg detail). Best for groups, walk-and-talk.</p>
+              <div class="bar-tags"><span>Medium DOF</span><span>Groups</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#1e90ff,#74b9ff)"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/8 &ndash; f/11 &mdash; Low Light</div>
+              <p class="bar-desc">Deep DOF (everything in focus). Best for landscapes, architecture, product shots.</p>
+              <div class="bar-tags"><span>Deep focus</span><span>Landscapes</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#a29bfe,#dda0dd)"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/16 &ndash; f/22 &mdash; Very Low Light</div>
+              <p class="bar-desc">Maximum DOF. Best for sun stars, macro, diffraction starts to appear.</p>
+              <div class="bar-tags"><span>Maximum DOF</span><span>Diffraction risk</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Depth of Field</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Range of acceptable sharpness. Controlled by: <strong class="text-text-primary">aperture</strong> (wider = shallower), <strong class="text-text-primary">focal length</strong> (longer = shallower), <strong class="text-text-primary">distance to subject</strong> (closer = shallower).</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2">Bokeh</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">The quality of out-of-focus areas. Not all blur is equal. <strong class="text-text-primary">Anamorphic bokeh</strong> = oval. <strong class="text-text-primary">Circular bokeh</strong> = round. Blade count affects shape.</p>
+          </div>
+        </div>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">Cinematic Rule:</strong> For narrative film, shoot between <strong class="text-text-primary">f/2.0 and f/2.8</strong>. This gives you shallow enough DOF for separation but enough focus area for the actor's performance. f/1.4 is for specific emotional moments.</p>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 4: Sensor Sizes -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </span>
+          Sensor Sizes &mdash; The Canvas
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">Sensor size determines <strong class="text-text-primary">field of view, depth of field, low-light performance, and dynamic range</strong>. Larger sensor = better image &mdash; but different characteristics.</p>
+
+        <div class="ref-bar my-4">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#a29bfe,#dda0dd)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Medium Format &mdash; ~44 x 33mm</div>
+              <p class="bar-desc">0.8x crop factor. Superior low light, shallower DOF. <strong>Cameras:</strong> Hasselblad X2D, Fuji GFX.</p>
+              <div class="bar-tags"><span>Shallowest DOF</span><span>Superior low light</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#1e90ff,#74b9ff)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Full Frame &mdash; 36 x 24mm</div>
+              <p class="bar-desc">1x crop factor. Natural DOF. Excellent low light. <strong>Cameras:</strong> Sony A7S III, Canon R5, Nikon Z8.</p>
+              <div class="bar-tags"><span>Industry standard</span><span>Best all-rounder</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#2ed573,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Super 35 / APS-C &mdash; ~24 x 14mm</div>
+              <p class="bar-desc">1.5x crop (Canon 1.6x). 1 stop deeper DOF. Good low light. <strong>Cameras:</strong> ARRI ALEXA 35, Sony FX30, RED Komodo.</p>
+              <div class="bar-tags"><span>Hollywood standard</span><span>Cinema workhorse</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ffa502,#ffbe76)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Micro Four Thirds &mdash; 17.3 x 13mm</div>
+              <p class="bar-desc">2x crop factor. 2 stops deeper DOF. Moderate low light. <strong>Cameras:</strong> Panasonic GH6, Blackmagic PCC 4K.</p>
+              <div class="bar-tags"><span>Compact</span><span>Great for travel</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Understanding Crop Factor</h3>
+        <ul class="space-y-3 list-none p-0 m-0">
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">50mm on Super 35</strong> = 75mm equivalent (50 x 1.5). More "zoomed in" than full frame.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">50mm on MFT</strong> = 100mm equivalent (50 x 2). Double the reach &mdash; great for wildlife.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Full frame gives wider FOV</strong> for the same lens. That's why it's preferred for interiors.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Super 35</strong> is the standard cinema sensor size (ARRI, RED). Don't fear it &mdash; it's Hollywood's choice.</span>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 5: Exposure Triangle -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 22 22 22 12 2"/><line x1="12" y1="10" x2="12" y2="16"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </span>
+          Shutter Speed, Frame Rate &amp; the 180&deg; Rule
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">The <strong class="text-text-primary">exposure triangle</strong> = aperture + shutter speed + ISO. Master these three and you control the image completely.</p>
+
+        <div class="ref-bar my-4">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ff4757,#ff6b81)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Aperture &mdash; Light + Depth of Field</div>
+              <p class="bar-desc"><strong>Cinematic Rule:</strong> f/2.8 for narrative. <strong>Trade-Off:</strong> Wider aperture = less focus area.</p>
+              <div class="bar-tags"><span>Controls DOF</span><span>f/2.8 sweet spot</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#1e90ff,#74b9ff)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Shutter Speed &mdash; Motion Blur</div>
+              <p class="bar-desc"><strong>Cinematic Rule:</strong> <strong>180&deg; Rule: 2x frame rate</strong>. <strong>Trade-Off:</strong> Faster = less blur (strobing).</p>
+              <div class="bar-tags"><span>180&deg; rule</span><span>Motion blur control</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#2ed573,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">ISO &mdash; Brightness + Noise</div>
+              <p class="bar-desc"><strong>Cinematic Rule:</strong> Lowest native ISO. <strong>Trade-Off:</strong> Higher ISO = more noise.</p>
+              <div class="bar-tags"><span>Minimize noise</span><span>Use native ISO</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">The 180&deg; Shutter Rule</h3>
+        <ul class="space-y-3 list-none p-0 m-0">
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Set <strong class="text-text-primary">shutter speed to 1/(2 x frame rate)</strong>. At 24fps &rarr; 1/48 (or 1/50). At 60fps &rarr; 1/120.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>This gives <strong class="text-text-primary">natural motion blur</strong> &mdash; the look your brain expects from cinema.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Breaking the rule:</strong> Fast shutter (1/1000) = sharp action, stroboscopic, <em>Saving Private Ryan</em> D-Day look.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Slow shutter (1/15)</strong> = dreamy, ethereal, ghosting. Use sparingly.</span>
+          </li>
+        </ul>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Frame Rate Reference</h3>
+        <div class="ref-bar my-4">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#2ed573,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">24 FPS &mdash; Standard Cinematic</div>
+              <p class="bar-desc">The classic film look. Used for movies, TV drama, narrative. <strong>Shutter:</strong> 1/50.</p>
+              <div class="bar-tags"><span>Cinematic standard</span><span>Movies &amp; TV</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#1e90ff,#74b9ff)"></div>
+            <div class="bar-content">
+              <div class="bar-title">25 FPS &mdash; PAL Broadcast</div>
+              <p class="bar-desc">UK/European TV standard. <strong>Shutter:</strong> 1/50.</p>
+              <div class="bar-tags"><span>PAL</span><span>UK/EU TV</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ffa502,#ffbe76)"></div>
+            <div class="bar-content">
+              <div class="bar-title">30 FPS &mdash; NTSC Broadcast</div>
+              <p class="bar-desc">US TV, news, sports standard. <strong>Shutter:</strong> 1/60.</p>
+              <div class="bar-tags"><span>NTSC</span><span>US TV &amp; news</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ff4757,#ff6b81)"></div>
+            <div class="bar-content">
+              <div class="bar-title">48&ndash;60 FPS &mdash; Smooth / Hyper-Real</div>
+              <p class="bar-desc">Slow motion, <em>Avatar: HFR</em>. Very smooth, can feel like video. <strong>Shutter:</strong> 1/120.</p>
+              <div class="bar-tags"><span>High frame rate</span><span>Slow motion</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#a29bfe,#dda0dd)"></div>
+            <div class="bar-content">
+              <div class="bar-title">120+ FPS &mdash; Extreme Slow Motion</div>
+              <p class="bar-desc">High-speed capture for dramatic moments. <strong>Shutter:</strong> 1/240+.</p>
+              <div class="bar-tags"><span>Extreme slow mo</span><span>Dramatic effect</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">Golden Rule:</strong> Shoot 24fps at 1/50 shutter. That's the foundation of cinematic motion. Master this before breaking it.</p>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 6: Color Science -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20"/><path d="M2 12h20"/></svg>
+          </span>
+          Color Science: Log, LUTs &amp; Grading Basics
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">Color science is why ARRI footage looks different from Canon footage &mdash; even in the same lighting. Understanding <strong class="text-text-primary">Log</strong>, <strong class="text-text-primary">LUTs</strong>, and <strong class="text-text-primary">color spaces</strong> separates pros from amateurs.</p>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Log vs. Rec.709</h3>
+        <div class="lesson-compare my-4">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-emerald flex items-center justify-center text-white text-[10px] font-bold">L</span>
+              <h4 class="m-0 text-emerald-light">Log (S-Log, V-Log, C-Log)</h4>
+            </div>
+            <ul class="lesson-list" style="margin:0;font-size:0.85rem">
+              <li><strong>Dynamic Range:</strong> 12&ndash;15+ stops</li>
+              <li><strong>Appearance:</strong> Flat, desaturated, low contrast</li>
+              <li><strong>Why Use It:</strong> Maximum flexibility in post</li>
+              <li><strong>Requires:</strong> Color grading / LUT conversion</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-[#0984e3] flex items-center justify-center text-white text-[10px] font-bold">R</span>
+              <h4 class="m-0 text-[#0984e3]">Rec.709 (Standard)</h4>
+            </div>
+            <ul class="lesson-list" style="margin:0;font-size:0.85rem">
+              <li><strong>Dynamic Range:</strong> 6&ndash;8 stops</li>
+              <li><strong>Appearance:</strong> Normal contrast, saturated</li>
+              <li><strong>Why Use It:</strong> Ready-to-use (limited grading)</li>
+              <li><strong>Requires:</strong> No grading needed</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">LUTs (Look-Up Tables) Explained</h3>
+        <ul class="space-y-3 list-none p-0 m-0">
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Technical LUTs</strong> &mdash; Convert Log to Rec.709. Required for monitoring on set. Apply before anything else.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Creative LUTs</strong> &mdash; Color grades (teal/orange, bleach bypass, film emulation). Apply after technical conversion.</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-sm text-text-secondary leading-relaxed">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-text-primary">Film Emulation LUTs</strong> &mdash; Kodak 2383, Fuji 3510. Mimics film stock color response.</span>
+          </li>
+        </ul>
+
+        <h3 class="text-xl font-bold mt-7 mb-3 text-emerald-light">Color Grading Basics</h3>
+        <div class="ref-bar my-4">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ff4757,#ff6b81)"></div>
+            <div class="bar-content">
+              <div class="bar-title">1. Normalize</div>
+              <p class="bar-desc">Apply technical LUT (Log &rarr; Rec.709). <strong>Tool:</strong> LUT tool.</p>
+              <div class="bar-tags"><span>Log to Rec.709</span><span>Technical LUT</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ffa502,#ffbe76)"></div>
+            <div class="bar-content">
+              <div class="bar-title">2. Correct</div>
+              <p class="bar-desc">Fix white balance, exposure, contrast. <strong>Tool:</strong> Primaries / color wheels.</p>
+              <div class="bar-tags"><span>White balance</span><span>Exposure fix</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#2ed573,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">3. Grade</div>
+              <p class="bar-desc">Apply creative look. <strong>Tool:</strong> Secondaries, power windows.</p>
+              <div class="bar-tags"><span>Creative look</span><span>Power windows</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#1e90ff,#74b9ff)"></div>
+            <div class="bar-content">
+              <div class="bar-title">4. Match</div>
+              <p class="bar-desc">Ensure shots match across scene. <strong>Tool:</strong> Shot matching / scopes.</p>
+              <div class="bar-tags"><span>Shot matching</span><span>Scopes</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#a29bfe,#dda0dd)"></div>
+            <div class="bar-content">
+              <div class="bar-title">5. Render</div>
+              <p class="bar-desc">Output to Rec.709 or P3 DCI. <strong>Tool:</strong> Render settings.</p>
+              <div class="bar-tags"><span>Final output</span><span>Rec.709 / P3</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 7: AI & Camera Choice -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><circle cx="8" cy="10" r="1"/><circle cx="16" cy="10" r="1"/><path d="M8 14c0 1.5 2 2.5 4 2.5s4-1 4-2.5"/></svg>
+          </span>
+          How AI Affects Camera Choice
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">AI video tools (Runway, Pika, Sora) have changed what matters in camera specs. Here's what to prioritize when your footage will be <strong class="text-text-primary">AI-processed</strong>.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-3">What Matters for AI</h4>
+            <ul class="space-y-2 list-none p-0 m-0">
+              <li class="flex items-start gap-2 text-sm text-text-secondary leading-relaxed">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#00b894" stroke-width="2.5" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-text-primary">Stable footage</strong> &mdash; AI hates motion blur. Use gimbal/dolly.</span>
+              </li>
+              <li class="flex items-start gap-2 text-sm text-text-secondary leading-relaxed">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#00b894" stroke-width="2.5" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-text-primary">Clean exposure</strong> &mdash; AI amplifies noise. Expose to the right (ETTR).</span>
+              </li>
+              <li class="flex items-start gap-2 text-sm text-text-secondary leading-relaxed">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#00b894" stroke-width="2.5" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-text-primary">Log / flat profile</strong> &mdash; Gives AI more data to process.</span>
+              </li>
+              <li class="flex items-start gap-2 text-sm text-text-secondary leading-relaxed">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#00b894" stroke-width="2.5" class="mt-0.5 flex-shrink-0"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-text-primary">Minimum 4K</strong> &mdash; Even if output is HD, AI-upscaling needs source data.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-3">What Matters Less</h4>
+            <ul class="space-y-2 list-none p-0 m-0">
+              <li class="flex items-start gap-2 text-sm text-text-secondary leading-relaxed">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ff7675" stroke-width="2.5" class="mt-0.5 flex-shrink-0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span><strong class="text-text-primary">RAW vs. compressed</strong> &mdash; AI tools don't need RAW. Log 4:2:2 is enough.</span>
+              </li>
+              <li class="flex items-start gap-2 text-sm text-text-secondary leading-relaxed">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ff7675" stroke-width="2.5" class="mt-0.5 flex-shrink-0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span><strong class="text-text-primary">High frame rate</strong> &mdash; Most AI tools want 24fps input.</span>
+              </li>
+              <li class="flex items-start gap-2 text-sm text-text-secondary leading-relaxed">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ff7675" stroke-width="2.5" class="mt-0.5 flex-shrink-0"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span><strong class="text-text-primary">Lens "character"</strong> &mdash; AI processing can alter or erase lens personality.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card mt-6">
+          <p class="text-text-secondary leading-relaxed m-0 text-sm"><strong class="text-emerald-light">AI-Ready Camera Pick:</strong> <strong class="text-text-primary">Sony A7S III</strong> &mdash; 4K 120fps, S-Log3, excellent low light, great AF for solo shooting, and $3,500 used body. Best ROI for AI filmmakers.</p>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 8: Videos -->
+      <section class="mb-16">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="10 8 16 12 10 16 10 8"/></svg>
+          </span>
+          Watch &amp; Learn
+        </h2>
+        <p class="text-text-secondary leading-relaxed mb-3 text-[0.95rem]">Two essential primers. Watch these to cement your camera craft knowledge.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+          <div>
+            <h3 class="text-base font-bold mb-2">Camera Basics &mdash; ISO, Aperture, Shutter Speed</h3>
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/lA8lF6UfB4Q" title="Camera Basics" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-base font-bold mb-2">Lenses Explained &mdash; Focal Length &amp; Aperture</h3>
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/-e0jTqv0n7o" title="Lenses Explained" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-none h-px bg-gradient-to-r from-transparent via-emerald to-transparent my-10">
+
+      <!-- SECTION 9: Action Items -->
+      <section class="mb-16">
+        <div class="bg-gradient-to-br from-[rgba(0,184,148,0.08)] to-[rgba(108,92,231,0.08)] border border-[rgba(0,184,148,0.2)] rounded-[14px] p-6 mb-8">
+          <h4 class="flex items-center gap-2 text-base font-bold mb-2 text-emerald-light">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55efc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Key Takeaways
+          </h4>
+          <p class="text-sm text-text-secondary leading-relaxed m-0">Lenses matter more than cameras. Full frame gives widest FOV but Super 35 is Hollywood standard. Always shoot Log if you plan to grade. The 180&deg; shutter rule is non-negotiable for cinematic motion. For AI input: stable, clean, flat, 4K minimum. Your camera doesn't make your film &mdash; your craft does.</p>
+        </div>
+
+        <h3 class="text-xl font-bold mt-8 mb-4 text-emerald-light">Your Action Steps</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="card-emerald p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald text-white flex items-center justify-center text-[0.8rem] font-bold flex-shrink-0">1</span>
+            <p class="text-sm text-text-secondary leading-relaxed m-0"><strong class="text-text-primary">Rent a full-frame + 50mm f/1.8</strong> for a weekend. Shoot everything in Log at 24fps 1/50. Grade in DaVinci Resolve (free).</p>
+          </div>
+          <div class="card-emerald p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald text-white flex items-center justify-center text-[0.8rem] font-bold flex-shrink-0">2</span>
+            <p class="text-sm text-text-secondary leading-relaxed m-0"><strong class="text-text-primary">Compare focal lengths</strong> &mdash; Set up one subject. Shoot at 24mm, 50mm, 85mm, 135mm. Note the compression and FOV difference.</p>
+          </div>
+          <div class="card-emerald p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald text-white flex items-center justify-center text-[0.8rem] font-bold flex-shrink-0">3</span>
+            <p class="text-sm text-text-secondary leading-relaxed m-0"><strong class="text-text-primary">Test your camera's Log profile</strong> &mdash; Shoot the same scene in Standard vs Log. Grade the Log. See the dynamic range difference.</p>
+          </div>
+          <div class="card-emerald p-4 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald text-white flex items-center justify-center text-[0.8rem] font-bold flex-shrink-0">4</span>
+            <p class="text-sm text-text-secondary leading-relaxed m-0"><strong class="text-text-primary">Create an AI test</strong> &mdash; Shoot 10 seconds of footage. Run it through Runway or ComfyUI. Note what works and what breaks.</p>
+          </div>
+        </div>
+
+        <div class="text-center my-10">
+          <a href="lighting-composition-crash-course.html" class="btn-emerald text-base px-9 py-4">Next: Lighting &amp; Composition Crash Course &rarr;</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t border-border-light bg-bg-secondary">
+    <div class="max-w-[1280px] mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div class="footer-brand">
+          <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors mb-4">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+              <rect x="2" y="6" width="20" height="15" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M2 8h20" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 6L6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 6L11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 6L16 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M17 6L21 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5 12h14" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 15.5h10" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 19h12" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <span class="font-bold text-lg">AI Film School</span>
+          </a>
+          <p class="text-sm text-text-secondary leading-relaxed">Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Learn</div>
+          <ul class="list-none space-y-2">
+            <li><a href="../courses.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Courses</a></li>
+            <li><a href="../lessons/storyboarding-crash-course.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Company</div>
+          <ul class="list-none space-y-2">
+            <li><a href="../about.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">About</a></li>
+            <li><a href="../articles.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Articles</a></li>
+            <li><a href="../contact.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Connect</div>
+          <ul class="list-none space-y-2">
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Twitter / X</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">GitHub</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border-light text-sm text-text-muted">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span class="mt-2 md:mt-0">A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

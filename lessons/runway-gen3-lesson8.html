@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 8: Final Project — Short Film — AI Film School</title>
+  <meta name="description" content="Complete your first AI-generated short film using Runway Gen-3. From storyboard, pre-production workflow to final edit.">
+  <meta property="og:title" content="Final Project: AI Short Film — AI Film School">
+  <meta property="og:description" content="Complete your first AI-generated short film using Runway Gen-3. From storyboard and shot lists to final edit.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=60">
+  <meta property="og:url" content="https://aifilmschool.com/lessons/runway-gen3-lesson8.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 px-6 py-4" id="navbar">
+    <div class="max-w-[1280px] mx-auto flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight no-underline">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+          <rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/>
+          <line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/>
+          <polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/>
+          <polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/>
+          <polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/>
+        </svg>
+        <span class="text-text-primary">AI Film School</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4V4z"/><path d="M4 8h16"/><path d="M8 12h8"/><path d="M8 16h6"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="2"/><path d="M8 18c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M3 7l9 6 9-6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="../courses.html" class="btn-emerald btn-sm hidden sm:inline-flex">Browse Courses</a>
+        <button class="md:hidden flex flex-col gap-1.5 p-2 bg-none border-none cursor-pointer" id="navToggle" aria-label="Toggle menu">
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Lesson Hero -->
+  <section class="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&q=50&q=75" alt="Film production" class="absolute inset-0 w-full h-full object-cover" loading="eager" fetchpriority="high">
+    <div class="hero-overlay"></div>
+    <div class="relative z-10 max-w-[1280px] mx-auto px-6 w-full">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">›</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">›</span>
+        <a href="#">Runway Gen-3 Guide</a> <span class="text-text-muted">›</span>
+        <span>Lesson 8</span>
+      </div>
+      <div class="section-label">Lesson 8 of 8</div>
+      <h1 class="text-5xl md:text-7xl font-black leading-[1.05] tracking-[-0.03em] mb-6">
+        <span class="text-gradient-emerald">Final Project:</span> <span class="text-gradient-emerald">AI Short Film</span>
+      </h1>
+      <p class="text-lg md:text-xl text-text-secondary max-w-xl leading-relaxed mb-8">
+        Bring everything together and create your first AI-generated short film from concept to final export.
+      </p>
+      <div class="flex flex-wrap items-center gap-4 md:gap-6">
+        <span class="meta-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3-5 hours</span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Advanced</span>
+        <span class="meta-item text-emerald-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Free</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lesson Layout -->
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="flex gap-8 md:gap-12">
+      <!-- Sidebar -->
+      <aside class="lesson-sidebar w-[260px] flex-shrink-0 hidden md:block">
+        <div class="progress-bar"><div class="progress-bar-fill" style="width: 100%"></div></div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Course Lessons</div>
+        <a href="runway-gen3.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Introduction</span></a>
+        <a href="runway-gen3-lesson2.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Setting Up Your Account</span></a>
+        <a href="runway-gen3-lesson3.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Your First Text-to-Video</span></a>
+        <a href="runway-gen3-lesson4.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Image-to-Video Generation</span></a>
+        <a href="runway-gen3-lesson5.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Motion Brush Controls</span></a>
+        <a href="runway-gen3-lesson6.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Camera Controls &amp; Movement</span></a>
+        <a href="runway-gen3-lesson7.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Advanced Prompting</span></a>
+        <a href="runway-gen3-lesson8.html" class="lesson-nav-item active"><span class="lesson-nav-number">8</span><span>Final Project: Short Film</span></a>
+      </aside>
+
+      <!-- Content -->
+      <main class="flex-1 min-w-0 py-12">
+        <!-- Film Craft Section -->
+        <div class="section-label">Film Craft Foundation</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 mt-0">Pre-Production: The Blueprint of Cinema</h2>
+        <p class="text-text-secondary leading-relaxed mb-6">In traditional filmmaking, pre-production is where movies are <em>really</em> made. The actual shooting is just execution. For your AI short film, the same principle applies: the planning phase determines whether your final piece feels like a cohesive film or a random collection of clips. Understanding pre-production workflow is what separates a filmmaker from someone who simply generates videos.</p>
+
+        <div class="card-emerald p-5 mb-4">
+          <h4 class="text-emerald text-base font-bold mb-2">Storyboarding: Drawing Before Generating</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">Storyboarding is the process of sketching each shot before production. Directors from Hitchcock (who storyboarded every frame of <em>Psycho</em>) to Spielberg use storyboards to plan camera angles, composition, and shot sequencing. For your AI film, create a simple 6-panel storyboard with:<br>
+          - Frame composition (what's in the shot)<br>
+          - Camera movement (static, pan, dolly)<br>
+          - Duration (each clip is ~10 seconds)<br>
+          - Key visual elements (lighting, color, props)</p>
+        </div>
+
+        <div class="card-emerald p-5 mb-4">
+          <h4 class="text-emerald text-base font-bold mb-2">The Shot List: Your Production Bible</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">Professional film sets run on shot lists — a document that tells everyone what's being shot, in what order, and with what equipment. For your AI short film, your shot list is your prompt library. Each entry should include:<br>
+          - <strong>Shot number</strong> (for editing reference)<br>
+          - <strong>Shot type</strong> (wide, medium, close-up)<br>
+          - <strong>Camera movement</strong> (static, pan, dolly in)<br>
+          - <strong>Full prompt</strong> (the exact text you'll enter)<br>
+          - <strong>Seed number</strong> (for consistency)<br>
+          - <strong>Take notes</strong> (which version worked best)</p>
+        </div>
+
+        <div class="card-emerald p-5 mb-4">
+          <h4 class="text-emerald text-base font-bold mb-2">Scheduling &amp; Production Planning</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">Even AI films need a schedule. Plan your production in phases:<br>
+          <strong>Phase 1 — Testing (Day 1):</strong> Generate test prompts to establish visual style, color palette, and character appearance. Iterate until you have a consistent look.<br>
+          <strong>Phase 2 — Production (Days 2-3):</strong> Generate all your final shots. Generate 2-3 versions of each shot and select the best.<br>
+          <strong>Phase 3 — Post-Production (Day 4):</strong> Edit, color grade, add music, and export.<br>
+          <strong>Phase 4 — Review (Day 5):</strong> Watch, refine, and export final version.</p>
+        </div>
+
+        <div class="card-emerald p-5 mb-4">
+          <h4 class="text-emerald text-base font-bold mb-2">Continuity &amp; The 180-Degree Rule</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">The most common mistake in AI short films is <strong>continuity failure</strong> — characters who change appearance between shots, lighting that shifts inexplicably, or spatial disorientation. Maintain a "style sheet" documenting: character appearance (hair, clothing, features), dominant colors, lighting setup, and lens feel. Use consistent seeds and reference images to anchor visual continuity.</p>
+        </div>
+
+        <!-- YouTube Video -->
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/XZ5qj6f48sY" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-4 mt-12">Create Your First AI Short Film</h2>
+        <p class="text-text-secondary leading-relaxed mb-6">Congratulations on reaching the final lesson! You now have all the skills you need to create a complete AI-generated short film. This project will guide you through the entire filmmaking process — from concept to final export.</p>
+
+        <figure class="mb-8">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=50" alt="Film director" class="w-full rounded-xl" loading="lazy">
+          <figcaption class="text-sm text-text-muted mt-2 text-center">You are now ready to direct your own AI-powered short film</figcaption>
+        </figure>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">Project: "60-Second Mood Piece"</h3>
+        <p class="text-text-secondary leading-relaxed mb-4">Your final project is to create a <strong>30-60 second</strong> narrative or atmospheric short film. This should include at least 5 different shots that tell a simple story or evoke a specific mood.</p>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">Step 1: Concept &amp; Treatment</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">Choose one of these concepts or create your own:</p>
+        <ol class="list-decimal pl-5 text-text-secondary text-sm space-y-2 mb-4">
+          <li><strong class="text-text-primary">Option A — "The Last Light":</strong> A lone figure in a post-apocalyptic city discovers a single glowing flower. 4-6 shots showing the city, the figure walking, discovering the flower, and a hopeful ending.</li>
+          <li><strong class="text-text-primary">Option B — "Neon Runner":</strong> A cyberpunk chase sequence through a neon-lit city. 5-7 shots including establishing shot, running character, pursuer, and escape.</li>
+          <li><strong class="text-text-primary">Option C — "Ocean's Edge":</strong> A meditative piece about the ocean at different times of day. 5-6 shots showing sunrise, waves, tide pools, storm clouds, and sunset.</li>
+        </ol>
+        <p class="text-text-secondary leading-relaxed mb-6">Write a one-paragraph treatment describing your film's mood, visual style, and story arc.</p>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">Step 2: Shot List &amp; Storyboard</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">Break your film into individual shots. For each shot, define:</p>
+        <ul class="list-disc pl-5 text-text-secondary text-sm mb-4 space-y-1">
+          <li><strong class="text-text-primary">Shot type:</strong> Wide, medium, close-up</li>
+          <li><strong class="text-text-primary">Camera movement:</strong> Static, pan, dolly, tracking</li>
+          <li><strong class="text-text-primary">Action:</strong> What happens in the shot</li>
+          <li><strong class="text-text-primary">Prompt:</strong> The full prompt you'll use</li>
+          <li><strong class="text-text-primary">Duration:</strong> Each clip is 10 seconds — plan your edit</li>
+        </ul>
+
+        <div class="card-emerald p-5 mb-6">
+          <p class="text-sm text-text-secondary leading-relaxed"><strong class="text-emerald">Example Shot List Entry:</strong><br>
+          Shot 1 — Wide establishing shot of abandoned city at dawn<br>
+          Camera: Slow pan from left to right<br>
+          Prompt: "Slow pan across a post-apocalyptic city skyline at dawn, crumbling skyscrapers, overgrown with vines, mist on the streets, muted colors, cinematic, 4K"<br>
+          Duration: 10 seconds</p>
+        </div>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">Step 3: Generate Your Shots</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">For each shot in your storyboard:</p>
+        <ol class="list-decimal pl-5 text-text-secondary text-sm space-y-1 mb-6">
+          <li>Generate 2-3 versions to choose the best</li>
+          <li>Use consistent seeds where possible for visual coherence</li>
+          <li>Note which version you select and why</li>
+          <li>Download all final clips at 1080p</li>
+        </ol>
+
+        <figure class="mb-8">
+          <img src="https://images.unsplash.com/photo-1492724724894-7464c27d0ceb?w=300&q=50" alt="Video editing" class="w-full rounded-xl" loading="lazy">
+          <figcaption class="text-sm text-text-muted mt-2 text-center">Edit your generated clips together to create a cohesive short film</figcaption>
+        </figure>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">Step 4: Edit Your Film</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">Use any video editing software (DaVinci Resolve is free and excellent):</p>
+        <ol class="list-decimal pl-5 text-text-secondary text-sm space-y-1 mb-6">
+          <li>Import your 5-7 selected clips</li>
+          <li>Arrange them on the timeline according to your storyboard</li>
+          <li>Add simple transitions (crossfades work well)</li>
+          <li>Color grade to ensure visual consistency across shots</li>
+          <li>Add music (use Suno or royalty-free music from Pixabay)</li>
+          <li>Export at 1080p, 30fps</li>
+        </ol>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">Step 5: Review &amp; Refine</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">Watch your film and ask yourself:</p>
+        <ul class="list-disc pl-5 text-text-secondary text-sm space-y-1 mb-6">
+          <li>Does the visual style feel consistent throughout?</li>
+          <li>Does the pacing match the intended mood?</li>
+          <li>Are the transitions smooth?</li>
+          <li>Does the music complement the visuals?</li>
+          <li>Would someone unfamiliar with AI video guess it was AI-generated?</li>
+        </ul>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">What to Submit</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">Complete the project by documenting:</p>
+        <ul class="list-disc pl-5 text-text-secondary text-sm space-y-1 mb-6">
+          <li>Your one-paragraph treatment</li>
+          <li>Your shot list with prompts</li>
+          <li>The final exported video file</li>
+        </ul>
+
+        <div class="card-emerald p-5 mb-6">
+          <p class="text-sm text-text-secondary leading-relaxed"><strong class="text-emerald">Congratulations!</strong> You've completed the Complete Guide to Runway Gen-3 course. You now have the skills to generate cinematic AI video, control camera movements, use Motion Brush for precise animation, and create complete short films. You're ready to explore advanced techniques and start producing professional-quality AI content.</p>
+        </div>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">Next Steps After This Course</h3>
+        <ul class="list-disc pl-5 text-text-secondary text-sm space-y-1 mb-8">
+          <li>Explore our <strong>AI VFX Pipeline</strong> course for compositing and effects</li>
+          <li>Take the <strong>Cinematic Prompt Engineering</strong> course for deeper prompt mastery</li>
+          <li>Join our community to share your work and get feedback</li>
+          <li>Start your next short film — longer and more ambitious</li>
+        </ul>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center mt-12 pt-8 border-t border-border-light">
+          <a href="runway-gen3-lesson7.html" class="flex items-center gap-2 text-sm font-medium text-text-secondary hover:text-emerald-light transition-colors no-underline">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            Previous: Advanced Prompting
+          </a>
+          <a href="../courses.html" class="btn-emerald btn-sm">
+            Browse More Courses
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-14 md:py-20 px-6 mt-16 border-t border-border-light" class="bg-bg-secondary">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+        <div class="footer-brand">
+          <a href="../index.html" class="flex items-center gap-2.5 text-base font-extrabold tracking-tight no-underline mb-3">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+              <rect x="2" y="6" width="20" height="15" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M2 8h20" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 6L6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 6L11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 6L16 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M17 6L21 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5 12h14" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 15.5h10" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 19h12" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <span class="text-text-primary">AI Film School</span>
+          </a>
+          <p class="text-sm text-text-secondary leading-relaxed">Free, open courses for AI-powered filmmaking. Learn from industry professionals with step-by-step lessons and real projects.</p>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-primary mb-5">Courses</div>
+          <ul class="list-none space-y-3">
+            <li><a href="../lessons/runway-gen3.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Runway Gen-3 Guide</a></li>
+            <li><a href="../lessons/ai-vfx-pipeline.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">AI VFX Pipeline</a></li>
+            <li><a href="../lessons/prompt-engineering.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Prompt Engineering</a></li>
+            <li><a href="../courses.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">All Courses</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-primary mb-5">Resources</div>
+          <ul class="list-none space-y-3">
+            <li><a href="../articles.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Articles & Guides</a></li>
+            <li><a href="../pages/beginners-guide-ai-video.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Beginner's Guide</a></li>
+            <li><a href="../pages/runway-vs-luma.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Runway vs Luma</a></li>
+            <li><a href="../about.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-primary mb-5">Community</div>
+          <ul class="list-none space-y-3">
+            <li><a href="../contact.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Contact</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Discord Server</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">YouTube Channel</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Twitter / X</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t border-border-light">
+        <span class="text-sm text-text-muted">© 2026 AI Film School. A Trillion Empire Initiative. All courses are free and open.</span>
+        <div class="flex items-center gap-3">
+          <a href="#" aria-label="X (Twitter)" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[rgba(255,255,255,0.04)] hover:bg-emerald transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M4 4l6.5 8.5L4 20h2l5.5-6 4.5 6h5L14 10.5 20 4h-2l-5 5.5L9 4H4z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[rgba(255,255,255,0.04)] hover:bg-emerald transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v6l5-3-5-3z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Discord" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[rgba(255,255,255,0.04)] hover:bg-emerald transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M9.5 9c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5S11 11.3 11 10.5 10.3 9 9.5 9zm5 0c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5S16 11.3 16 10.5 15.3 9 14.5 9z" fill="currentColor"/><path d="M19.5 3h-15A1.5 1.5 0 003 4.5v12A1.5 1.5 0 004.5 18H7l1.5 3 3-3h8a1.5 1.5 0 001.5-1.5v-12A1.5 1.5 0 0019.5 3z" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[rgba(255,255,255,0.04)] hover:bg-emerald transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="7" r="1" fill="currentColor"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var key = 'runway-gen3-lesson8';
+      localStorage.setItem(key, 'complete');
+      var active = document.querySelector('.lesson-nav-item.active');
+      if (active) {
+        var num = active.querySelector('.lesson-nav-number');
+        if (num) num.textContent = '\u2713';
+        active.classList.add('completed');
+        var completed = [];
+        var items = document.querySelectorAll('.lesson-nav-item.completed');
+        items.forEach(function(i) { completed.push(i.getAttribute('href')); });
+        var pct = (completed.length / 8) * 100;
+        var bar = document.querySelector('.progress-bar-fill');
+        if (bar) bar.style.width = pct + '%';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 7: Advanced Prompting — AI Film School</title>
+  <meta name="description" content="Master advanced prompt engineering for Runway Gen-3. Style control, negative prompts, seeds, and cinematic consistency with film language theory.">
+  <meta property="og:title" content="Advanced Prompting — AI Film School">
+  <meta property="og:description" content="Master advanced prompt engineering for Runway Gen-3 with film language theory, style control, and cinematic consistency.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=60">
+  <meta property="og:url" content="https://aifilmschool.com/lessons/runway-gen3-lesson7.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 px-6 py-4" id="navbar">
+    <div class="max-w-[1280px] mx-auto flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight no-underline">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+          <rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/>
+          <line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/>
+          <polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/>
+          <polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/>
+          <polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/>
+        </svg>
+        <span class="text-text-primary">AI Film School</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4V4z"/><path d="M4 8h16"/><path d="M8 12h8"/><path d="M8 16h6"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="2"/><path d="M8 18c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M3 7l9 6 9-6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="../courses.html" class="btn-emerald btn-sm hidden sm:inline-flex">Browse Courses</a>
+        <button class="md:hidden flex flex-col gap-1.5 p-2 bg-none border-none cursor-pointer" id="navToggle" aria-label="Toggle menu">
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+          <span class="w-6 h-0.5 bg-text-primary rounded transition-all"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Lesson Hero -->
+  <section class="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&q=50&q=75" alt="AI Technology" class="absolute inset-0 w-full h-full object-cover" loading="eager" fetchpriority="high">
+    <div class="hero-overlay"></div>
+    <div class="relative z-10 max-w-[1280px] mx-auto px-6 w-full">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">›</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">›</span>
+        <a href="#">Runway Gen-3 Guide</a> <span class="text-text-muted">›</span>
+        <span>Lesson 7</span>
+      </div>
+      <div class="section-label">Lesson 7 of 8</div>
+      <h1 class="text-5xl md:text-7xl font-black leading-[1.05] tracking-[-0.03em] mb-6">
+        <span class="text-gradient-emerald">Advanced</span> Prompting
+      </h1>
+      <p class="text-lg md:text-xl text-text-secondary max-w-xl leading-relaxed mb-8">
+        Master advanced prompt engineering techniques for consistent, high-quality AI video generation.
+      </p>
+      <div class="flex flex-wrap items-center gap-4 md:gap-6">
+        <span class="meta-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>30 min read</span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Advanced</span>
+        <span class="meta-item text-emerald-light"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Free</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lesson Layout -->
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="flex gap-8 md:gap-12">
+      <!-- Sidebar -->
+      <aside class="lesson-sidebar w-[260px] flex-shrink-0 hidden md:block">
+        <div class="progress-bar"><div class="progress-bar-fill" style="width: 87.5%"></div></div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Course Lessons</div>
+        <a href="runway-gen3.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Introduction</span></a>
+        <a href="runway-gen3-lesson2.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Setting Up Your Account</span></a>
+        <a href="runway-gen3-lesson3.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Your First Text-to-Video</span></a>
+        <a href="runway-gen3-lesson4.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Image-to-Video Generation</span></a>
+        <a href="runway-gen3-lesson5.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Motion Brush Controls</span></a>
+        <a href="runway-gen3-lesson6.html" class="lesson-nav-item completed"><span class="lesson-nav-number">✓</span><span>Camera Controls &amp; Movement</span></a>
+        <a href="runway-gen3-lesson7.html" class="lesson-nav-item active"><span class="lesson-nav-number">7</span><span>Advanced Prompting</span></a>
+        <a href="runway-gen3-lesson8.html" class="lesson-nav-item"><span class="lesson-nav-number">8</span><span>Final Project: Short Film</span></a>
+      </aside>
+
+      <!-- Content -->
+      <main class="flex-1 min-w-0 py-12">
+        <!-- Film Craft Section -->
+        <div class="section-label">Film Craft Foundation</div>
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 mt-0">The Grammar of Cinema</h2>
+        <p class="text-text-secondary leading-relaxed mb-6">Before you master AI prompting, you must understand the <strong>language of film</strong>. Cinema has its own grammar — a visual vocabulary developed over 130 years that directors use to communicate emotion, information, and subtext. Every great prompt is essentially a translation from this cinematic language into text that an AI can understand.</p>
+
+        <div class="card-emerald p-5 mb-4">
+          <h4 class="text-emerald text-base font-bold mb-2">Mise-en-Scene: Everything in the Frame</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">A French term meaning "placing on stage," mise-en-scene encompasses everything visible in the frame: set design, lighting, costume, blocking, and composition. When you write a prompt, every word contributes to the mise-en-scene. The great directors — Kubrick, Ozu, Anderson — control every element with obsessive precision. Your prompts must do the same.</p>
+        </div>
+
+        <div class="card-emerald p-5 mb-4">
+          <h4 class="text-emerald text-base font-bold mb-2">The Kuleshov Effect: Context is Meaning</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">Lev Kuleshov demonstrated that the meaning of a shot depends on what precedes it. A close-up of a man's face is neutral until you cut to a bowl of soup (hunger), a dead child (grief), or a beautiful woman (desire). In prompting, every element gains meaning from the elements around it — the lighting adds context to the subject, the environment adds context to the action.</p>
+        </div>
+
+        <div class="card-emerald p-5 mb-4">
+          <h4 class="text-emerald text-base font-bold mb-2">Color Theory &amp; Emotional Palette</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">Color drives emotion in cinema. <strong>Teal and orange</strong> (blockbuster standard) create separation between subject and background. <strong>Desaturated blues</strong> convey coldness and isolation. <strong>Warm ambers</strong> evoke nostalgia and comfort. <strong>High-contrast noir</strong> creates moral ambiguity. Your prompt's color vocabulary is a direct emotional trigger.</p>
+        </div>
+
+        <div class="card-emerald p-5 mb-4">
+          <h4 class="text-emerald text-base font-bold mb-2">The 180-Degree Rule &amp; Spatial Continuity</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">Film editors maintain spatial consistency by keeping the camera on one side of an imaginary line between characters. When you prompt multiple shots of the same scene, maintaining consistent spatial relationships — "character on the left looking right" — creates continuity that feels cinematic rather than chaotic.</p>
+        </div>
+
+        <!-- YouTube Video -->
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/6cf7HGO8B6k" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-4 mt-12">Beyond Basic Prompts</h2>
+        <p class="text-text-secondary leading-relaxed mb-6">By now you've generated dozens of clips and understand the basics. This lesson will take your prompting to a professional level, giving you the tools to create consistent, cinematic, and stylistically controlled results.</p>
+
+        <figure class="mb-8">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=300&q=50" alt="AI prompting" class="w-full rounded-xl" loading="lazy">
+          <figcaption class="text-sm text-text-muted mt-2 text-center">Advanced prompting techniques separate amateur from professional AI filmmakers</figcaption>
+        </figure>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">1. The Three-Layer Prompt Structure</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">Professional prompters use a layered approach:</p>
+        <p class="text-text-secondary text-sm mb-1"><strong class="text-text-primary">Layer 1 — Subject & Action (40% of weight):</strong> "A young woman in a red coat walking through a misty London street"</p>
+        <p class="text-text-secondary text-sm mb-1"><strong class="text-text-primary">Layer 2 — Environment & Atmosphere (35%):</strong> "Victorian lampposts glowing amber, cobblestones wet from rain, fog swirling"</p>
+        <p class="text-text-secondary text-sm mb-4"><strong class="text-text-primary">Layer 3 — Technical & Style (25%):</strong> "Cinematic lighting, shallow depth of field, 35mm film grain, 24fps aesthetic, 4K"</p>
+        <p class="text-text-secondary leading-relaxed mb-6">This structure ensures the AI prioritizes the most important elements first.</p>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">2. Style Control</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">You can direct the visual style of your output with precise keywords:</p>
+        <p class="font-semibold mb-1">Cinematic Styles:</p>
+        <ul class="list-disc pl-5 text-text-secondary text-sm mb-4 space-y-1">
+          <li>"Blockbuster cinematic" — Hollywood epic look</li>
+          <li>"Indie film aesthetic" — Naturalistic, handheld feel</li>
+          <li>"Film noir" — High contrast, shadows, monochrome</li>
+          <li>"Wes Anderson" — Symmetrical, pastel colors, quirky</li>
+          <li>"Blade Runner cyberpunk" — Neon, rain, dark, futuristic</li>
+        </ul>
+        <p class="font-semibold mb-1">Lighting Styles:</p>
+        <ul class="list-disc pl-5 text-text-secondary text-sm mb-4 space-y-1">
+          <li>"Golden hour" — Warm, low-angle sunlight</li>
+          <li>"Rembrandt lighting" — Dramatic shadows, triangular face light</li>
+          <li>"Moody chiaroscuro" — Extreme light-dark contrast</li>
+          <li>"Soft diffused" — Even, gentle lighting</li>
+          <li>"Neon noir" — Colored artificial light, night setting</li>
+        </ul>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">3. Using Seeds for Consistency</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">Every Gen-3 generation uses a <strong>seed</strong> — a number that controls the random starting point. Using the same seed + same prompt = same output. This is crucial for:</p>
+        <ul class="list-disc pl-5 text-text-secondary text-sm mb-4 space-y-1">
+          <li><strong class="text-text-primary">Character consistency:</strong> Use the same seed across different prompts</li>
+          <li><strong class="text-text-primary">Iterative refinement:</strong> Change one element while keeping the seed to isolate changes</li>
+          <li><strong class="text-text-primary">Reproducibility:</strong> Save successful seeds to recreate outputs later</li>
+        </ul>
+
+        <div class="card-emerald p-5 mb-6">
+          <p class="text-sm text-text-secondary leading-relaxed"><strong class="text-emerald">Seed Strategy:</strong> When you get a great result, note the seed number. Then try variations by keeping the seed and changing just one prompt element. This disciplined approach builds a library of reliable, tweakable prompts.</p>
+        </div>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">4. Negative Prompting</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">Tell the AI what you <strong>don't</strong> want to see. Gen-3 supports negative prompting to exclude unwanted elements:</p>
+        <ul class="list-disc pl-5 text-text-secondary text-sm mb-6 space-y-1">
+          <li>"No blurry faces, no distorted hands, no watermarks"</li>
+          <li>"No text, no logos, no people"</li>
+          <li>"No CGI looking, unrealistic physics, or cartoon style"</li>
+        </ul>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">5. Aspect Ratio &amp; Composition Keywords</h3>
+        <p class="text-text-secondary leading-relaxed mb-3">Control the frame composition:</p>
+        <ul class="list-disc pl-5 text-text-secondary text-sm mb-6 space-y-1">
+          <li>"Wide shot" — Full body/environment visible</li>
+          <li>"Medium shot" — Waist up</li>
+          <li>"Close-up" — Face or detail focused</li>
+          <li>"Extreme close-up" — Intimate detail shot</li>
+          <li>"Low angle" — Camera looking up</li>
+          <li>"High angle" — Camera looking down</li>
+          <li>"Dutch angle" — Tilted frame for tension</li>
+        </ul>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">6. Advanced Prompt Templates</h3>
+        <div class="card-emerald p-5 mb-6">
+          <p class="text-sm text-text-secondary leading-relaxed mb-2"><strong class="text-emerald">Portfolio Template:</strong><br>
+          "[Camera movement], [subject/action], [environment], [lighting], [color palette], [film reference], [technical specs]"</p>
+          <p class="text-sm text-text-secondary leading-relaxed"><em>Example:</em> "Smooth tracking shot, a vintage red motorcycle speeding along a coastal highway at sunset, Pacific Ocean glittering on the left, warm golden light, teal and orange color grading, Tarantino-inspired, cinematic 4K 24fps"</p>
+        </div>
+
+        <h3 class="text-xl font-bold mb-3 mt-8">Exercise: Build Your Prompt Library</h3>
+        <p class="text-text-secondary leading-relaxed mb-4">Create three advanced prompts using the three-layer structure:</p>
+        <ol class="list-decimal pl-5 text-text-secondary text-sm space-y-2 mb-8">
+          <li><strong class="text-text-primary">Character intro:</strong> A protagonist entering a scene with specific lighting and mood</li>
+          <li><strong class="text-text-primary">Action sequence:</strong> A dynamic movement with specific camera work</li>
+          <li><strong class="text-text-primary">Atmospheric landscape:</strong> A moody environmental establishing shot</li>
+        </ol>
+        <p class="text-text-secondary leading-relaxed mb-8">Generate each one, evaluate, and refine. Save your best versions with their seeds.</p>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center mt-12 pt-8 border-t border-border-light">
+          <a href="runway-gen3-lesson6.html" class="flex items-center gap-2 text-sm font-medium text-text-secondary hover:text-emerald-light transition-colors no-underline">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            Previous: Camera Controls
+          </a>
+          <a href="runway-gen3-lesson8.html" class="btn-emerald btn-sm">
+            Next Lesson: Final Project
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-14 md:py-20 px-6 mt-16 border-t border-border-light" class="bg-bg-secondary">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+        <div class="footer-brand">
+          <a href="../index.html" class="flex items-center gap-2.5 text-base font-extrabold tracking-tight no-underline mb-3">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+              <rect x="2" y="6" width="20" height="15" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M2 8h20" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 6L6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 6L11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 6L16 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M17 6L21 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5 12h14" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 15.5h10" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 19h12" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <span class="text-text-primary">AI Film School</span>
+          </a>
+          <p class="text-sm text-text-secondary leading-relaxed">Free, open courses for AI-powered filmmaking. Learn from industry professionals with step-by-step lessons and real projects.</p>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-primary mb-5">Courses</div>
+          <ul class="list-none space-y-3">
+            <li><a href="../lessons/runway-gen3.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Runway Gen-3 Guide</a></li>
+            <li><a href="../lessons/ai-vfx-pipeline.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">AI VFX Pipeline</a></li>
+            <li><a href="../lessons/prompt-engineering.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Prompt Engineering</a></li>
+            <li><a href="../courses.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">All Courses</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-primary mb-5">Resources</div>
+          <ul class="list-none space-y-3">
+            <li><a href="../articles.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Articles & Guides</a></li>
+            <li><a href="../pages/beginners-guide-ai-video.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Beginner's Guide</a></li>
+            <li><a href="../pages/runway-vs-luma.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Runway vs Luma</a></li>
+            <li><a href="../about.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-primary mb-5">Community</div>
+          <ul class="list-none space-y-3">
+            <li><a href="../contact.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Contact</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Discord Server</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">YouTube Channel</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Twitter / X</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t border-border-light">
+        <span class="text-sm text-text-muted">© 2026 AI Film School. A Trillion Empire Initiative. All courses are free and open.</span>
+        <div class="flex items-center gap-3">
+          <a href="#" aria-label="X (Twitter)" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[rgba(255,255,255,0.04)] hover:bg-emerald transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M4 4l6.5 8.5L4 20h2l5.5-6 4.5 6h5L14 10.5 20 4h-2l-5 5.5L9 4H4z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[rgba(255,255,255,0.04)] hover:bg-emerald transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v6l5-3-5-3z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Discord" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[rgba(255,255,255,0.04)] hover:bg-emerald transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M9.5 9c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5S11 11.3 11 10.5 10.3 9 9.5 9zm5 0c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5S16 11.3 16 10.5 15.3 9 14.5 9z" fill="currentColor"/><path d="M19.5 3h-15A1.5 1.5 0 003 4.5v12A1.5 1.5 0 004.5 18H7l1.5 3 3-3h8a1.5 1.5 0 001.5-1.5v-12A1.5 1.5 0 0019.5 3z" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="flex items-center justify-center w-9 h-9 rounded-lg bg-[rgba(255,255,255,0.04)] hover:bg-emerald transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="7" r="1" fill="currentColor"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var key = 'runway-gen3-lesson7';
+      localStorage.setItem(key, 'complete');
+      var active = document.querySelector('.lesson-nav-item.active');
+      if (active) {
+        var num = active.querySelector('.lesson-nav-number');
+        if (num) num.textContent = '\u2713';
+        active.classList.add('completed');
+        var completed = [];
+        var items = document.querySelectorAll('.lesson-nav-item.completed');
+        items.forEach(function(i) { completed.push(i.getAttribute('href')); });
+        var pct = (completed.length / 8) * 100;
+        var bar = document.querySelector('.progress-bar-fill');
+        if (bar) bar.style.width = pct + '%';
+      }
+    });
+  </script>
+</body>
+</html>

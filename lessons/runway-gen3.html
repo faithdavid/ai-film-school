@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1: Introduction to Runway Gen-3 — AI Film School</title>
+  <meta name="description" content="Learn the fundamentals of Runway Gen-3, the AI video generation model that's changing filmmaking. Understand camera shots, composition, and how AI fits into the filmmaker's toolkit.">
+  <meta property="og:title" content="Introduction to Runway Gen-3 — AI Film School">
+  <meta property="og:description" content="Learn the fundamentals of Runway Gen-3, the AI video generation model that's changing filmmaking. Understand camera shots, composition, and how AI fits into the filmmaker's toolkit.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=60">
+  <meta property="og:url" content="https://aifilmschool.com/lessons/runway-gen3.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Lesson Hero -->
+  <section class="relative min-h-[70vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&q=50&q=75" alt="Cinema" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">›</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">›</span>
+        <a href="#">Runway Gen-3 Guide</a> <span class="text-text-muted">›</span>
+        <span>Lesson 1</span>
+      </div>
+      <div class="section-label">Lesson 1 of 8</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]"><span class="text-gradient-emerald">Introduction</span> to Runway Gen-3</h1>
+      <p class="text-lg text-text-secondary max-w-xl leading-relaxed mt-4">Understand what Runway Gen-3 is, why it matters for filmmakers, and set up your workspace for the first time.</p>
+      <div class="flex flex-wrap gap-6 mt-6">
+        <span class="meta-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 15 min read</span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Beginner</span>
+        <span class="badge-free"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Free</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lesson Layout -->
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="flex gap-8 md:gap-12">
+      <!-- Sidebar -->
+      <aside class="lesson-sidebar w-72 flex-shrink-0 hidden md:block">
+        <div class="progress-bar"><div class="progress-bar-fill" id="progressBar" style="width: 12.5%"></div></div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Course Lessons</div>
+        <a href="runway-gen3.html" class="lesson-nav-item active">
+          <span class="lesson-nav-number">1</span>
+          <span>Introduction to Runway Gen-3</span>
+        </a>
+        <a href="runway-gen3-lesson2.html" class="lesson-nav-item">
+          <span class="lesson-nav-number">2</span>
+          <span>Setting Up Your Account</span>
+        </a>
+        <a href="runway-gen3-lesson3.html" class="lesson-nav-item">
+          <span class="lesson-nav-number">3</span>
+          <span>Your First Text-to-Video</span>
+        </a>
+        <a href="runway-gen3-lesson4.html" class="lesson-nav-item">
+          <span class="lesson-nav-number">4</span>
+          <span>Image-to-Video Generation</span>
+        </a>
+        <a href="runway-gen3-lesson5.html" class="lesson-nav-item">
+          <span class="lesson-nav-number">5</span>
+          <span>Motion Brush Controls</span>
+        </a>
+        <a href="runway-gen3-lesson6.html" class="lesson-nav-item">
+          <span class="lesson-nav-number">6</span>
+          <span>Camera Controls &amp; Movement</span>
+        </a>
+        <a href="runway-gen3-lesson7.html" class="lesson-nav-item">
+          <span class="lesson-nav-number">7</span>
+          <span>Advanced Prompting</span>
+        </a>
+        <a href="runway-gen3-lesson8.html" class="lesson-nav-item">
+          <span class="lesson-nav-number">8</span>
+          <span>Final Project: Short Film</span>
+        </a>
+      </aside>
+
+      <!-- Content -->
+      <main class="flex-1 min-w-0 pt-8 pb-16">
+        <!-- Film Craft Context -->
+        <div class="section-label">Film Craft: Camera Shots &amp; Angles</div>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mt-0 mb-4">The Language of the Camera</h2>
+        <p class="text-text-secondary leading-relaxed mb-4">Before we dive into Runway Gen-3, let's ground ourselves in the <strong class="text-text-primary">fundamentals of cinematography</strong>. Every great film — whether shot on an ARRI Alexa or generated with AI — starts with understanding <strong class="text-text-primary">camera shots and angles</strong>.</p>
+        <p class="text-text-secondary leading-relaxed mb-4">In traditional filmmaking, the choice of shot defines how the audience feels. A <strong class="text-text-primary">wide shot</strong> establishes location and scale. A <strong class="text-text-primary">close-up</strong> reveals emotion and detail. A <strong class="text-text-primary">Dutch angle</strong> creates tension and unease. These are not aesthetic preferences — they are the <strong class="text-text-primary">grammar of visual storytelling</strong>.</p>
+        <ul class="list-disc pl-6 text-text-secondary leading-relaxed mb-6 space-y-2">
+          <li><strong class="text-text-primary">Extreme Wide Shot (EWS):</strong> Used for establishing scenes. The subject is barely visible. Think of the opening of <em>Lawrence of Arabia</em>.</li>
+          <li><strong class="text-text-primary">Wide Shot (WS):</strong> The subject fills the frame but the environment dominates. Ideal for action and context.</li>
+          <li><strong class="text-text-primary">Medium Shot (MS):</strong> From the waist up. The bread-and-butter of dialogue scenes.</li>
+          <li><strong class="text-text-primary">Close-Up (CU):</strong> Face fills the frame. Emotion, reaction, intimacy.</li>
+          <li><strong class="text-text-primary">Extreme Close-Up (ECU):</strong> A detail — eyes, hands, a prop. Creates intensity.</li>
+        </ul>
+        <p class="text-text-secondary leading-relaxed mb-4">When you write prompts for AI video, <strong class="text-text-primary">you are acting as both director and cinematographer</strong>. Your words describe not just what the camera sees, but <em>how</em> the camera sees it. This is the craft we'll build throughout this course.</p>
+
+        <!-- YouTube Video -->
+        <div class="text-lg font-semibold text-emerald-light mb-3">Watch: Camera Shots &amp; Angles Explained</div>
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/YQf7fQv7J2Q" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mt-12 mb-4">What is Runway Gen-3?</h2>
+        <p class="text-text-secondary leading-relaxed mb-4">Runway Gen-3 Alpha is a state-of-the-art AI video generation model developed by Runway ML. It represents a massive leap forward in the quality, coherence, and controllability of AI-generated video.</p>
+        <p class="text-text-secondary leading-relaxed mb-4">Unlike earlier models that produced blurry, inconsistent clips, Gen-3 generates <strong class="text-text-primary">high-fidelity, temporally coherent video</strong> from text descriptions or reference images. For filmmakers, this means you can now visualize scenes that would previously require expensive crews, locations, and equipment — all from a text prompt.</p>
+
+        <figure class="mb-8">
+          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=300&q=50" alt="AI Video Generation" class="w-full rounded-xl" loading="lazy">
+          <figcaption class="text-sm text-text-muted mt-2 text-center">AI video generation is transforming how filmmakers create visual content</figcaption>
+        </figure>
+
+        <h3 class="text-xl font-bold tracking-tight mt-8 mb-3">Why Gen-3 Matters for Filmmakers</h3>
+        <p class="text-text-secondary leading-relaxed mb-4">Runway Gen-3 offers several breakthrough capabilities that make it uniquely suited for film production:</p>
+        <ul class="list-disc pl-6 text-text-secondary leading-relaxed mb-6 space-y-2">
+          <li><strong class="text-text-primary">Photorealistic Quality:</strong> Gen-3 produces video with realistic lighting, textures, and physics that rival traditional CGI at a fraction of the cost.</li>
+          <li><strong class="text-text-primary">Temporal Coherence:</strong> Objects and characters maintain consistency across frames — no more morphing or glitching mid-shot.</li>
+          <li><strong class="text-text-primary">Precise Control:</strong> Camera movements, motion brushes, and style references give you director-level control over the output.</li>
+          <li><strong class="text-text-primary">Fast Iteration:</strong> Generate multiple versions of a shot in minutes, not hours or days.</li>
+          <li><strong class="text-text-primary">10-Second Clips:</strong> Each generation produces 10 seconds of footage at 30fps, enough for most individual shots.</li>
+        </ul>
+
+        <div class="content-card mb-8">
+          <p class="text-text-secondary leading-relaxed m-0"><strong class="text-emerald-light">Pro Tip:</strong> Don't think of Gen-3 as replacing traditional filmmaking. Think of it as a new camera — one that captures footage from your imagination instead of the real world.</p>
+        </div>
+
+        <h3 class="text-xl font-bold tracking-tight mt-8 mb-3">How Gen-3 Works (Simplified)</h3>
+        <p class="text-text-secondary leading-relaxed mb-4">At its core, Gen-3 is a <strong class="text-text-primary">diffusion model</strong> trained on millions of video clips. Here's the simplified process:</p>
+        <ol class="list-decimal pl-6 text-text-secondary leading-relaxed mb-6 space-y-2">
+          <li><strong class="text-text-primary">You provide a prompt:</strong> Describe what you want to see using text (and optionally, an image).</li>
+          <li><strong class="text-text-primary">The model interprets your prompt:</strong> It understands objects, actions, lighting, camera angles, and style from your description.</li>
+          <li><strong class="text-text-primary">Frames are generated:</strong> Starting from noise, the model gradually refines each frame while maintaining consistency across the entire sequence.</li>
+          <li><strong class="text-text-primary">Output is delivered:</strong> You receive a 10-second video clip at 720p or 1080p resolution.</li>
+        </ol>
+
+        <h3 class="text-xl font-bold tracking-tight mt-8 mb-3">What You'll Learn in This Course</h3>
+        <p class="text-text-secondary leading-relaxed mb-4">This 8-lesson course will take you from complete beginner to generating professional-quality AI video with Runway Gen-3:</p>
+        <ul class="list-disc pl-6 text-text-secondary leading-relaxed mb-6 space-y-2">
+          <li><strong class="text-text-primary">Lessons 1-2:</strong> Understanding the platform and setting up your workspace</li>
+          <li><strong class="text-text-primary">Lessons 3-4:</strong> Core generation techniques — text-to-video and image-to-video</li>
+          <li><strong class="text-text-primary">Lessons 5-6:</strong> Advanced controls — motion brushes and camera movement</li>
+          <li><strong class="text-text-primary">Lessons 7-8:</strong> Advanced prompting and a final project</li>
+        </ul>
+
+        <figure class="mb-8">
+          <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=300&q=50" alt="Filmmaking" class="w-full rounded-xl" loading="lazy">
+          <figcaption class="text-sm text-text-muted mt-2 text-center">Traditional filmmaking skills combined with AI tools unlock new creative possibilities</figcaption>
+        </figure>
+
+        <h3 class="text-xl font-bold tracking-tight mt-8 mb-3">Prerequisites</h3>
+        <p class="text-text-secondary leading-relaxed mb-4">This course is designed for <strong class="text-text-primary">absolute beginners</strong>. You don't need:</p>
+        <ul class="list-disc pl-6 text-text-secondary leading-relaxed mb-6 space-y-2">
+          <li>Experience with AI tools</li>
+          <li>Programming knowledge</li>
+          <li>Video editing experience (though it helps)</li>
+        </ul>
+        <p class="text-text-secondary leading-relaxed mb-4">You <strong class="text-text-primary">do need</strong> a free Runway account. We'll walk through setup in Lesson 2.</p>
+
+        <div class="content-card mb-8 border-[rgba(253,203,110,0.15)]">
+          <p class="text-text-secondary leading-relaxed m-0"><strong class="text-[#fdcb6e]">Important:</strong> Runway Gen-3 requires a paid subscription for full access. The free tier gives you limited credits. For this course, we recommend the Standard plan ($12/month) which provides enough credits to complete all exercises.</p>
+        </div>
+
+        <h3 class="text-xl font-bold tracking-tight mt-8 mb-3">Key Vocabulary</h3>
+        <p class="text-text-secondary leading-relaxed mb-4">Before we move on, let's define some terms you'll encounter throughout this course:</p>
+        <ul class="list-disc pl-6 text-text-secondary leading-relaxed mb-6 space-y-2">
+          <li><strong class="text-text-primary">Prompt:</strong> The text description you give the AI to generate video.</li>
+          <li><strong class="text-text-primary">Seed:</strong> A number that controls the randomness of generation. Same prompt + same seed = same output.</li>
+          <li><strong class="text-text-primary">Frame:</strong> A single image in a video sequence. Gen-3 generates 30 frames per second.</li>
+          <li><strong class="text-text-primary">Temporal Coherence:</strong> How well objects maintain consistency across frames over time.</li>
+          <li><strong class="text-text-primary">Latent Space:</strong> The mathematical space where the model represents and manipulates visual concepts.</li>
+        </ul>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center justify-between mt-12 pt-8 border-t border-border-light">
+          <span></span>
+          <a href="runway-gen3-lesson2.html" class="btn-emerald">Next Lesson: Setting Up Your Account</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-border-light bg-bg-secondary">
+    <div class="max-w-[1280px] mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div class="footer-brand">
+          <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors mb-4">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+              <rect x="2" y="6" width="20" height="15" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M2 8h20" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 6L6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 6L11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 6L16 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M17 6L21 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5 12h14" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 15.5h10" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+              <path d="M5 19h12" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <span class="font-bold text-lg">AI Film School</span>
+          </a>
+          <p class="text-sm text-text-secondary leading-relaxed">Free, open courses for AI-powered filmmaking. Learn from industry professionals with step-by-step lessons and real projects.</p>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Courses</div>
+          <ul class="list-none space-y-2">
+            <li><a href="../lessons/runway-gen3.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Runway Gen-3 Guide</a></li>
+            <li><a href="../lessons/ai-vfx-pipeline.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">AI VFX Pipeline</a></li>
+            <li><a href="../lessons/prompt-engineering.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Prompt Engineering</a></li>
+            <li><a href="../courses.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">All Courses</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Resources</div>
+          <ul class="list-none space-y-2">
+            <li><a href="../articles.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Articles &amp; Guides</a></li>
+            <li><a href="../pages/beginners-guide-ai-video.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Beginner's Guide</a></li>
+            <li><a href="../pages/runway-vs-luma.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Runway vs Luma</a></li>
+            <li><a href="../about.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">Community</div>
+          <ul class="list-none space-y-2">
+            <li><a href="../contact.html" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Contact</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Discord Server</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">YouTube Channel</a></li>
+            <li><a href="#" class="text-sm text-text-secondary hover:text-emerald-light transition-colors no-underline">Twitter / X</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border-light text-sm text-text-muted">
+        <span>&copy; 2026 AI Film School. A Trillion Empire Initiative. All courses are free and open.</span>
+        <div class="flex items-center gap-4 mt-4 md:mt-0">
+          <a href="#" aria-label="X (Twitter)" class="text-text-muted hover:text-emerald-light transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18">
+              <path d="M4 4l6.5 8.5L4 20h2l5.5-6 4.5 6h5L14 10.5 20 4h-2l-5 5.5L9 4H4z" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="text-text-muted hover:text-emerald-light transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18">
+              <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 9v6l5-3-5-3z" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Discord" class="text-text-muted hover:text-emerald-light transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18">
+              <path d="M9.5 9c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5S11 11.3 11 10.5 10.3 9 9.5 9zm5 0c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5S16 11.3 16 10.5 15.3 9 14.5 9z" fill="currentColor"/>
+              <path d="M19.5 3h-15A1.5 1.5 0 003 4.5v12A1.5 1.5 0 004.5 18H7l1.5 3 3-3h8a1.5 1.5 0 001.5-1.5v-12A1.5 1.5 0 0019.5 3z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="text-text-muted hover:text-emerald-light transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="18" height="18">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="17" cy="7" r="1" fill="currentColor"/>
+              <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const key = 'runway-gen3-lesson1';
+      localStorage.setItem(key, 'complete');
+      document.querySelector('.lesson-nav-item.active .lesson-nav-number').textContent = '\u2713';
+      document.querySelector('.lesson-nav-item.active').classList.add('completed');
+      const completed = ['runway-gen3-lesson1'];
+      const pct = (completed.length / 8) * 100;
+      const bar = document.getElementById('progressBar');
+      if (bar) bar.style.width = pct + '%';
+    });
+  </script>
+</body>
+</html>

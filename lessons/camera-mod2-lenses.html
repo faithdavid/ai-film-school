@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lenses — Camera Craft Module — AI Film School</title>
+  <meta name="description" content="Master camera lenses: focal length ranges from 14mm to 200mm+, prime vs zoom comparison, FOV diagram, and lens selection for AI filmmaking.">
+  <meta property="og:title" content="Lenses — Camera Craft Module">
+  <meta property="og:description" content="Master camera lenses: focal length ranges, prime vs zoom, FOV diagram, and lens selection for AI filmmaking.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=300&q=50&q=75" alt="Camera Lenses" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">&#8250;</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">&#8250;</span>
+        <a href="camera-craft-index.html">Camera Craft</a> <span class="text-text-muted">&#8250;</span>
+        <span>Lenses</span>
+      </div>
+      <div class="section-label">Module 2 &middot; 6 min read</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Lenses</span><br>
+        The Soul of Your Image
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        The lens determines everything about your image: depth of field, field of view, character, and look. The camera body is just a box that records what the lens sees.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Prime vs Zoom</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Focal Length</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Field of View</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Lens Types</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- FOCAL LENGTH RANGES TABLE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+<div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/-e0jTqv0n7o" title="Filmmaking tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="4" x2="4" y2="20"/><polyline points="4 6 10 6 10 10"/><polyline points="10 10 16 10 16 14"/><polyline points="16 14 22 14 22 18"/></svg>
+          </span>
+          Focal Length Ranges
+        </h2>
+        <div class="ref-bar">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ff4757,#ff6b81)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Ultra-Wide &mdash; 14-24mm</div>
+              <p class="bar-desc">114-84° field of view. Architecture, interiors, dramatic landscapes. Distorts close subjects.</p>
+              <div class="bar-tags"><span>Extreme perspective</span><span>High distortion</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ffa502,#ffbe76)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Wide &mdash; 24-35mm</div>
+              <p class="bar-desc">84-63° FOV. Establishing shots, run-and-gun, vlogging. Natural wide angle without heavy distortion.</p>
+              <div class="bar-tags"><span>Versatile wide</span><span>Run-and-gun</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#2ed573,#55efc4)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Standard &mdash; 35-70mm</div>
+              <p class="bar-desc">63-34° FOV. Dialogue, documentary, natural perspective. The 50mm matches human eye FOV.</p>
+              <div class="bar-tags"><span>Natural perspective</span><span>Most versatile</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#1e90ff,#74b9ff)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Short Tele &mdash; 70-135mm</div>
+              <p class="bar-desc">34-18° FOV. Portraits, cinematic close-ups, interviews. Flattering compression for faces.</p>
+              <div class="bar-tags"><span>Portrait sweet spot</span><span>Cinematic look</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#a29bfe,#dda0dd)"></div>
+            <div class="bar-content">
+              <div class="bar-title">Telephoto &mdash; 135-200mm+</div>
+              <p class="bar-desc">18-12° FOV. Sports, wildlife, compressed landscapes. Isolates subject, flattens perspective.</p>
+              <div class="bar-tags"><span>Extreme compression</span><span>Subject isolation</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="text-text-secondary text-xs leading-relaxed mt-3">The 50mm lens (standard) sees the world roughly as the human eye does &mdash; making it the most versatile and natural choice for filmmakers.</p>
+      </section>
+
+      <!-- SVG DIAGRAM: FOV Wedges -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </span>
+          Field of View by Focal Length
+        </h2>
+        <div class="card-emerald p-6">
+          <svg viewBox="0 0 500 300" class="max-w-full h-auto mx-auto">
+            <!-- Background -->
+            <rect x="0" y="0" width="500" height="300" fill="#0d0d15" rx="6"/>
+            <!-- Subject point -->
+            <circle cx="420" cy="150" r="6" fill="#55efc4" opacity="0.8"/>
+            <text x="420" y="140" text-anchor="middle" fill="#55efc4" font-size="8" font-family="Inter, sans-serif">Subject</text>
+            <!-- Camera icon -->
+            <rect x="10" y="133" width="40" height="30" rx="3" fill="none" stroke="#00b894" stroke-width="1.5"/>
+            <text x="30" y="152" text-anchor="middle" fill="#00b894" font-size="7" font-family="Inter, sans-serif">CAM</text>
+            <!-- 14mm ultra-wide -->
+            <line x1="50" y1="150" x2="420" y2="30" stroke="#ff4757" stroke-width="1.5" stroke-dasharray="none" opacity="0.6"/>
+            <line x1="50" y1="150" x2="420" y2="270" stroke="#ff4757" stroke-width="1.5" opacity="0.6"/>
+            <text x="460" y="42" fill="#ff4757" font-size="8" font-family="Inter, sans-serif">14mm</text>
+            <!-- 35mm wide -->
+            <line x1="50" y1="150" x2="420" y2="80" stroke="#ffa502" stroke-width="1.5" opacity="0.6"/>
+            <line x1="50" y1="150" x2="420" y2="220" stroke="#ffa502" stroke-width="1.5" opacity="0.6"/>
+            <text x="460" y="88" fill="#ffa502" font-size="8" font-family="Inter, sans-serif">35mm</text>
+            <!-- 50mm standard -->
+            <line x1="50" y1="150" x2="420" y2="105" stroke="#2ed573" stroke-width="1.5" opacity="0.6"/>
+            <line x1="50" y1="150" x2="420" y2="195" stroke="#2ed573" stroke-width="1.5" opacity="0.6"/>
+            <text x="460" y="113" fill="#2ed573" font-size="8" font-family="Inter, sans-serif">50mm</text>
+            <!-- 85mm portrait -->
+            <line x1="50" y1="150" x2="420" y2="125" stroke="#1e90ff" stroke-width="1.5" opacity="0.6"/>
+            <line x1="50" y1="150" x2="420" y2="175" stroke="#1e90ff" stroke-width="1.5" opacity="0.6"/>
+            <text x="460" y="131" fill="#1e90ff" font-size="8" font-family="Inter, sans-serif">85mm</text>
+            <!-- 200mm tele -->
+            <line x1="50" y1="150" x2="420" y2="138" stroke="#a29bfe" stroke-width="1.5" opacity="0.6"/>
+            <line x1="50" y1="150" x2="420" y2="162" stroke="#a29bfe" stroke-width="1.5" opacity="0.6"/>
+            <text x="460" y="150" fill="#a29bfe" font-size="8" font-family="Inter, sans-serif">200mm</text>
+            <!-- Legend -->
+            <text x="60" y="290" fill="#a0a0c0" font-size="7" font-family="Inter, sans-serif">Wider angle captures more of the scene. Telephoto compresses perspective and isolates the subject.</text>
+          </svg>
+        </div>
+        <p class="text-text-secondary text-xs leading-relaxed mt-3 text-center max-w-[600px] mx-auto">Wider focal lengths capture more of the scene. Telephoto lenses compress space and isolate subjects. Each range has a distinct visual personality.</p>
+      </section>
+
+      <!-- PRIME VS ZOOM -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </span>
+          Prime vs Zoom
+        </h2>
+        <div class="lesson-compare">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-emerald flex items-center justify-center text-white text-[10px] font-bold">P</span>
+              <h4 class="m-0 text-emerald-light">Prime (Fixed Focal Length)</h4>
+            </div>
+            <ul class="lesson-list" style="margin:0;font-size:0.85rem">
+              <li><strong>Image Quality:</strong> Sharpest, fastest (wider apertures)</li>
+              <li><strong>Aperture:</strong> Typically f/1.2 to f/2.8</li>
+              <li><strong>Weight:</strong> Light, compact</li>
+              <li><strong>Speed on Set:</strong> Change lenses between shots</li>
+              <li><strong>Cinematographer's Choice:</strong> Preferred for features (look, speed)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-[#0984e3] flex items-center justify-center text-white text-[10px] font-bold">Z</span>
+              <h4 class="m-0 text-[#0984e3]">Zoom (Variable Focal Length)</h4>
+            </div>
+            <ul class="lesson-list" style="margin:0;font-size:0.85rem">
+              <li><strong>Image Quality:</strong> Good but compromises at extremes</li>
+              <li><strong>Aperture:</strong> Typically f/2.8 to f/5.6</li>
+              <li><strong>Weight:</strong> Heavy, bulky</li>
+              <li><strong>Speed on Set:</strong> Zoom without swapping</li>
+              <li><strong>Cinematographer's Choice:</strong> Preferred for doc/run-and-gun</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-emerald p-5 mt-4">
+          <p class="text-text-secondary text-sm leading-relaxed m-0"><strong class="text-emerald-light">The $1000 Starter Kit:</strong> A mirrorless body + 50mm f/1.8 + 24-70mm f/2.8. Two lenses cover 90% of professional work. Add a used 85mm f/1.8 for portraits later.</p>
+        </div>
+      </section>
+
+      <!-- LENS TYPES GRID -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </span>
+          Specialty Lenses
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="card-emerald p-5">
+            <h3 class="font-bold text-sm mb-2">Macro</h3>
+            <p class="text-text-secondary text-xs leading-relaxed">Extreme close-up capability with 1:1 magnification. Used for detail shots: eyes, textures, products, nature. Requires precise focus and stable support.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h3 class="font-bold text-sm mb-2">Anamorphic</h3>
+            <p class="text-text-secondary text-xs leading-relaxed">Squeezes a widescreen image onto the sensor. Creates oval bokeh, blue lens flares, and the 2.39:1 cinematic aspect ratio. The classic Hollywood look.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h3 class="font-bold text-sm mb-2">Tilt-Shift</h3>
+            <p class="text-text-secondary text-xs leading-relaxed">Shifts the lens plane independently from the sensor. Corrects perspective distortion in architecture. Creates miniature/model world effects with selective focus.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h3 class="font-bold text-sm mb-2">Fisheye</h3>
+            <p class="text-text-secondary text-xs leading-relaxed">Ultra-wide with hemispherical distortion (180+ degrees). Creates extreme curved perspective. Used for skateboarding, immersive VR, and stylized creative shots.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAV LINKS -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border-light">
+        <a href="camera-mod1-cameras.html" class="btn-outline btn-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"><polyline points="15 18 9 12 15 6"/></svg> Previous: Camera Types</a>
+        <a href="camera-mod3-exposure.html" class="btn-emerald btn-sm">Next: Exposure <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="flex items-center gap-2.5 text-xl font-extrabold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+            AI Film School
+          </div>
+          <p>Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Learn</div>
+          <ul class="footer-links">
+            <li><a href="../courses.html">Courses</a></li>
+            <li><a href="../lessons/storyboarding-crash-course.html">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span>A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

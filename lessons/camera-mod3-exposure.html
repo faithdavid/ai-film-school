@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exposure Triangle — Camera Craft Module — AI Film School</title>
+  <meta name="description" content="Master the exposure triangle: aperture, shutter speed, ISO. Depth of field table, 180-degree shutter rule, and cinematic exposure guide for AI filmmaking.">
+  <meta property="og:title" content="Exposure Triangle — Camera Craft Module">
+  <meta property="og:description" content="Master the exposure triangle: aperture, shutter speed, ISO. Depth of field table, 180-degree shutter rule, cinematic exposure guide.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=300&q=50&q=75" alt="Exposure Triangle" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">&#8250;</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">&#8250;</span>
+        <a href="camera-craft-index.html">Camera Craft</a> <span class="text-text-muted">&#8250;</span>
+        <span>Exposure Triangle</span>
+      </div>
+      <div class="section-label">Module 3 &middot; 6 min read</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Exposure</span><br>
+        Triangle &amp; the 180-Degree Rule
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        Aperture, shutter speed, ISO &mdash; master these three and you control the image completely. Plus the 180-degree shutter rule for natural cinematic motion.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Aperture</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Shutter Speed</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ISO</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 180-Degree Rule</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- SVG DIAGRAM: Exposure Triangle -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+<div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/UftY8N3XJ30" title="Filmmaking tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 22 22 22 12 2"/><line x1="12" y1="10" x2="12" y2="16"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </span>
+          The Exposure Triangle
+        </h2>
+        <div class="card-emerald p-6">
+          <svg viewBox="0 0 400 320" class="max-w-full h-auto mx-auto">
+            <!-- Triangle -->
+            <polygon points="200,20 340,280 60,280" fill="rgba(0,184,148,0.04)" stroke="rgba(0,184,148,0.3)" stroke-width="1.5"/>
+            <!-- Aperture (top) -->
+            <circle cx="200" cy="60" r="32" fill="rgba(255,165,0,0.12)" stroke="#ffa502" stroke-width="2"/>
+            <circle cx="200" cy="60" r="14" fill="none" stroke="#ffa502" stroke-width="1.5" opacity="0.5"/>
+            <polygon points="200,48 206,56 194,56" fill="#ffa502" opacity="0.7"/>
+            <text x="200" y="36" text-anchor="middle" fill="#ffa502" font-size="11" font-weight="700" font-family="Inter, sans-serif">APERTURE</text>
+            <text x="200" y="108" text-anchor="middle" fill="#ffa502" font-size="8" font-family="Inter, sans-serif">Controls: Light + DOF</text>
+            <text x="200" y="120" text-anchor="middle" fill="#a0a0c0" font-size="7" font-family="Inter, sans-serif">Lower f-stop = more light, less focus</text>
+            <!-- Shutter Speed (right) -->
+            <circle cx="320" cy="230" r="32" fill="rgba(30,144,255,0.12)" stroke="#1e90ff" stroke-width="2"/>
+            <rect x="307" y="222" width="26" height="16" rx="2" fill="none" stroke="#1e90ff" stroke-width="1.5" opacity="0.6"/>
+            <text x="320" y="206" text-anchor="middle" fill="#1e90ff" font-size="11" font-weight="700" font-family="Inter, sans-serif">SHUTTER</text>
+            <text x="320" y="270" text-anchor="middle" fill="#1e90ff" font-size="8" font-family="Inter, sans-serif">Controls: Motion Blur</text>
+            <text x="320" y="282" text-anchor="middle" fill="#a0a0c0" font-size="7" font-family="Inter, sans-serif">Faster = less blur, less light</text>
+            <!-- ISO (left) -->
+            <circle cx="80" cy="230" r="32" fill="rgba(46,213,115,0.12)" stroke="#2ed573" stroke-width="2"/>
+            <text x="72" y="226" fill="#2ed573" font-size="12" font-weight="700" font-family="Inter, sans-serif">ISO</text>
+            <text x="80" y="270" text-anchor="middle" fill="#2ed573" font-size="8" font-family="Inter, sans-serif">Controls: Brightness</text>
+            <text x="80" y="282" text-anchor="middle" fill="#a0a0c0" font-size="7" font-family="Inter, sans-serif">Higher = brighter, more noise</text>
+            <!-- Center label -->
+            <text x="200" y="177" text-anchor="middle" fill="#55efc4" font-size="11" font-weight="700" font-family="Inter, sans-serif">EXPOSURE</text>
+            <text x="200" y="192" text-anchor="middle" fill="#a0a0c0" font-size="8" font-family="Inter, sans-serif">Balance all three</text>
+            <!-- Arrows between nodes -->
+            <line x1="220" y1="88" x2="300" y2="200" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="180" y1="88" x2="100" y2="200" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="105" y1="255" x2="295" y2="255" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4,3"/>
+          </svg>
+        </div>
+        <p class="text-text-secondary text-xs leading-relaxed mt-3 text-center max-w-[600px] mx-auto">The exposure triangle is the foundation of photography and cinematography. Change one side, and you must adjust the others to maintain correct exposure.</p>
+      </section>
+
+      <!-- DEPTH OF FIELD TABLE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          Depth of Field by f-Stop
+        </h2>
+        <div class="ref-bar">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ff4757,#ff6b81);height:64px"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/1.2 &ndash; f/1.8 — Maximum Light</div>
+              <p class="bar-desc">Very shallow DoF (eye sharp, ears blurry). Dreamy close-ups, isolated portraits. Challenging focus.</p>
+              <div class="bar-tags"><span>Dreamy bokeh</span><span>Narrow focus</span><span>Low light</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ffa502,#ffbe76);height:56px"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/2.8 — Bright</div>
+              <p class="bar-desc">Shallow DoF (face sharp, background soft). Cinematic interviews, narrative. The narrative filmmaker's standard.</p>
+              <div class="bar-tags"><span>Cinematic standard</span><span>Good separation</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#2ed573,#55efc4);height:48px"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/4 &ndash; f/5.6 — Moderate</div>
+              <p class="bar-desc">Medium DoF (subject + some background detail). Groups, walk-and-talk, run-and-gun documentary.</p>
+              <div class="bar-tags"><span>Group shots</span><span>Documentary</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#1e90ff,#74b9ff);height:40px"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/8 &ndash; f/11 — Low</div>
+              <p class="bar-desc">Deep DoF (everything in focus). Landscapes, architecture, product photography. Maximum sharpness zone.</p>
+              <div class="bar-tags"><span>Sharp across frame</span><span>Landscapes</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#a29bfe,#dda0dd);height:32px"></div>
+            <div class="bar-content">
+              <div class="bar-title">f/16 &ndash; f/22 — Very Low</div>
+              <p class="bar-desc">Maximum depth, diffraction starts. Sun stars, macro, long exposure. Use only when needed.</p>
+              <div class="bar-tags"><span>Diffraction warning</span><span>Maximum DoF</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="text-text-secondary text-xs leading-relaxed mt-3">For narrative film, shoot between <strong class="text-text-primary">f/2.0 and f/2.8</strong>. This gives shallow enough DOF for separation but enough focus area for the actor's performance. f/1.4 is for specific emotional moments.</p>
+      </section>
+
+      <!-- 180-DEGREE SHUTTER RULE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+          </span>
+          The 180-Degree Shutter Rule
+        </h2>
+        <div class="card-emerald p-5">
+          <p class="text-text-secondary text-sm leading-relaxed mb-3">The 180-degree rule is the golden standard for cinematic motion. Set your <strong class="text-text-primary">shutter speed to double your frame rate</strong>:</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div class="bg-bg-tertiary rounded-lg p-4 border border-border-light">
+              <h3 class="font-bold text-xs uppercase tracking-wider text-emerald mb-2">The Formula</h3>
+              <p class="text-text-secondary text-xs leading-relaxed">Shutter Speed = 1 / (2 x Frame Rate)</p>
+              <ul class="space-y-1 mt-2 text-xs text-text-secondary">
+                <li><strong class="text-text-primary">24fps</strong> &rarr; 1/48 (1/50)</li>
+                <li><strong class="text-text-primary">30fps</strong> &rarr; 1/60</li>
+                <li><strong class="text-text-primary">60fps</strong> &rarr; 1/120</li>
+                <li><strong class="text-text-primary">120fps</strong> &rarr; 1/240</li>
+              </ul>
+            </div>
+            <div class="bg-bg-tertiary rounded-lg p-4 border border-border-light">
+              <h3 class="font-bold text-xs uppercase tracking-wider text-emerald mb-2">Breaking the Rule</h3>
+              <ul class="space-y-1 text-xs text-text-secondary">
+                <li><strong class="text-text-primary">Fast shutter (1/1000)</strong> &mdash; Sharp action, stroboscopic, <em>Saving Private Ryan</em> look</li>
+                <li><strong class="text-text-primary">Slow shutter (1/15)</strong> &mdash; Dreamy, ethereal, ghosting</li>
+                <li><strong class="text-text-primary">Variable shutter</strong> &mdash; Creative effect, use sparingly</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-text-secondary text-xs leading-relaxed"><strong class="text-emerald-light">Golden Rule:</strong> Shoot 24fps at 1/50 shutter. That is the foundation of cinematic motion. Master this before breaking it.</p>
+        </div>
+      </section>
+
+      <!-- FRAME RATE REFERENCE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 8 16 12 10 16 10 8"/></svg>
+          </span>
+          Frame Rate Reference
+        </h2>
+        <div class="ref-bar">
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#00b894,#55efc4);height:40px"></div>
+            <div class="bar-content">
+              <div class="bar-title">24 fps — Standard Cinematic</div>
+              <p class="bar-desc">Movies, TV drama, narrative. The gold standard for film look. Shutter: 1/48 (1/50).</p>
+              <div class="bar-tags"><span>Film standard</span><span>1/50 shutter</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#0984e3,#74b9ff);height:44px"></div>
+            <div class="bar-content">
+              <div class="bar-title">25 fps — PAL Broadcast</div>
+              <p class="bar-desc">UK/European TV standard. Shutter: 1/50.</p>
+              <div class="bar-tags"><span>PAL</span><span>Europe</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#a29bfe,#dda0dd);height:48px"></div>
+            <div class="bar-content">
+              <div class="bar-title">30 fps — NTSC Broadcast</div>
+              <p class="bar-desc">US TV, news, sports. Shutter: 1/60.</p>
+              <div class="bar-tags"><span>NTSC</span><span>US standard</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ffa502,#ffbe76);height:52px"></div>
+            <div class="bar-content">
+              <div class="bar-title">48-60 fps — Smooth / Hyper-Real</div>
+              <p class="bar-desc">Slow motion, HFR. Smooth motion, less cinematic. Shutter: 1/96 - 1/120.</p>
+              <div class="bar-tags"><span>Slow motion</span><span>HFR</span></div>
+            </div>
+          </div>
+          <div class="ref-bar-step">
+            <div class="bar-marker" style="background:linear-gradient(180deg,#ff4757,#ff6b81);height:56px"></div>
+            <div class="bar-content">
+              <div class="bar-title">120+ fps — Extreme Slow Mo</div>
+              <p class="bar-desc">High-speed photography, dramatic moments. Shutter: 1/240+.</p>
+              <div class="bar-tags"><span>Extreme slow mo</span><span>Dramatic</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI & EXPOSURE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><circle cx="8" cy="10" r="1"/><circle cx="16" cy="10" r="1"/><path d="M8 14c0 1.5 2 2.5 4 2.5s4-1 4-2.5"/></svg>
+          </span>
+          AI-Ready Exposure Tips
+        </h2>
+        <div class="card-emerald p-5 space-y-2">
+          <p class="text-text-secondary text-sm leading-relaxed">AI video tools amplify noise and hate motion blur. Follow these guidelines when shooting for AI processing:</p>
+          <ul class="space-y-2 list-none p-0 m-0">
+            <li class="flex items-start gap-2 text-xs text-text-secondary"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Expose to the Right (ETTR)</strong> &mdash; Overexpose slightly without clipping highlights for clean shadows</span></li>
+            <li class="flex items-start gap-2 text-xs text-text-secondary"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Use native ISO</strong> &mdash; Lowest base ISO for cleanest image (typically ISO 640-800 for most cameras)</span></li>
+            <li class="flex items-start gap-2 text-xs text-text-secondary"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Stable footage</strong> &mdash; Use gimbal or tripod. AI interpolation struggles with motion blur</span></li>
+            <li class="flex items-start gap-2 text-xs text-text-secondary"><span class="text-emerald mt-0.5">-</span> <span><strong class="text-text-primary">Shoot Log</strong> &mdash; Flat profiles preserve dynamic range for AI processing and grading</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- NAV LINKS -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border-light">
+        <a href="camera-mod2-lenses.html" class="btn-outline btn-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"><polyline points="15 18 9 12 15 6"/></svg> Previous: Lenses</a>
+        <a href="camera-craft-index.html" class="btn-emerald btn-sm">Module Overview <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="flex items-center gap-2.5 text-xl font-extrabold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+            AI Film School
+          </div>
+          <p>Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Learn</div>
+          <ul class="footer-links">
+            <li><a href="../courses.html">Courses</a></li>
+            <li><a href="../lessons/storyboarding-crash-course.html">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span>A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Movement — Storyboarding Module — AI Film School</title>
+  <meta name="description" content="Master 8 camera moves: pan, tilt, dolly, truck, crane, steadicam, handheld, zoom. Learn the psychological effect and storytelling purpose of each.">
+  <meta property="og:title" content="Camera Movement — Storyboarding Module">
+  <meta property="og:description" content="8 camera moves and their psychological effects for kinetic storytelling.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=50&q=75" alt="Camera Movement" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">&#8250;</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">&#8250;</span>
+        <a href="storyboarding-index.html">Storyboarding</a> <span class="text-text-muted">&#8250;</span>
+        <span>Camera Movement</span>
+      </div>
+      <div class="section-label">Module 3 &middot; 7 min read</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Camera</span><br>
+        Movement
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        Movement reveals information over time. Every camera move has a psychological effect on the audience. Learn 8 essential moves and when to use them.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Pan &amp; Tilt</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Dolly &amp; Truck</span>
+        <span class="badge-emerald"><svg viewBox="0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Crane &amp; Steadicam</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Handheld &amp; Zoom</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- SVG DIAGRAM: Movement Arrows -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-6 flex items-center gap-3">
+<div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/XZ5qj6f48sY" title="Filmmaking tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          Movement Reference
+        </h2>
+        <div class="card-emerald p-6">
+          <svg viewBox="0 0 600 260" class="max-w-full h-auto mx-auto">
+            <!-- Camera base icon -->
+            <rect x="270" y="90" width="60" height="40" rx="5" fill="rgba(0,184,148,0.1)" stroke="#00b894" stroke-width="1.5"/>
+            <rect x="280" y="65" width="40" height="25" rx="3" fill="rgba(0,184,148,0.08)" stroke="#00b894" stroke-width="1"/>
+            <circle cx="300" cy="78" r="6" fill="rgba(0,184,148,0.2)" stroke="#00b894" stroke-width="0.8"/>
+            <text x="300" y="118" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">CAMERA</text>
+
+            <!-- Pan (horizontal arc) -->
+            <path d="M270,130 A80,60 0 0,1 130,145" fill="none" stroke="#55efc4" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <polygon points="130,145 142,140 138,150" fill="#55efc4"/>
+            <text x="180" y="168" text-anchor="middle" fill="#55efc4" font-size="9" font-family="Inter, sans-serif" font-weight="600">PAN</text>
+            <text x="180" y="176" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Horizontal rotation</text>
+
+            <!-- Tilt (vertical arc) -->
+            <path d="M300,90 A50,40 0 0,0 280,20" fill="none" stroke="#55efc4" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <polygon points="280,20 290,22 285,14" fill="#55efc4"/>
+            <text x="240" y="22" text-anchor="middle" fill="#55efc4" font-size="9" font-family="Inter, sans-serif" font-weight="600">TILT</text>
+            <text x="240" y="32" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Vertical rotation</text>
+
+            <!-- Dolly (forward arrow) -->
+            <line x1="330" y1="110" x2="440" y2="110" stroke="#ffd700" stroke-width="2" stroke-dasharray="4,3"/>
+            <polygon points="440,107 450,110 440,113" fill="#ffd700"/>
+            <text x="390" y="125" text-anchor="middle" fill="#ffd700" font-size="9" font-family="Inter, sans-serif" font-weight="600">DOLLY</text>
+            <text x="390" y="133" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Forward / backward</text>
+
+            <!-- Truck (lateral arrow) -->
+            <line x1="300" y1="150" x2="300" y2="210" stroke="#ffd700" stroke-width="2" stroke-dasharray="4,3"/>
+            <polygon points="297,210 300,220 303,210" fill="#ffd700"/>
+            <text x="325" y="182" text-anchor="middle" fill="#ffd700" font-size="9" font-family="Inter, sans-serif" font-weight="600">TRUCK</text>
+            <text x="325" y="192" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Lateral (left/right)</text>
+
+            <!-- Crane (vertical arrow up) -->
+            <line x1="220" y1="130" x2="220" y2="30" stroke="#00b894" stroke-width="2"/>
+            <polygon points="217,30 220,20 223,30" fill="#00b894"/>
+            <text x="180" y="78" text-anchor="middle" fill="#00b894" font-size="9" font-family="Inter, sans-serif" font-weight="600">CRANE</text>
+            <text x="180" y="88" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Vertical boom</text>
+
+            <!-- Steadicam (wavy path) -->
+            <path d="M370,150 Q400,160 430,145 Q460,130 490,150 Q520,170 550,145" fill="none" stroke="#00b894" stroke-width="1.5"/>
+            <polygon points="550,145 546,155 556,151" fill="#00b894"/>
+            <text x="460" y="175" text-anchor="middle" fill="#00b894" font-size="9" font-family="Inter, sans-serif" font-weight="600">STEADICAM</text>
+            <text x="460" y="183" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Smooth, floating</text>
+
+            <!-- Handheld (jagged path) -->
+            <path d="M80,110 L95,105 L110,112 L125,104 L140,115 L155,108" fill="none" stroke="#ff6b6b" stroke-width="1.5"/>
+            <polygon points="155,108 150,116 160,113" fill="#ff6b6b"/>
+            <text x="115" y="138" text-anchor="middle" fill="#ff6b6b" font-size="9" font-family="Inter, sans-serif" font-weight="600">HANDHELD</text>
+            <text x="115" y="148" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Shaky, raw</text>
+
+            <!-- Zoom (lens icon) -->
+            <circle cx="520" cy="60" r="15" fill="none" stroke="#55efc4" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <circle cx="520" cy="60" r="8" fill="none" stroke="#55efc4" stroke-width="1"/>
+            <text x="520" y="90" text-anchor="middle" fill="#55efc4" font-size="9" font-family="Inter, sans-serif" font-weight="600">ZOOM</text>
+            <text x="520" y="98" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Lens focal change</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- MOVEMENT CARDS -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          8 Movement Types
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-5 h-5 rounded bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">P</span>
+              <h4 class="text-base font-bold m-0">Pan</h4>
+            </div>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera rotates horizontally on a fixed axis. Reveals space. Follows action. <strong class="text-text-primary">Slow pan</strong> = discovery. <strong class="text-text-primary">Fast pan</strong> = disorientation.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-5 h-5 rounded bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">T</span>
+              <h4 class="text-base font-bold m-0">Tilt</h4>
+            </div>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera rotates vertically. Reveals height. <strong class="text-text-primary">Tilt up</strong> = awe/reveal. <strong class="text-text-primary">Tilt down</strong> = power/reveal. Think: first look at a towering building.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-5 h-5 rounded bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">D</span>
+              <h4 class="text-base font-bold m-0">Dolly</h4>
+            </div>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera moves forward/backward on tracks. <strong class="text-text-primary">Dolly in</strong> = focus/intimacy. <strong class="text-text-primary">Dolly out</strong> = isolation/release. Also called a <strong class="text-text-primary">push/pull</strong>.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-5 h-5 rounded bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">T</span>
+              <h4 class="text-base font-bold m-0">Truck</h4>
+            </div>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera moves left/right (lateral movement). Follows moving subjects. Creates <strong class="text-text-primary">parallax depth</strong> as foreground moves faster than background. Also called <strong class="text-text-primary">tracking</strong>.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-5 h-5 rounded bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">C</span>
+              <h4 class="text-base font-bold m-0">Crane</h4>
+            </div>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera moves vertically on a boom arm. Sweeping reveals. Epic scale. <strong class="text-text-primary">Emotional impact:</strong> rising = hope/transcendence, lowering = gravity/doom. Opening of <em>The Shining</em>.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-5 h-5 rounded bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">S</span>
+              <h4 class="text-base font-bold m-0">Steadicam</h4>
+            </div>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Mounted to operator's body via a stabilization rig. <strong class="text-text-primary">Smooth, floating movement</strong>. Immersive, dreamlike. <em>Goodfellas</em> Copacabana shot — a single 3-minute take.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-5 h-5 rounded bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">H</span>
+              <h4 class="text-base font-bold m-0">Handheld</h4>
+            </div>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera held directly by the operator. <strong class="text-text-primary">Shaky, raw, documentary feel</strong>. Urgency, realism, chaos. <em>Bourne</em> series — visceral action.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-5 h-5 rounded bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">Z</span>
+              <h4 class="text-base font-bold m-0">Zoom</h4>
+            </div>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Lens changes focal length. <strong class="text-text-primary">No actual camera movement</strong> — just magnified. Pulls viewer's attention. <strong class="text-text-primary">Dolly zoom (Vertigo effect)</strong> = simultaneous zoom + dolly. <em>Jaws</em>, <em>Vertigo</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOVEMENT RULE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </span>
+          Movement Rule
+        </h2>
+        <div class="card-emerald p-5">
+          <p class="text-text-secondary text-sm leading-relaxed m-0"><strong class="text-emerald-light">Narrative purpose:</strong> Every camera move must have a story reason. If the camera moves, the audience asks <strong class="text-text-primary">"why?"</strong> Answer that question with your narrative. Static camera = stability. Moving camera = transition, discovery, or unease.</p>
+        </div>
+      </section>
+
+      <!-- AI PROMPT -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          AI Prompting for Movement
+        </h2>
+        <div class="card-emerald p-5">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Example: Steadicam Follow</span>
+            <div class="mt-1 bg-bg-tertiary border border-border-light rounded-lg p-3 lesson-code">
+              steadicam tracking shot following a character through a crowded nightclub, smooth floating movement, neon lights, shallow depth of field, cinematic, storyboard panel sequence --ar 16:9
+            </div>
+          </div>
+          <div class="mt-4">
+            <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Example: Dolly Zoom</span>
+            <div class="mt-1 bg-bg-tertiary border border-border-light rounded-lg p-3 lesson-code">
+              dolly zoom effect on a character's face as they realize the truth, background stretches, vertigo sensation, intense expression, storyboard sketch, dramatic moment --ar 16:9
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAV LINKS -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border-light">
+        <a href="storyboarding-mod2-angles.html" class="btn-outline btn-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"><polyline points="15 18 9 12 15 6"/></svg> Camera Angles</a>
+        <a href="storyboarding-mod4-ai.html" class="btn-emerald btn-sm">Next: AI Storyboarding <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="flex items-center gap-2.5 text-xl font-extrabold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+            AI Film School
+          </div>
+          <p>Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Learn</div>
+          <ul class="footer-links">
+            <li><a href="../courses.html">Courses</a></li>
+            <li><a href="../lessons/storyboarding-index.html">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span>A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

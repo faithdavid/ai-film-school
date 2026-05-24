@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Theory for Filmmakers — Lighting &amp; Composition Module — AI Film School</title>
+  <meta name="description" content="Master color theory for filmmakers: color wheel, complementary, analogous, triadic palettes, color psychology, teal & orange, and AI prompting for color palettes.">
+  <meta property="og:title" content="Color Theory for Filmmakers — AI Film School">
+  <meta property="og:description" content="Master film color theory: color wheel, complementary & analogous palettes, color psychology, teal & orange blockbuster look, AI palette prompting.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=300&q=50&q=75" alt="Color Theory" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">&#8250;</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">&#8250;</span>
+        <a href="lighting-index.html">Lighting &amp; Composition</a> <span class="text-text-muted">&#8250;</span>
+        <span>Color Theory for Filmmakers</span>
+      </div>
+      <div class="section-label">Module 3 &middot; 6 min read</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Color Theory</span><br>
+        for Filmmakers
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        Color is emotion. Understand the color wheel, psychological associations, and how to use complementary and analogous palettes to evoke specific feelings in every frame.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Color Wheel</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Psychology</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Teal &amp; Orange</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> AI Palettes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- SVG DIAGRAM: Color Wheel Concept -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-6 flex items-center gap-3">
+<div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/lA8lF6UfB4Q" title="Filmmaking tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </span>
+          Color Wheel &amp; Palette Types
+        </h2>
+        <div class="card-emerald p-6">
+          <svg viewBox="0 0 420 280" class="max-w-full h-auto mx-auto">
+            <!-- Color wheel base -->
+            <defs>
+              <radialGradient id="wheel-grad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#1a1a26"/>
+                <stop offset="100%" stop-color="#0d0d15"/>
+              </radialGradient>
+            </defs>
+            <circle cx="140" cy="140" r="100" fill="url(#wheel-grad)" stroke="rgba(42,42,70,0.3)" stroke-width="1"/>
+            <!-- Color wheel segments -->
+            <path d="M140 140 L140 40 A100 100 0 0 1 226.6 93.4 Z" fill="#ff4757" opacity="0.85"/>
+            <path d="M140 140 L226.6 93.4 A100 100 0 0 1 240 140 Z" fill="#ff6b81" opacity="0.75"/>
+            <path d="M140 140 L240 140 A100 100 0 0 1 226.6 186.6 Z" fill="#eccc68" opacity="0.8"/>
+            <path d="M140 140 L226.6 186.6 A100 100 0 0 1 140 240 Z" fill="#2ed573" opacity="0.8"/>
+            <path d="M140 140 L140 240 A100 100 0 0 1 53.4 186.6 Z" fill="#1e90ff" opacity="0.8"/>
+            <path d="M140 140 L53.4 186.6 A100 100 0 0 1 40 140 Z" fill="#5352ed" opacity="0.8"/>
+            <path d="M140 140 L40 140 A100 100 0 0 1 53.4 93.4 Z" fill="#a29bfe" opacity="0.75"/>
+            <path d="M140 140 L53.4 93.4 A100 100 0 0 1 140 40 Z" fill="#ff4757" opacity="0.7"/>
+            <circle cx="140" cy="140" r="25" fill="#1a1a26" stroke="rgba(42,42,70,0.2)" stroke-width="1"/>
+
+            <!-- Complementary: Red-Teal line -->
+            <line x1="140" y1="140" x2="280" y2="140" stroke="#ff4757" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+            <circle cx="280" cy="140" r="8" fill="#1e90ff" opacity="0.7"/>
+            <text x="280" y="130" text-anchor="middle" fill="#1e90ff" font-size="7" font-family="Inter, sans-serif">Teal</text>
+
+            <!-- Analogous: Green-Blue-Purple arc -->
+            <path d="M 160 200 Q 220 180 260 160" fill="none" stroke="#2ed573" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+            <text x="190" y="210" fill="#2ed573" font-size="7" font-family="Inter, sans-serif">Analogous</text>
+
+            <!-- Labels for palette types on right -->
+            <text x="340" y="60" fill="#e8e8f0" font-size="11" font-weight="700" font-family="Inter, sans-serif">Palette Types</text>
+
+            <rect x="320" y="72" width="80" height="18" rx="4" fill="rgba(255,71,87,0.2)" stroke="rgba(255,71,87,0.4)" stroke-width="1"/>
+            <text x="360" y="84" text-anchor="middle" fill="#ff4757" font-size="8" font-family="Inter, sans-serif">Complementary</text>
+
+            <rect x="320" y="96" width="80" height="18" rx="4" fill="rgba(46,213,115,0.2)" stroke="rgba(46,213,115,0.4)" stroke-width="1"/>
+            <text x="360" y="108" text-anchor="middle" fill="#2ed573" font-size="8" font-family="Inter, sans-serif">Analogous</text>
+
+            <rect x="320" y="120" width="80" height="18" rx="4" fill="rgba(83,82,237,0.2)" stroke="rgba(83,82,237,0.4)" stroke-width="1"/>
+            <text x="360" y="132" text-anchor="middle" fill="#5352ed" font-size="8" font-family="Inter, sans-serif">Triadic</text>
+
+            <rect x="320" y="144" width="80" height="18" rx="4" fill="rgba(255,165,0,0.2)" stroke="rgba(255,165,0,0.4)" stroke-width="1"/>
+            <text x="360" y="156" text-anchor="middle" fill="#ffa500" font-size="8" font-family="Inter, sans-serif">Split-Complement</text>
+
+            <rect x="320" y="168" width="80" height="18" rx="4" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <text x="360" y="180" text-anchor="middle" fill="#e8e8f0" font-size="8" font-family="Inter, sans-serif">Monochromatic</text>
+
+            <!-- Teal + Orange highlight box -->
+            <rect x="310" y="200" width="100" height="44" rx="6" fill="rgba(0,184,148,0.1)" stroke="#00b894" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="360" y="218" text-anchor="middle" fill="#55efc4" font-size="9" font-weight="700" font-family="Inter, sans-serif">Teal + Orange</text>
+            <text x="360" y="234" text-anchor="middle" fill="#a0a0c0" font-size="7" font-family="Inter, sans-serif">Blockbuster standard</text>
+          </svg>
+        </div>
+        <p class="text-text-secondary text-xs leading-relaxed mt-3 text-center max-w-[600px] mx-auto">The <strong class="text-text-primary">complementary</strong> palette (opposite colors) creates high contrast. <strong class="text-text-primary">Analogous</strong> colors sit side by side for harmony. <strong class="text-text-primary">Triadic</strong> uses three evenly spaced colors for vibrant balance.</p>
+      </section>
+
+      <!-- COLOR PSYCHOLOGY TABLE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </span>
+          Color Psychology in Film
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Red -->
+          <div class="rounded-xl overflow-hidden border border-[rgba(255,71,87,0.3)]">
+            <div class="h-12 bg-[#ff4757] flex items-center px-4">
+              <span class="text-white font-bold text-sm">Red</span>
+            </div>
+            <div class="p-4 bg-bg-card">
+              <p class="text-xs text-text-secondary leading-relaxed mb-2">Passion, danger, anger, love. <strong class="text-text-primary">Warning, violence, romance.</strong></p>
+              <span class="text-[10px] italic text-text-muted"><em>Hero</em>, <em>The Sixth Sense</em></span>
+            </div>
+          </div>
+          <!-- Blue -->
+          <div class="rounded-xl overflow-hidden border border-[rgba(30,144,255,0.3)]">
+            <div class="h-12 bg-[#1e90ff] flex items-center px-4">
+              <span class="text-white font-bold text-sm">Blue</span>
+            </div>
+            <div class="p-4 bg-bg-card">
+              <p class="text-xs text-text-secondary leading-relaxed mb-2">Sadness, calm, isolation, cold. <strong class="text-text-primary">Night, melancholy, tech.</strong></p>
+              <span class="text-[10px] italic text-text-muted"><em>Her</em>, <em>Under the Skin</em></span>
+            </div>
+          </div>
+          <!-- Green -->
+          <div class="rounded-xl overflow-hidden border border-[rgba(46,213,115,0.3)]">
+            <div class="h-12 bg-[#2ed573] flex items-center px-4">
+              <span class="text-white font-bold text-sm">Green</span>
+            </div>
+            <div class="p-4 bg-bg-card">
+              <p class="text-xs text-text-secondary leading-relaxed mb-2">Nature, envy, sickness, wealth. <strong class="text-text-primary">Artificial environments, jealousy.</strong></p>
+              <span class="text-[10px] italic text-text-muted"><em>The Matrix</em>, <em>Vertigo</em></span>
+            </div>
+          </div>
+          <!-- Yellow -->
+          <div class="rounded-xl overflow-hidden border border-[rgba(236,204,104,0.3)]">
+            <div class="h-12 bg-[#eccc68] flex items-center px-4">
+              <span class="text-black font-bold text-sm">Yellow</span>
+            </div>
+            <div class="p-4 bg-bg-card">
+              <p class="text-xs text-text-secondary leading-relaxed mb-2">Joy, madness, caution, warmth. <strong class="text-text-primary">Energy, unease, nostalgia.</strong></p>
+              <span class="text-[10px] italic text-text-muted"><em>Kill Bill</em>, <em>Amelie</em></span>
+            </div>
+          </div>
+          <!-- Purple -->
+          <div class="rounded-xl overflow-hidden border border-[rgba(162,155,254,0.3)]">
+            <div class="h-12 bg-[#a29bfe] flex items-center px-4">
+              <span class="text-white font-bold text-sm">Purple</span>
+            </div>
+            <div class="p-4 bg-bg-card">
+              <p class="text-xs text-text-secondary leading-relaxed mb-2">Mystery, royalty, magic, dream. <strong class="text-text-primary">Fantasy, surreal, opulence.</strong></p>
+              <span class="text-[10px] italic text-text-muted"><em>2001</em>, <em>Moulin Rouge</em></span>
+            </div>
+          </div>
+          <!-- Orange -->
+          <div class="rounded-xl overflow-hidden border border-[rgba(255,99,72,0.3)]">
+            <div class="h-12 bg-[#ff6348] flex items-center px-4">
+              <span class="text-white font-bold text-sm">Orange</span>
+            </div>
+            <div class="p-4 bg-bg-card">
+              <p class="text-xs text-text-secondary leading-relaxed mb-2">Energy, warmth, skin tones. <strong class="text-text-primary">Skin warmth, desert, vitality.</strong></p>
+              <span class="text-[10px] italic text-text-muted"><em>Mad Max</em>, <em>Amelie</em></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAL & ORANGE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><rect x="6" y="6" width="4" height="4" fill="#1e90ff"/><rect x="14" y="6" width="4" height="4" fill="#ff8c00"/><rect x="10" y="14" width="4" height="4" fill="#00b894"/></svg>
+          </span>
+          Teal &amp; Orange — The Blockbuster Look
+        </h2>
+        <div class="card-emerald p-5">
+          <p class="text-text-secondary text-sm leading-relaxed mb-3">Teal &amp; Orange is the most popular color grading scheme in Hollywood. Why? Because <strong class="text-text-primary">orange skin tones</strong> are naturally complementary to <strong class="text-text-primary">teal backgrounds</strong> (blue-green). This creates instant visual pop and subject-background separation.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="bg-bg-tertiary rounded-lg p-4 border border-border-light">
+              <h3 class="font-bold text-xs uppercase tracking-wider text-emerald mb-2">The Science</h3>
+              <p class="text-text-secondary text-xs leading-relaxed">Orange and teal sit opposite on the color wheel (180 degrees apart). Human skin falls naturally in the orange range. Cooling the background to teal creates maximum complementary contrast.</p>
+            </div>
+            <div class="bg-bg-tertiary rounded-lg p-4 border border-border-light">
+              <h3 class="font-bold text-xs uppercase tracking-wider text-emerald mb-2">Film Examples</h3>
+              <p class="text-text-secondary text-xs leading-relaxed"><em>Transformers</em>, <em>Mad Max: Fury Road</em>, <em>The Dark Knight</em>, <em>Avatar</em>, every Marvel movie. Teal shadows + orange skin = the modern blockbuster grade.</p>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(30,144,255,0.15)] border border-[rgba(30,144,255,0.3)] text-[10px] text-[#1e90ff] font-semibold"><span class="w-2 h-2 rounded-full bg-[#1e90ff]"></span> Teal BG</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(255,140,0,0.15)] border border-[rgba(255,140,0,0.3)] text-[10px] text-[#ff8c00] font-semibold"><span class="w-2 h-2 rounded-full bg-[#ff8c00]"></span> Orange Skin</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(0,184,148,0.15)] border border-[rgba(0,184,148,0.3)] text-[10px] text-emerald-light font-semibold"><span class="w-2 h-2 rounded-full bg-[#00b894]"></span> Complementary</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI PROMPTING FOR COLOR -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          AI Prompting for Color Palettes
+        </h2>
+        <div class="card-emerald p-5 space-y-3">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Palette Keywords for AI Generators</span>
+            <p class="text-text-secondary text-xs leading-relaxed mt-1">Incorporate these in your prompts: <strong class="text-text-primary">teal and orange grade</strong>, <strong class="text-text-primary">analogous color palette</strong>, <strong class="text-text-primary">monochromatic blue</strong>, <strong class="text-text-primary">warm golden tones</strong>, <strong class="text-text-primary">cool desaturated look</strong>, <strong class="text-text-primary">vibrant complementary colors</strong>, <strong class="text-text-primary">pastel palette</strong>, <strong class="text-text-primary">high saturation</strong>, <strong class="text-text-primary">muted earth tones</strong>.</p>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Example Prompt</span>
+            <div class="mt-1 bg-bg-tertiary border border-border-light rounded-lg p-3 lesson-code">
+              Cinematic medium shot, woman in orange dress against teal blue wall, complementary color palette, teal and orange grade, warm skin tones, cool background, shallow depth of field, soft diffused lighting, 50mm lens, film grain
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAV LINKS -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border-light">
+        <a href="lighting-mod2.html" class="btn-outline btn-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"><polyline points="15 18 9 12 15 6"/></svg> Previous: Composition Rules</a>
+        <a href="lighting-index.html" class="btn-emerald btn-sm">Module Overview <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="flex items-center gap-2.5 text-xl font-extrabold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+            AI Film School
+          </div>
+          <p>Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Learn</div>
+          <ul class="footer-links">
+            <li><a href="../courses.html">Courses</a></li>
+            <li><a href="../lessons/storyboarding-crash-course.html">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span>A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Angles — Storyboarding Module — AI Film School</title>
+  <meta name="description" content="Master 6 camera angles: eye level, low angle, high angle, dutch angle, bird's eye, worm's eye. Emotional impact and film examples for each.">
+  <meta property="og:title" content="Camera Angles — Storyboarding Module">
+  <meta property="og:description" content="6 camera angles and how each controls power dynamics and emotional response in filmmaking.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=60">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+      <a href="../index.html" class="flex items-center gap-2 no-underline text-text-primary hover:text-emerald-light transition-colors">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28"><rect x="2" y="6" width="20" height="14" rx="2" stroke="#00b894" stroke-width="1.5" fill="rgba(0,184,148,0.15)"/><line x1="2" y1="10" x2="22" y2="10" stroke="#00b894" stroke-width="1.5"/><polygon points="6,2 8,6 4,6" fill="#55efc4" opacity="0.7"/><polygon points="12,2 14,6 10,6" fill="#55efc4" opacity="0.7"/><polygon points="18,2 20,6 16,6" fill="#55efc4" opacity="0.7"/></svg>
+        <span class="font-bold text-lg">AI Film School</span>
+      </a>
+      <ul class="flex items-center gap-6 list-none" id="navMenu">
+        <li><a href="../index.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+        <li><a href="../courses.html" class="flex items-center gap-1.5 text-sm text-emerald-light transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Courses</a></li>
+        <li><a href="../articles.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Articles</a></li>
+        <li><a href="../about.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a></li>
+        <li><a href="../contact.html" class="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors no-underline"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <a href="../courses.html" class="btn-emerald btn-sm">Browse Courses</a>
+        <button class="hidden" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&q=50&q=75" alt="Camera Angles" class="w-full h-full object-cover" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-6 relative z-10 pt-24 pb-16">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span class="text-text-muted">&#8250;</span>
+        <a href="../courses.html">Courses</a> <span class="text-text-muted">&#8250;</span>
+        <a href="storyboarding-index.html">Storyboarding</a> <span class="text-text-muted">&#8250;</span>
+        <span>Camera Angles</span>
+      </div>
+      <div class="section-label">Module 2 &middot; 8 min read</div>
+      <h1 class="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span class="text-gradient-emerald">Camera</span><br>
+        Angles
+      </h1>
+      <p class="text-lg text-text-secondary max-w-[680px] leading-relaxed mt-4">
+        Where you place the camera is a political statement. Every angle communicates dominance, vulnerability, or disorientation. Master 6 angles to control exactly how your audience feels.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Eye Level</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Low &amp; High</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Dutch Angle</span>
+        <span class="badge-emerald"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Bird's &amp; Worm's</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="max-w-[1280px] mx-auto px-6 py-12">
+    <main class="max-w-[960px] mx-auto">
+
+      <!-- SVG DIAGRAM: Camera Angle Reference -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-6 flex items-center gap-3">
+<div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/7c3yxMyPJ6I" title="Filmmaking tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="2"/><path d="M8 18c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/></svg>
+          </span>
+          Angle Diagram
+        </h2>
+        <div class="card-emerald p-6">
+          <svg viewBox="0 0 500 320" class="max-w-full h-auto mx-auto">
+            <!-- Subject figure -->
+            <rect x="220" y="100" width="18" height="60" rx="3" fill="rgba(0,184,148,0.3)" stroke="#00b894" stroke-width="1"/>
+            <circle cx="229" cy="90" r="12" fill="rgba(0,184,148,0.3)" stroke="#00b894" stroke-width="1"/>
+            <!-- Eye Level -->
+            <rect x="55" y="82" width="35" height="25" rx="3" fill="none" stroke="#55efc4" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <polygon points="55,95 40,88 40,102" fill="#55efc4" opacity="0.7"/>
+            <text x="65" y="115" text-anchor="middle" fill="#55efc4" font-size="8" font-family="Inter, sans-serif" font-weight="600">Eye</text>
+            <text x="65" y="123" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Neutral</text>
+            <!-- Low Angle -->
+            <rect x="55" y="165" width="35" height="25" rx="3" fill="none" stroke="#00b894" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <polygon points="73,175 88,168 88,182" fill="#00b894" opacity="0.7"/>
+            <text x="65" y="200" text-anchor="middle" fill="#00b894" font-size="8" font-family="Inter, sans-serif" font-weight="600">Low</text>
+            <text x="65" y="208" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Powerful</text>
+            <!-- High Angle -->
+            <rect x="55" y="15" width="35" height="25" rx="3" fill="none" stroke="#55efc4" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <polygon points="73,25 88,18 88,32" fill="#55efc4" opacity="0.7"/>
+            <text x="65" y="48" text-anchor="middle" fill="#55efc4" font-size="8" font-family="Inter, sans-serif" font-weight="600">High</text>
+            <text x="65" y="56" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Vulnerable</text>
+            <!-- Dutch Angle -->
+            <rect x="130" y="82" width="35" height="25" rx="3" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2" transform="rotate(-15 147 95)"/>
+            <polygon points="147,75 157,85 143,88" fill="#ffd700" opacity="0.7" transform="rotate(15 147 82)"/>
+            <text x="147" y="120" text-anchor="middle" fill="#ffd700" font-size="8" font-family="Inter, sans-serif" font-weight="600">Dutch</text>
+            <text x="147" y="128" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Disoriented</text>
+            <!-- Bird's Eye -->
+            <rect x="310" y="10" width="35" height="25" rx="3" fill="none" stroke="#55efc4" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <polygon points="328,8 318,22 338,22" fill="#55efc4" opacity="0.7"/>
+            <text x="328" y="48" text-anchor="middle" fill="#55efc4" font-size="8" font-family="Inter, sans-serif" font-weight="600">Bird's</text>
+            <text x="328" y="56" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Omniscient</text>
+            <!-- Worm's Eye -->
+            <rect x="310" y="195" width="35" height="25" rx="3" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <polygon points="328,192 318,206 338,206" fill="#ffd700" opacity="0.7"/>
+            <text x="328" y="230" text-anchor="middle" fill="#ffd700" font-size="8" font-family="Inter, sans-serif" font-weight="600">Worm's</text>
+            <text x="328" y="238" text-anchor="middle" fill="#a0a0c0" font-size="6" font-family="Inter, sans-serif">Intimidated</text>
+            <!-- Dashed lines from cameras to subject -->
+            <line x1="90" y1="95" x2="220" y2="95" stroke="#55efc4" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+            <line x1="90" y1="175" x2="220" y2="110" stroke="#00b894" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+            <line x1="90" y1="28" x2="220" y2="75" stroke="#55efc4" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+            <line x1="165" y1="90" x2="220" y2="95" stroke="#ffd700" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+            <line x1="345" y1="22" x2="229" y2="80" stroke="#55efc4" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+            <line x1="345" y1="208" x2="229" y2="140" stroke="#ffd700" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+            <!-- Ground line -->
+            <line x1="10" y1="240" x2="490" y2="240" stroke="#a0a0c0" stroke-width="0.5" opacity="0.3"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ANGLES CARD GRID -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          6 Angles Explained
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">1</span> Eye Level</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera at subject's eye height. <strong class="text-text-primary">Neutral, documentary-like</strong>. No judgment from the filmmaker. The default angle for dialogue — it says "I'm listening."</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">2</span> Low Angle</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera looking up. Makes subject <strong class="text-text-primary">powerful, dominant, threatening</strong>. Think: villains, monuments, heroes. <em>Dark Knight</em> interrogations.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">3</span> High Angle</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera looking down. Makes subject <strong class="text-text-primary">vulnerable, weak, trapped</strong>. Think: victims, children, defeat. <em>Lord of the Rings</em> — Frodo's smallness.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">4</span> Dutch Angle</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Camera tilted on its roll axis. Creates <strong class="text-text-primary">disorientation, unease, psychological tension</strong>. Think: <em>Batman</em>, <em>Inception</em>, horror. Use sparingly for maximum impact.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">5</span> Bird's Eye</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Directly overhead. <strong class="text-text-primary">Omniscient, god-like view</strong>. Pattern recognition, choreography, fate. <em>Breaking Bad</em> — Walter White in the pool.</p>
+          </div>
+          <div class="card-emerald p-5">
+            <h4 class="text-base font-bold mb-2 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-emerald/20 flex items-center justify-center text-[10px] text-emerald font-bold">6</span> Worm's Eye</h4>
+            <p class="text-sm text-text-muted leading-relaxed m-0">Extreme low angle from ground level. <strong class="text-text-primary">Exaggerated scale, intimidation, child's perspective</strong>. Makes everything feel massive and overwhelming.</p>
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- AI PROMPT EXAMPLE -->
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight mb-5 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald rounded-lg flex items-center justify-center flex-shrink-0 text-sm text-white">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          AI Prompting for Angles
+        </h2>
+        <div class="card-emerald p-5">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Example: Dutch Angle</span>
+            <div class="mt-1 bg-bg-tertiary border border-border-light rounded-lg p-3 lesson-code">
+              dutch angle shot of a character entering an abandoned hospital corridor, broken lights, debris, handheld camera feel, tense atmosphere, storyboard panel, rough ink --ar 16:9
+            </div>
+          </div>
+          <div class="mt-4">
+            <span class="text-xs uppercase tracking-wider text-text-muted font-semibold">Example: High Angle</span>
+            <div class="mt-1 bg-bg-tertiary border border-border-light rounded-lg p-3 lesson-code">
+              high angle shot of a character sitting alone at a diner counter, lonely, fluorescent lighting, overhead perspective, detailed storyboard sketch, blue pencil --ar 16:9
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAV LINKS -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border-light">
+        <a href="storyboarding-mod1-shots.html" class="btn-outline btn-sm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"><polyline points="15 18 9 12 15 6"/></svg> Shot Types</a>
+        <a href="storyboarding-mod3-movement.html" class="btn-emerald btn-sm">Next: Camera Movement <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="flex items-center gap-2.5 text-xl font-extrabold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-6-5-6 5-6-5-5 5v10l5 5 6-5 6 5 6-5 5-5V7z"/><path d="M12 2v20"/><path d="M2 12h20"/></svg>
+            AI Film School
+          </div>
+          <p>Free, open filmmaking education for the AI era. A Trillion Empire Initiative.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Learn</div>
+          <ul class="footer-links">
+            <li><a href="../courses.html">Courses</a></li>
+            <li><a href="../lessons/storyboarding-index.html">Storyboarding</a></li>
+            <li><a href="../lessons/camera-craft-crash-course.html">Camera Craft</a></li>
+            <li><a href="../lessons/lighting-composition-crash-course.html">Lighting &amp; Composition</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 AI Film School. All courses free and open.</span>
+        <span>A Trillion Empire Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
